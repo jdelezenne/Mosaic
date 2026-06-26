@@ -1,0 +1,15 @@
+{
+	"name": "SystemInfo",
+	"sources": [
+		"Sources/SystemInfoModule.cpp",
+		"Sources/SystemInfoModule.hpp",
+		"Sources/SystemInfoView.cpp",
+		"Sources/SystemInfoView.hpp"
+	],
+	"includes": [
+		"Sources"
+	],
+	"libraries": [
+		"MosaicUI"
+	]
+}

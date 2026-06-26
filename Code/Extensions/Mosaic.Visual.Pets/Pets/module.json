@@ -1,0 +1,16 @@
+{
+  "name": "Pets",
+  "sources": [
+    "Sources/PetsBackground.cpp",
+    "Sources/PetsSettingsRenderers.hpp",
+    "Sources/PetsSettingsRenderers.cpp",
+    "Sources/PetsModule.cpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "libraries": [
+    "MosaicWorkspace",
+    "Mosaic.Visuals"
+  ]
+}

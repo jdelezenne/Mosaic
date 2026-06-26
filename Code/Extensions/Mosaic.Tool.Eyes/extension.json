@@ -1,0 +1,77 @@
+{
+  "name": "Mosaic.Tool.Eyes",
+  "title": "Eyes",
+  "version": "1.0",
+  "description": "Animated eyes that follow the mouse cursor",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "categories": [
+    "Utility"
+  ],
+  "modules": [
+    "Eyes"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "eyes",
+        "name": "Eyes",
+        "description": "Eyes tool settings",
+        "settings": [
+          {
+            "id": "useFixedSize",
+            "name": "Fixed Size",
+            "description": "Use fixed window size instead of custom size",
+            "type": "bool",
+            "defaultValue": "true",
+            "section": "Layout"
+          },
+          {
+            "id": "customWidth",
+            "name": "Custom Width",
+            "description": "Custom window width (when fixed size is disabled)",
+            "type": "int",
+            "defaultValue": "300",
+            "section": "Layout",
+            "dependsOn": "useFixedSize",
+            "dependsOnValue": "false"
+          },
+          {
+            "id": "customHeight",
+            "name": "Custom Height",
+            "description": "Custom window height (when fixed size is disabled)",
+            "type": "int",
+            "defaultValue": "200",
+            "section": "Layout",
+            "dependsOn": "useFixedSize",
+            "dependsOnValue": "false"
+          },
+          {
+            "id": "eyeColor",
+            "name": "Eye Color",
+            "description": "Color of the eye whites",
+            "type": "color",
+            "defaultValue": "white",
+            "section": "Colors"
+          },
+          {
+            "id": "pupilColor",
+            "name": "Pupil Color",
+            "description": "Color of the pupils",
+            "type": "color",
+            "defaultValue": "black",
+            "section": "Colors"
+          },
+          {
+            "id": "irisColor",
+            "name": "Iris Color",
+            "description": "Color of the iris",
+            "type": "color",
+            "defaultValue": "blue",
+            "section": "Colors"
+          }
+        ]
+      }
+    ]
+  }
+}

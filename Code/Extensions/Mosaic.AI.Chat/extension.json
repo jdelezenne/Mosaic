@@ -1,0 +1,116 @@
+{
+  "name": "Mosaic.AI.Chat",
+  "title": "AI Chat",
+  "version": "1.0",
+  "description": "Chat with an AI model inside Mosaic",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "kit": "Large Language Model",
+  "categories": [
+    "AI"
+  ],
+  "modules": [
+    "UI"
+  ],
+  "dependencies": [
+    "Mosaic.AI.LLM"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "backend",
+        "name": "General",
+        "description": "Configure the AI backend for the chat tool",
+        "settings": [
+          {
+            "id": "llmProvider",
+            "name": "LLM Provider",
+            "description": "Large Language Model provider for chat responses",
+            "type": "string",
+            "defaultValue": "",
+            "rendererId": "ai.chat.llmProviderSelection",
+            "header": "Backend",
+            "section": "Providers"
+          },
+          {
+            "id": "ttsProvider",
+            "name": "TTS Provider",
+            "description": "Text-to-Speech provider for speaking responses",
+            "type": "string",
+            "defaultValue": "",
+            "rendererId": "ai.chat.ttsProviderSelection",
+            "header": "Backend",
+            "section": "Providers"
+          },
+          {
+            "id": "assistantInstructions",
+            "name": "Global Assistant Instructions",
+            "description": "Default system instructions applied to new chat sessions",
+            "type": "string",
+            "defaultValue": "",
+            "header": "Parameters",
+            "section": "General"
+          }
+        ]
+      },
+      {
+        "id": "ui",
+        "name": "Appearance",
+        "description": "Customize chat bubble colors",
+        "settings": [
+          {
+            "id": "ui/userBg",
+            "name": "User Bubble Background",
+            "type": "color",
+            "defaultValue": "0.20,0.45,0.95,0.25",
+            "header": "User"
+          },
+          {
+            "id": "ui/userBorder",
+            "name": "User Bubble Border",
+            "type": "color",
+            "defaultValue": "0.20,0.45,0.95,0.60",
+            "header": "User"
+          },
+          {
+            "id": "ui/userText",
+            "name": "User Text",
+            "type": "color",
+            "defaultValue": "0.90,0.95,1.00,1.00",
+            "header": "User"
+          },
+          {
+            "id": "ui/assistantBg",
+            "name": "Assistant Bubble Background",
+            "type": "color",
+            "defaultValue": "0.25,0.25,0.25,0.35",
+            "header": "Assistant"
+          },
+          {
+            "id": "ui/assistantBorder",
+            "name": "Assistant Bubble Border",
+            "type": "color",
+            "defaultValue": "0.50,0.50,0.50,0.50",
+            "header": "Assistant"
+          },
+          {
+            "id": "ui/assistantText",
+            "name": "Assistant Text",
+            "type": "color",
+            "defaultValue": "0.85,0.85,0.85,1.00",
+            "header": "Assistant"
+          },
+          {
+            "id": "ui/autoSpeak",
+            "name": "Auto-Speak Responses",
+            "description": "Automatically speak assistant responses using text-to-speech",
+            "type": "bool",
+            "defaultValue": "false",
+            "header": "Speech",
+            "section": "General"
+          }
+        ]
+      }
+    ]
+  }
+}

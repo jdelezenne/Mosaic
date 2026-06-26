@@ -1,0 +1,11 @@
+{
+    "extensions": [
+        "Mosaic.UI.Extensions",
+        "Mosaic.UI.Log",
+        "Mosaic.UI.Marketplace",
+        "Mosaic.UI.Settings",
+        "Mosaic.UI.Files",
+        "Mosaic.UI.Text",
+        "Mosaic.UI.Binary"
+    ]
+}

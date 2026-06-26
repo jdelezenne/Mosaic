@@ -1,0 +1,13 @@
+{
+  "name": "UI",
+  "includes": [
+    "Sources",
+    "../Shared"
+  ],
+  "dependencies": [
+    "MosaicWorkspace",
+    "Mosaic.Files.Files"
+  ]
+}
+
+

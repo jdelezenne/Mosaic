@@ -1,0 +1,84 @@
+{
+  "name": "Mosaic.Tool.Earth",
+  "title": "Earth",
+  "version": "1.0",
+  "description": "3D Earth globe with texture mapping using OpenGL",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "categories": [
+    "Tool",
+    "Visualization"
+  ],
+  "modules": [
+    "Earth"
+  ],
+  "resources": [
+    "Images/*"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "earth",
+        "name": "Earth",
+        "settings": [
+          {
+            "id": "sphereRadius",
+            "name": "Earth Radius",
+            "description": "Radius of the Earth sphere",
+            "type": "float",
+            "defaultValue": "1.0",
+            "section": "Geometry"
+          },
+          {
+            "id": "sphereStacks",
+            "name": "Sphere Detail (Stacks)",
+            "description": "Number of vertical divisions for sphere geometry",
+            "type": "int",
+            "defaultValue": "30",
+            "section": "Geometry"
+          },
+          {
+            "id": "sphereSlices",
+            "name": "Sphere Detail (Slices)",
+            "description": "Number of horizontal divisions for sphere geometry",
+            "type": "int",
+            "defaultValue": "30",
+            "section": "Geometry"
+          },
+          {
+            "id": "cameraDistance",
+            "name": "Camera Distance",
+            "description": "Initial distance from camera to Earth",
+            "type": "float",
+            "defaultValue": "3.0",
+            "section": "Camera"
+          },
+          {
+            "id": "enableInertia",
+            "name": "Enable Inertia",
+            "description": "Enable inertial/momentum camera movement",
+            "type": "bool",
+            "defaultValue": "false",
+            "section": "Camera"
+          },
+          {
+            "id": "inertiaDamping",
+            "name": "Inertia Damping",
+            "description": "Damping factor for camera inertia (0.0..1.0)",
+            "type": "float",
+            "defaultValue": "0.85",
+            "section": "Camera"
+          },
+          {
+            "id": "inertiaStrength",
+            "name": "Inertia Strength",
+            "description": "How strongly input contributes to velocity",
+            "type": "float",
+            "defaultValue": "1.0",
+            "section": "Camera"
+          }
+        ]
+      }
+    ]
+  }
+}

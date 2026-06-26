@@ -1,0 +1,134 @@
+{
+	"name": "Mosaic.UI.Audio",
+	"title": "Audio View",
+	"version": "1.0",
+	"description": "Audio viewer with waveform visualization, spectrum analyzer, and playback controls",
+	"author": "Mosaic",
+	"icon": "icon.png",
+	"categories": [
+		"User Interface",
+		"Document",
+		"Audio"
+	],
+	"modules": [
+		"AudioView"
+	],
+	"settings": {
+		"categories": [
+			{
+				"id": "audio.playback",
+				"name": "Playback",
+				"settings": [
+					{
+						"id": "defaultVolume",
+						"name": "Default volume",
+						"description": "Initial playback volume (0-100%)",
+						"type": "int",
+						"defaultValue": "100",
+						"min": 0,
+						"max": 100
+					},
+				{
+					"id": "defaultLoop",
+					"name": "Loop by default",
+					"description": "Enable loop playback by default",
+					"type": "bool",
+					"defaultValue": "false"
+				},
+				{
+					"id": "autoPlayInPreview",
+					"name": "Autoplay in preview",
+					"description": "Automatically start playing audio when shown in preview panel",
+					"type": "bool",
+					"defaultValue": "false"
+				},
+				{
+					"id": "ui/audioPreviewVolume",
+					"name": "Preview volume",
+					"description": "Default volume for audio preview playback (0-100%)",
+					"type": "float",
+					"defaultValue": "1.0",
+					"min": 0.0,
+					"max": 1.0
+				}
+			]
+		},
+		{
+			"id": "audio.visualization",
+			"name": "Visualization",
+			"settings": [
+				{
+					"id": "ui/audioWaveformColor",
+					"name": "Waveform color",
+					"description": "Color used to draw the audio waveform",
+					"type": "color",
+					"defaultValue": "0.00,0.78,1.00,1.00",
+					"header": "Colors"
+				},
+				{
+					"id": "ui/audioPlayheadColor",
+					"name": "Playhead color",
+					"description": "Color used to draw the playhead line",
+					"type": "color",
+					"defaultValue": "1.00,1.00,0.00,1.00",
+					"header": "Colors"
+				},
+				{
+					"id": "ui/audioBackgroundColor",
+					"name": "Background color",
+					"description": "Background color of the audio waveform area",
+					"type": "color",
+					"defaultValue": "0.08,0.08,0.10,1.00",
+					"header": "Colors"
+				},
+				{
+					"id": "ui/audioViewMode",
+					"name": "View mode",
+					"description": "Default waveform display mode",
+					"type": "enum",
+					"defaultValue": "Waveform",
+					"values": [
+						"Waveform",
+						"dB",
+						"Both"
+					],
+					"header": "Display"
+				},
+				{
+					"id": "ui/showAudioInfoPanel",
+					"name": "Show info panel",
+					"description": "Display audio information panel by default",
+					"type": "bool",
+					"defaultValue": "false",
+					"header": "Panels"
+				},
+				{
+					"id": "ui/showAudioAnalyzer",
+					"name": "Show spectrum analyzer",
+					"description": "Display spectrum analyzer by default",
+					"type": "bool",
+					"defaultValue": "false",
+					"header": "Panels"
+				},
+				{
+					"id": "ui/showAudioSpectrogram",
+					"name": "Show spectrogram",
+					"description": "Display spectrogram by default",
+					"type": "bool",
+					"defaultValue": "false",
+					"header": "Panels"
+				},
+				{
+					"id": "ui/showAudioLevels",
+					"name": "Show levels",
+					"description": "Display level meters by default",
+					"type": "bool",
+					"defaultValue": "false",
+					"header": "Panels"
+				}
+			]
+		}
+		]
+	}
+}
+

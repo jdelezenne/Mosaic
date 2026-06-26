@@ -1,0 +1,13 @@
+{
+    "name": "Mosaic.Archive.TAR",
+    "title": "Archive (TAR)",
+    "version": "1.0",
+    "author": "Mosaic",
+    "categories": [
+        "Archive",
+        "Data"
+    ],
+    "modules": [
+        "TAR"
+    ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Mosaic.TTS.UI",
+  "title": "Text-to-Speech UI",
+  "version": "1.0",
+  "description": "UI to generate audio with Text-to-Speech (TTS)",
+  "author": "Mosaic",
+  "icon": "🔊",
+  "kit": "Text-to-Speech",
+  "categories": [
+    "Text-to-Speech",
+    "User Interface",
+    "Audio"
+  ],
+  "modules": [
+    "TTSUI"
+  ],
+  "dependencies": [
+    "Mosaic.TTS"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "ui",
+        "name": "User Interface",
+        "description": "Text-to-Speech UI preferences and settings",
+        "priority": 0,
+        "settings": [
+          {
+            "id": "ui/defaultText",
+            "name": "Default Text",
+            "description": "Default text shown in the TTS input field",
+            "type": "string",
+            "defaultValue": "Welcome to Mosaic! This is a sample text for speech synthesis.",
+            "header": "Input Settings"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Services",
+  "sources": [
+    "Sources/OAuthDeviceFlow.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "libraries": [
+    "MosaicCore"
+  ]
+}
+
+

@@ -1,0 +1,250 @@
+{
+  "name": "Mosaic.UI.Log",
+  "title": "Log",
+  "version": "1.0",
+  "description": "Output log viewer",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "categories": [
+    "User Interface",
+    "System"
+  ],
+  "modules": [
+    "LogView"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "display",
+        "name": "Display",
+        "description": "Configure how log entries are displayed",
+        "settings": [
+          {
+            "id": "ui/showDebugLevel",
+            "name": "Show Debug",
+            "description": "Show debug level log entries",
+            "type": "bool",
+            "defaultValue": "true",
+            "header": "Filtering"
+          },
+          {
+            "id": "ui/showInfoLevel",
+            "name": "Show Info",
+            "description": "Show info level log entries",
+            "type": "bool",
+            "defaultValue": "true",
+            "header": "Filtering"
+          },
+          {
+            "id": "ui/showWarningLevel",
+            "name": "Show Warning",
+            "description": "Show warning level log entries",
+            "type": "bool",
+            "defaultValue": "true",
+            "header": "Filtering"
+          },
+          {
+            "id": "ui/showErrorLevel",
+            "name": "Show Error",
+            "description": "Show error level log entries",
+            "type": "bool",
+            "defaultValue": "true",
+            "header": "Filtering"
+          },
+          {
+            "id": "ui/showCriticalLevel",
+            "name": "Show Critical",
+            "description": "Show critical level log entries",
+            "type": "bool",
+            "defaultValue": "true",
+            "header": "Filtering"
+          },
+          {
+            "id": "ui/showLevel",
+            "name": "Show Level",
+            "description": "Display level for each log entry",
+            "type": "bool",
+            "defaultValue": "true",
+            "header": "Display"
+          },
+          {
+            "id": "ui/showTimestamp",
+            "name": "Show Timestamp",
+            "description": "Display timestamp for each log entry",
+            "type": "bool",
+            "defaultValue": "true",
+            "header": "Display"
+          },
+          {
+            "id": "ui/showCategory",
+            "name": "Show Category",
+            "description": "Display category for each log entry",
+            "type": "bool",
+            "defaultValue": "true",
+            "header": "Display"
+          },
+          {
+            "id": "ui/showLevelAsIcon",
+            "name": "Level as Icons",
+            "description": "Display log levels as icons (🔴) instead of text (ERROR)",
+            "type": "bool",
+            "defaultValue": "true",
+            "header": "Display"
+          },
+          {
+            "id": "ui/levelFilterMode",
+            "name": "Level Filter Mode",
+            "description": "How to display log level filtering options",
+            "type": "enum",
+            "values": [
+              "individual",
+              "minimum"
+            ],
+            "labels": [
+              "Individual Checkboxes",
+              "Minimum Level"
+            ],
+            "defaultValue": "individual",
+            "header": "Filtering"
+          },
+          {
+            "id": "ui/minimumLogLevel",
+            "name": "Minimum Log Level",
+            "description": "Minimum log level to show (when using minimum level filtering)",
+            "type": "enum",
+            "values": [
+              "debug",
+              "info",
+              "warning",
+              "error",
+              "critical"
+            ],
+            "labels": [
+              "Debug",
+              "Info",
+              "Warning",
+              "Error",
+              "Critical"
+            ],
+            "defaultValue": "debug",
+            "header": "Filtering"
+          },
+          {
+            "id": "ui/timeFormat",
+            "name": "Time Format",
+            "description": "Format for displaying timestamps",
+            "type": "enum",
+            "values": [
+              "full",
+              "time",
+              "relative"
+            ],
+            "labels": [
+              "Full Date & Time",
+              "Time Only",
+              "Relative Time"
+            ],
+            "defaultValue": "full",
+            "header": "Display"
+          },
+          {
+            "id": "ui/presentationMode",
+            "name": "Presentation Mode",
+            "description": "How log entries are displayed",
+            "type": "enum",
+            "values": [
+              "list",
+              "text"
+            ],
+            "labels": [
+              "List View",
+              "Text View"
+            ],
+            "defaultValue": "list",
+            "header": "Display"
+          },
+          {
+            "id": "ui/shouldAutoScroll",
+            "name": "Auto Scroll",
+            "description": "Automatically scroll to show new log entries",
+            "type": "bool",
+            "defaultValue": "true",
+            "header": "Behavior"
+          },
+          {
+            "id": "ui/showSourceFile",
+            "name": "Show Source File",
+            "description": "Display source file name for each log entry (DEBUG builds only)",
+            "type": "bool",
+            "defaultValue": "false",
+            "header": "Source Location"
+          },
+          {
+            "id": "ui/showSourceLine",
+            "name": "Show Source Line",
+            "description": "Display source line number for each log entry (DEBUG builds only)",
+            "type": "bool",
+            "defaultValue": "false",
+            "header": "Source Location"
+          },
+          {
+            "id": "ui/showSourceFunction",
+            "name": "Show Source Function",
+            "description": "Display source function name for each log entry (DEBUG builds only)",
+            "type": "bool",
+            "defaultValue": "false",
+            "header": "Source Location"
+          }
+        ]
+      },
+      {
+        "id": "log-colors",
+        "name": "Colors",
+        "description": "Configure colors for different log levels",
+        "after": "log-display",
+        "settings": [
+          {
+            "id": "ui/colors/debug",
+            "name": "Debug Color",
+            "description": "Color for debug level messages",
+            "type": "color",
+            "defaultValue": "gray",
+            "header": "Log Level Colors"
+          },
+          {
+            "id": "ui/colors/info",
+            "name": "Info Color",
+            "description": "Color for info level messages",
+            "type": "color",
+            "defaultValue": "lightgray",
+            "header": "Log Level Colors"
+          },
+          {
+            "id": "ui/colors/warning",
+            "name": "Warning Color",
+            "description": "Color for warning level messages",
+            "type": "color",
+            "defaultValue": "gold",
+            "header": "Log Level Colors"
+          },
+          {
+            "id": "ui/colors/error",
+            "name": "Error Color",
+            "description": "Color for error level messages",
+            "type": "color",
+            "defaultValue": "lightcoral",
+            "header": "Log Level Colors"
+          },
+          {
+            "id": "ui/colors/critical",
+            "name": "Critical Color",
+            "description": "Color for critical level messages",
+            "type": "color",
+            "defaultValue": "255,51,51,255",
+            "header": "Log Level Colors"
+          }
+        ]
+      }
+    ]
+  }
+}

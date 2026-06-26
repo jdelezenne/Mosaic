@@ -1,0 +1,48 @@
+{
+  "name": "Mosaic.Tool.Calculator",
+  "title": "Calculator",
+  "version": "1.0",
+  "description": "A basic calculator tool for arithmetic operations",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "categories": [
+    "Utility"
+  ],
+  "modules": [
+    "Calculator"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "calculator",
+        "name": "Calculator",
+        "settings": [
+          {
+            "id": "displayHeight",
+            "name": "Display Height",
+            "description": "Height of the calculator display area",
+            "type": "float",
+            "defaultValue": "60.0",
+            "section": "Layout"
+          },
+          {
+            "id": "buttonSize",
+            "name": "Button Size",
+            "description": "Size of calculator buttons",
+            "type": "float",
+            "defaultValue": "50.0",
+            "section": "Layout"
+          },
+          {
+            "id": "buttonSpacing",
+            "name": "Button Spacing",
+            "description": "Spacing between calculator buttons",
+            "type": "float",
+            "defaultValue": "4.0",
+            "section": "Layout"
+          }
+        ]
+      }
+    ]
+  }
+}

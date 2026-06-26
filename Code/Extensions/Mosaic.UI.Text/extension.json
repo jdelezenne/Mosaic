@@ -1,0 +1,15 @@
+{
+  "name": "Mosaic.UI.Text",
+  "title": "Text",
+  "version": "1.0",
+  "description": "Plain text viewer",
+  "author": "Mosaic",
+  "icon": "📝",
+  "categories": [
+    "User Interface",
+    "Document"
+  ],
+  "modules": [
+    "TextView"
+  ]
+}

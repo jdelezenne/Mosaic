@@ -1,0 +1,16 @@
+{
+  "name": "RemoteControl",
+  "sources": [
+    "Sources/RemoteControlModule.cpp",
+    "Sources/RemoteControlModule.hpp",
+    "Sources/RemoteControlServer.cpp",
+    "Sources/RemoteControlServer.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "libraries": [
+      "MosaicServerCore",
+      "MosaicUI"
+  ]
+}

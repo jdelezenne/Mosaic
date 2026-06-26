@@ -1,0 +1,22 @@
+{
+  "name": "PythonUI",
+  "sources": [
+    "Sources/PythonUIModule.cpp",
+    "Sources/PythonUIModule.hpp",
+    "Sources/PythonConsoleView.cpp",
+    "Sources/PythonConsoleView.hpp",
+    "Sources/Panels/PythonConsolePanel.cpp",
+    "Sources/Panels/PythonConsolePanel.hpp",
+    "Sources/Panels/PythonEditorPanel.cpp",
+    "Sources/Panels/PythonEditorPanel.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "libraries": [
+    "MosaicUI"
+  ],
+  "dependencies": [
+    "Mosaic.Tool.Python.Python"
+  ]
+}

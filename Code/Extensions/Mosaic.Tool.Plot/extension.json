@@ -1,0 +1,16 @@
+{
+  "name": "Mosaic.Tool.Plot",
+  "title": "Plot",
+  "version": "1.0",
+  "description": "Plot mathematical expressions using ExprTk",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "categories": [
+    "Utility"
+  ],
+  "modules": [
+    "Plot"
+  ]
+}
+
+

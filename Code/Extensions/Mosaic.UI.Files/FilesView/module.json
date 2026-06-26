@@ -1,0 +1,10 @@
+{
+  "name": "FilesView",
+  "includes": [
+    "Sources"
+  ],
+  "dependencies": [
+    "MosaicWorkspace",
+    "Mosaic.UI.Files.UI"
+  ]
+}

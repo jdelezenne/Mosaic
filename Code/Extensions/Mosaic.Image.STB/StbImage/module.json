@@ -1,0 +1,9 @@
+{
+	"name": "StbImage",
+	"includes": [
+        "Sources"
+	],
+	"dependencies": [
+        "MosaicCore"
+	]
+}

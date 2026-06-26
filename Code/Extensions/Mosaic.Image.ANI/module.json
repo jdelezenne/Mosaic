@@ -1,0 +1,12 @@
+{
+  "name": "ANI",
+  "includes": [
+    "Sources"
+  ],
+  "dependencies": [
+    "Mosaic.Media.RIFF",
+    "Mosaic.Image.BMP",
+    "Mosaic.Image.ICO",
+    "MosaicCore"
+  ]
+}

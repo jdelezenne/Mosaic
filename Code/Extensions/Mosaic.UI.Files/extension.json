@@ -1,0 +1,309 @@
+{
+  "name": "Mosaic.UI.Files",
+  "title": "Files",
+  "version": "1.0",
+  "description": "File browser",
+  "author": "Mosaic",
+  "icon": "🗂️",
+  "categories": [
+    "User Interface",
+    "Utility"
+  ],
+  "modules": [
+    "UI",
+    "FilesView",
+    "FoldersView",
+    "NavigationView",
+    "SearchView"
+  ],
+  "dependencies": [
+    "Mosaic.Files"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "filesGeneral",
+        "name": "General",
+        "description": "General settings of the file browser",
+        "settings": [
+          {
+            "id": "showHiddenFiles",
+            "name": "Show hidden files",
+            "description": "Display files and folders marked as hidden",
+            "type": "bool",
+            "defaultValue": "false"
+          },
+          {
+            "id": "showSystemFiles",
+            "name": "Show system files",
+            "description": "Display files and folders marked as system",
+            "type": "bool",
+            "defaultValue": "false"
+          },
+          {
+            "id": "useSystemIcons",
+            "name": "Use system icons when available",
+            "description": "Use native system icons",
+            "type": "bool",
+            "defaultValue": "true",
+            "header": "Icons"
+          }
+        ]
+      },
+      {
+        "id": "files",
+        "name": "Files",
+        "description": "File browser",
+        "settings": [
+          {
+            "id": "defaultPath",
+            "name": "Default folder",
+            "description": "Starting folder and Home button destination. Leave empty to use the user home directory.",
+            "type": "string",
+            "defaultValue": ""
+          },
+          {
+            "id": "useFolderAsTitle",
+            "name": "Title shows current folder",
+            "description": "When enabled, the view title follows the current folder name",
+            "type": "bool",
+            "defaultValue": "false",
+            "header": "Title"
+          },
+          {
+            "id": "previewMode",
+            "name": "Default item preview",
+            "description": "Choose how items are previewed in Icons/Tiles views",
+            "type": "enum",
+            "values": [
+              "Icon",
+              "Thumbnail",
+              "LiveThumbnail"
+            ],
+            "labels": [
+              "Icon",
+              "Thumbnail",
+              "Live thumbnail"
+            ],
+            "defaultValue": "Thumbnail",
+            "header": "Preview"
+          },
+          {
+            "id": "thumbnailBackground",
+            "name": "Thumbnail background",
+            "description": "Background behind thumbnails in Icons/Tiles",
+            "type": "enum",
+            "values": [
+              "Transparent",
+              "Checkered",
+              "Filled",
+              "Slashed"
+            ],
+            "labels": [
+              "Transparent",
+              "Checkered",
+              "Filled",
+              "Slashed"
+            ],
+            "defaultValue": "Transparent",
+            "header": "Preview"
+          },
+          {
+            "id": "thumbnailFillColor",
+            "name": "Fill color",
+            "description": "Background color for filled mode",
+            "type": "color",
+            "defaultValue": "235,235,235,255",
+            "header": "Preview",
+            "dependsOn": "thumbnailBackground",
+            "dependsOnValue": "Filled"
+          },
+          {
+            "id": "thumbnailCheckerSize",
+            "name": "Checker size",
+            "description": "Size of checkered pattern squares in pixels",
+            "type": "int",
+            "defaultValue": "8",
+            "minValue": "4",
+            "maxValue": "32",
+            "header": "Preview",
+            "dependsOn": "thumbnailBackground",
+            "dependsOnValue": "Checkered"
+          },
+          {
+            "id": "thumbnailCheckerColor1",
+            "name": "Checker color 1",
+            "description": "First color of checkered pattern",
+            "type": "color",
+            "defaultValue": "200,200,200,255",
+            "header": "Preview",
+            "dependsOn": "thumbnailBackground",
+            "dependsOnValue": "Checkered"
+          },
+          {
+            "id": "thumbnailCheckerColor2",
+            "name": "Checker color 2",
+            "description": "Second color of checkered pattern",
+            "type": "color",
+            "defaultValue": "150,150,150,255",
+            "header": "Preview",
+            "dependsOn": "thumbnailBackground",
+            "dependsOnValue": "Checkered"
+          },
+          {
+            "id": "thumbnailSlashDirection",
+            "name": "Slash direction",
+            "description": "Direction of diagonal lines",
+            "type": "enum",
+            "values": [
+              "Forward",
+              "Backward"
+            ],
+            "labels": [
+              "Forward",
+              "Backward"
+            ],
+            "defaultValue": "Forward",
+            "header": "Preview",
+            "dependsOn": "thumbnailBackground",
+            "dependsOnValue": "Slashed"
+          },
+          {
+            "id": "thumbnailSlashThickness",
+            "name": "Slash thickness",
+            "description": "Thickness of diagonal lines in pixels",
+            "type": "int",
+            "defaultValue": "12",
+            "minValue": "1",
+            "maxValue": "48",
+            "header": "Preview",
+            "dependsOn": "thumbnailBackground",
+            "dependsOnValue": "Slashed"
+          },
+          {
+            "id": "animateThumbnailsHoverOnly",
+            "name": "Animate thumbnails on hover only",
+            "description": "Only animate thumbnails when hovering over them. Improves performance with many animated files.",
+            "type": "bool",
+            "defaultValue": "false",
+            "header": "Animation"
+          }
+        ]
+      },
+      {
+        "id": "navigation",
+        "name": "Navigation",
+        "description": "Sections visible in the Navigation view",
+        "settings": [
+          {
+            "id": "navigation/showVolumes",
+            "name": "Show Volumes",
+            "type": "bool",
+            "defaultValue": "true"
+          },
+          {
+            "id": "navigation/showLocations",
+            "name": "Show Locations",
+            "type": "bool",
+            "defaultValue": "true"
+          },
+          {
+            "id": "navigation/showRecent",
+            "name": "Show Recent",
+            "type": "bool",
+            "defaultValue": "true"
+          },
+          {
+            "id": "navigation/showFavorites",
+            "name": "Show Favorites",
+            "type": "bool",
+            "defaultValue": "true"
+          },
+          {
+            "id": "navigation/useSystemDialog",
+            "name": "Use dialogs for Favorites",
+            "description": "Use directory dialogs instead of text input for Favorites",
+            "type": "bool",
+            "defaultValue": "true"
+          }
+        ]
+      },
+      {
+        "id": "navigationFavorites",
+        "name": "Favorites",
+        "description": "List of favorite paths for Navigation view",
+        "settings": [
+          {
+            "id": "navigation/favorites",
+            "name": "Favorites",
+            "type": "stringArray",
+            "hidden": true
+          }
+        ]
+      },
+      {
+        "id": "navigationLocations",
+        "name": "Locations",
+        "description": "Known folders shown in Navigation",
+        "settings": [
+          {
+            "id": "navigation/locations/showHome",
+            "name": "Home",
+            "type": "bool",
+            "defaultValue": "true"
+          },
+          {
+            "id": "navigation/locations/showDesktop",
+            "name": "Desktop",
+            "type": "bool",
+            "defaultValue": "true"
+          },
+          {
+            "id": "navigation/locations/showDocuments",
+            "name": "Documents",
+            "type": "bool",
+            "defaultValue": "true"
+          },
+          {
+            "id": "navigation/locations/showDownloads",
+            "name": "Downloads",
+            "type": "bool",
+            "defaultValue": "true"
+          },
+          {
+            "id": "navigation/locations/showPictures",
+            "name": "Pictures",
+            "type": "bool",
+            "defaultValue": "false"
+          },
+          {
+            "id": "navigation/locations/showMusic",
+            "name": "Music",
+            "type": "bool",
+            "defaultValue": "false"
+          },
+          {
+            "id": "navigation/locations/showMovies",
+            "name": "Movies",
+            "type": "bool",
+            "defaultValue": "false"
+          }
+        ]
+      },
+      {
+        "id": "folders",
+        "name": "Folders",
+        "description": "Folders view options",
+        "settings": [
+          {
+            "id": "folders/followFilesView",
+            "name": "Sync with active Files View",
+            "description": "Automatically select and scroll to the active Files view location",
+            "type": "bool",
+            "defaultValue": "false"
+          }
+        ]
+      }
+    ]
+  }
+}

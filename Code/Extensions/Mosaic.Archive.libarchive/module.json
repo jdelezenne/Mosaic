@@ -1,0 +1,10 @@
+{
+	"name": "ArchiveLib",
+	"includes": [
+		"Sources"
+	],
+	"dependencies": [
+		"MosaicCore"
+	]
+}
+

@@ -1,0 +1,75 @@
+{
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8080,
+    "maxConnections": 100,
+    "threadCount": 4,
+    "timeout": 30
+  },
+  "services": {
+    "marketplace": {
+      "enabled": true,
+      "allowUploads": true,
+      "maxPackageSize": "100MB",
+      "allowedExtensions": [
+        ".mosaicpkg"
+      ]
+    },
+    "smtp": {
+      "enabled": true,
+      "host": "direct",
+      "port": 25,
+      "ssl": false,
+      "username": "",
+      "password": "",
+      "from": "no-reply@mosaic.local"
+    },
+    "updates": {
+      "enabled": true,
+      "checkInterval": "24h"
+    },
+    "analytics": {
+      "enabled": false,
+      "anonymize": true
+    },
+    "auth": {
+      "enabled": false,
+      "requireVerification": false
+    }
+  },
+  "database": {
+    "path": "database/mosaic.db",
+    "backupInterval": "6h",
+    "maxBackups": 10
+  },
+  "storage": {
+    "packagesPath": "packages",
+    "assetsPath": "assets",
+    "tempPath": "temp",
+    "cleanupInterval": "1h"
+  },
+  "directories": {
+    "useSystemDirectories": true,
+    "dataPath": "server-data"
+  },
+  "security": {
+    "allowedOrigins": [
+      "*"
+    ],
+    "rateLimit": {
+      "enabled": true,
+      "requestsPerMinute": 60,
+      "burstSize": 10
+    },
+    "uploadScan": {
+      "enabled": true,
+      "maxScanTime": "30s"
+    }
+  },
+  "logging": {
+    "level": "info",
+    "file": "logs/server.log",
+    "maxFileSize": "10MB",
+    "maxFiles": 5
+  }
+}

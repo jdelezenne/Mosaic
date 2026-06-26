@@ -1,0 +1,14 @@
+{
+  "name": "Mosaic.Tool.Python",
+  "title": "Python",
+  "description": "Python scripting environment",
+  "author": "Mosaic",
+  "version": "1.0.0",
+  "icon": "icon.png",
+  "categories": [
+    "Utility"
+  ],
+  "modules": [
+    "Python"
+  ]
+}

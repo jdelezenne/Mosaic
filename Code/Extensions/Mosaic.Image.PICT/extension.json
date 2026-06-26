@@ -1,0 +1,14 @@
+{
+  "name": "Mosaic.Image.PICT",
+  "title": "PICT Image",
+  "description": "Apple Macintosh Picture (PICT)",
+  "author": "Mosaic",
+  "version": "1.0.0",
+  "icon": "icon.png",
+  "categories": [
+    "Image"
+  ],
+  "modules": [
+    "PICT"
+  ]
+}

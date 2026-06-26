@@ -1,0 +1,6 @@
+MOSAIC_ADD_EXTENSION(
+    NAME "Mosaic.UI.Palette"
+    EXTENSION_FILE "${CMAKE_CURRENT_SOURCE_DIR}/extension.json"
+)
+
+

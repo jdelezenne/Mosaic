@@ -1,0 +1,9 @@
+{
+  "name": "HexView",
+  "includes": [
+    "Sources"
+  ],
+  "dependencies": [
+    "MosaicUI"
+  ]
+}

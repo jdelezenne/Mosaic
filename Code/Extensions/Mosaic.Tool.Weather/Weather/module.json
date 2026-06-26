@@ -1,0 +1,19 @@
+{
+  "name": "Weather",
+  "sources": [
+    "Sources/WeatherModule.cpp",
+    "Sources/WeatherModule.hpp",
+    "Sources/WeatherView.cpp",
+    "Sources/WeatherView.hpp",
+    "Sources/WeatherService.cpp",
+    "Sources/WeatherService.hpp",
+    "Sources/WeatherData.hpp",
+    "Sources/WeatherUtilities.cpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "libraries": [
+    "MosaicUI"
+  ]
+}

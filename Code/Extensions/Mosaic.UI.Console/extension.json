@@ -1,0 +1,14 @@
+{
+  "name": "Mosaic.UI.Console",
+  "title": "Console View",
+  "description": "Interactive command console",
+  "author": "Mosaic",
+  "version": "1.0",
+  "icon": "icon.png",
+  "categories": [
+    "Utility"
+  ],
+  "modules": [
+    "Console"
+  ]
+}

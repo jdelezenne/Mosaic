@@ -1,0 +1,11 @@
+{
+	"name": "PaletteView",
+	"includes": [
+		"Sources"
+	],
+	"dependencies": [
+		"MosaicWorkspace"
+	]
+}
+
+

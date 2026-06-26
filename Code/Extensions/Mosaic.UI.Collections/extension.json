@@ -1,0 +1,19 @@
+{
+  "name": "Mosaic.UI.Collections",
+  "title": "Collections",
+  "version": "1.0",
+  "description": "Manage regular and smart collections of files",
+  "author": "Mosaic",
+  "icon": "🗃️",
+  "categories": [
+    "User Interface",
+    "Utility"
+  ],
+  "modules": [
+    "UI",
+    "CollectionsView"
+  ],
+  "dependencies": [
+    "Mosaic.UI.Files"
+  ]
+}

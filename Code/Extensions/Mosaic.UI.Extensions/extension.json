@@ -1,0 +1,16 @@
+{
+  "name": "Mosaic.UI.Extensions",
+  "title": "Extensions",
+  "version": "1.0",
+  "description": "Extension management user interface",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "categories": [
+    "User Interface",
+    "System"
+  ],
+  "modules": [
+    "ExtensionsView",
+    "AssociationsView"
+  ]
+}

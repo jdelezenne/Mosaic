@@ -1,0 +1,17 @@
+{
+  "name": "Dictionary",
+  "sources": [
+    "Sources/DictionaryModule.cpp",
+    "Sources/DictionaryModule.hpp",
+    "Sources/DictionaryView.cpp",
+    "Sources/DictionaryView.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "libraries": [
+    "MosaicUI"
+  ]
+}
+
+

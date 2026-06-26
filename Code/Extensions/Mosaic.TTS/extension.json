@@ -1,0 +1,82 @@
+{
+  "name": "Mosaic.TTS",
+  "title": "Text-to-Speech",
+  "version": "1.0",
+  "description": "Text-to-Speech (TTS) functionality with PCM provider",
+  "author": "Mosaic",
+  "icon": "🔊",
+  "kit": "Text-to-Speech",
+  "categories": [
+    "Text-to-Speech",
+    "Audio"
+  ],
+  "modules": [
+    "TTS"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "general",
+        "name": "General",
+        "description": "Text-to-speech settings and preferences",
+        "priority": 0,
+        "settings": [
+          {
+            "id": "provider",
+            "name": "Default Provider",
+            "description": "TTS provider identifier",
+            "type": "string",
+            "defaultValue": "",
+            "header": "Provider Settings"
+          },
+          {
+            "id": "voice",
+            "name": "Default Voice",
+            "description": "Voice identifier",
+            "type": "string",
+            "defaultValue": "",
+            "header": "Voice Settings"
+          },
+          {
+            "id": "language",
+            "name": "Language",
+            "description": "Language code (e.g., en-US)",
+            "type": "string",
+            "defaultValue": "",
+            "header": "Voice Settings"
+          },
+          {
+            "id": "speed",
+            "name": "Speaking Rate",
+            "description": "Playback speed multiplier",
+            "type": "float",
+            "min": "0.5",
+            "max": "2.0",
+            "defaultValue": "1.0",
+            "header": "Playback Settings"
+          },
+          {
+            "id": "pitch",
+            "name": "Pitch (semitones)",
+            "description": "Pitch shift in semitones",
+            "type": "float",
+            "min": "-12",
+            "max": "12",
+            "defaultValue": "0",
+            "header": "Playback Settings"
+          },
+          {
+            "id": "volume",
+            "name": "Volume",
+            "description": "Output volume (0..1)",
+            "type": "float",
+            "min": "0",
+            "max": "1",
+            "defaultValue": "1.0",
+            "header": "Playback Settings"
+          }
+        ]
+      }
+    ]
+  }
+}

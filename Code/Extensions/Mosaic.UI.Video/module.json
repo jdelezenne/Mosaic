@@ -1,0 +1,15 @@
+{
+  "name": "Video",
+  "sources": [
+    "Sources/VideoViewModule.cpp",
+    "Sources/VideoViewModule.hpp",
+    "Sources/VideoView.cpp",
+    "Sources/VideoView.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "dependencies": [
+    "MosaicUI"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+	"name": "ImageView",
+	"includes": [
+		"Sources"
+	],
+	"dependencies": [
+		"MosaicWorkspace"
+	]
+}

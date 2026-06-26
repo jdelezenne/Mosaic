@@ -1,0 +1,10 @@
+{
+    "name": "DiskImageView",
+    "includes": [
+        "Sources"
+    ],
+    "dependencies": [
+        "MosaicUI",
+        "Mosaic.DiskImage.ISO"
+    ]
+}

@@ -1,0 +1,16 @@
+{
+    "name": "Mosaic.UI.DiskImage",
+    "title": "Disk Image View",
+    "version": "1.0",
+    "author": "Mosaic",
+    "categories": [
+        "UI"
+    ],
+    "modules": [
+        "DiskImageView"
+    ],
+    "dependencies": [
+        "Mosaic.DiskImage.ISO",
+        "Mosaic.UI.Archive"
+    ]
+}

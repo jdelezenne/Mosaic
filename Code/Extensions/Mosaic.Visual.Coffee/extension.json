@@ -1,0 +1,89 @@
+{
+  "name": "Mosaic.Visual.Coffee",
+  "title": "Coffee",
+  "description": "Interactive latte-art coffee cup. Drag to pour milk and stir; double-click to reset.",
+  "author": "Mosaic",
+  "version": "2.0.0",
+  "icon": "icon.png",
+  "categories": [
+    "Utility",
+    "Visuals"
+  ],
+  "modules": [
+    "Coffee"
+  ],
+  "dependencies": [
+    "Mosaic.Visuals"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "CoffeeBackgroundProvider",
+        "name": "Coffee",
+        "description": "Settings for the interactive coffee visual.",
+        "settings": [
+          {
+            "id": "coffee.swirlSpeed",
+            "name": "Idle Swirl",
+            "description": "How quickly the coffee swirls when you are not pouring.",
+            "type": "float",
+            "defaultValue": "0.8",
+            "minValue": "0.0",
+            "maxValue": "3.0",
+            "section": "Interaction"
+          },
+          {
+            "id": "coffee.pourStrength",
+            "name": "Pour Strength",
+            "description": "How much milk is poured while dragging.",
+            "type": "float",
+            "defaultValue": "0.6",
+            "minValue": "0.1",
+            "maxValue": "3.0",
+            "section": "Interaction"
+          },
+          {
+            "id": "coffee.stirStrength",
+            "name": "Stir Strength",
+            "description": "How strongly mouse movement stirs the cup.",
+            "type": "float",
+            "defaultValue": "0.8",
+            "minValue": "0.1",
+            "maxValue": "3.0",
+            "section": "Interaction"
+          },
+          {
+            "id": "coffee.dyeDissipation",
+            "name": "Milk Fade",
+            "description": "How quickly poured milk fades (closer to 1 keeps patterns longer).",
+            "type": "float",
+            "defaultValue": "0.997",
+            "minValue": "0.95",
+            "maxValue": "1.0",
+            "section": "Simulation"
+          },
+          {
+            "id": "coffee.velocityDissipation",
+            "name": "Flow Damping",
+            "description": "How quickly motion settles (closer to 1 keeps swirling longer).",
+            "type": "float",
+            "defaultValue": "0.985",
+            "minValue": "0.9",
+            "maxValue": "1.0",
+            "section": "Simulation"
+          },
+          {
+            "id": "coffee.pressureIterations",
+            "name": "Simulation Quality",
+            "description": "Pressure solver iterations. Higher looks smoother, costs more GPU.",
+            "type": "int",
+            "defaultValue": "16",
+            "minValue": "4",
+            "maxValue": "40",
+            "section": "Simulation"
+          }
+        ]
+      }
+    ]
+  }
+}

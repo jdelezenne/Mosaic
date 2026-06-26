@@ -1,0 +1,9 @@
+{
+    "name": "ICNS",
+    "includes": [
+        "Sources"
+    ],
+    "dependencies": [
+        "Mosaic.Image.PNG"
+    ]
+}

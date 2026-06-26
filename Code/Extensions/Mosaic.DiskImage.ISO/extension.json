@@ -1,0 +1,14 @@
+{
+    "name": "Mosaic.DiskImage.ISO",
+    "title": "Disk Image (ISO9660)",
+    "version": "1.0",
+    "author": "Mosaic",
+    "categories": [
+        "DiskImage",
+        "Data"
+    ],
+    "modules": [
+        "ISO"
+    ]
+}
+

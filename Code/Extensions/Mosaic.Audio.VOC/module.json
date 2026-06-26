@@ -1,0 +1,6 @@
+{
+    "name": "VOC",
+    "includes": [
+        "Sources"
+    ]
+}

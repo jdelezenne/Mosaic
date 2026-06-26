@@ -1,0 +1,40 @@
+{
+  "name": "Mosaic.Tool.Dictionary",
+  "title": "Dictionary",
+  "version": "1.0",
+  "description": "Look up word definitions and synonyms",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "categories": [
+    "Utility"
+  ],
+  "modules": [
+    "Dictionary"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "dictionary",
+        "name": "Dictionary",
+        "settings": [
+          {
+            "id": "apiBaseUrl",
+            "name": "API Base URL",
+            "description": "Base URL for dictionary API",
+            "type": "string",
+            "defaultValue": "https://api.dictionaryapi.dev/api/v2/entries",
+            "section": "Network"
+          },
+          {
+            "id": "suggestionApiBaseUrl",
+            "name": "Suggestions API Base URL",
+            "description": "Base URL for suggestions (e.g., Datamuse /sug)",
+            "type": "string",
+            "defaultValue": "https://api.datamuse.com/sug",
+            "section": "Network"
+          }
+        ]
+      }
+    ]
+  }
+}

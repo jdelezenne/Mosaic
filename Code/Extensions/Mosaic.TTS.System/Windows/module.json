@@ -1,0 +1,15 @@
+{
+  "name": "Windows",
+  "sources": [
+    "Sources/WindowsTtsModule.cpp",
+    "Sources/WindowsTtsModule.hpp",
+    "Sources/WindowsTtsProvider.cpp",
+    "Sources/WindowsTtsProvider.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "platforms": [
+    "Windows"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "MarketplaceView",
+  "sources": [
+    "Sources/MarketplaceModule.cpp",
+    "Sources/MarketplaceModule.hpp",
+    "Sources/MarketplaceView.cpp",
+    "Sources/MarketplaceView.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "libraries": [
+    "MosaicUI"
+  ]
+}

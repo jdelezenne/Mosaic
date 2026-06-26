@@ -1,0 +1,11 @@
+{
+    "name": "AVI",
+    "includes": [
+        "Sources"
+    ],
+    "dependencies": [
+        "Mosaic.Media.RIFF",
+        "Mosaic.Image.BMP"
+    ]
+}
+

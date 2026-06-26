@@ -1,0 +1,11 @@
+{
+  "name": "NavigationView",
+  "includes": [
+    "Sources"
+  ],
+  "dependencies": [
+    "MosaicWorkspace",
+    "Mosaic.UI.Files.UI"
+  ]
+}
+

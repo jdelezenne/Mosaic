@@ -1,0 +1,13 @@
+{
+  "name": "Mosaic.UI.Video",
+  "title": "Video View",
+  "version": "1.0",
+  "author": "Mosaic",
+  "categories": [
+    "UI",
+    "Video"
+  ],
+  "modules": [
+    "Video"
+  ]
+}

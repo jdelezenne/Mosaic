@@ -1,0 +1,14 @@
+{
+	"name": "Mosaic.Archive.libarchive",
+	"title": "Archive (libarchive)",
+	"version": "1.0",
+	"author": "Mosaic",
+	"icon": "icon.png",
+	"categories": [
+		"Archive",
+		"Data"
+	],
+	"modules": [
+		"ArchiveLib"
+	]
+}

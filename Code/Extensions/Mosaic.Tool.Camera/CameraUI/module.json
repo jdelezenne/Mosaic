@@ -1,0 +1,20 @@
+{
+  "name": "CameraUI",
+  "sources": [
+    "Sources/CameraUIModule.cpp",
+    "Sources/CameraUIModule.hpp",
+    "Sources/CameraView.cpp",
+    "Sources/CameraView.hpp",
+    "Sources/Platform/macOS/ImageWrite.mm",
+    "Sources/Platform/macOS/ImageWrite.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "libraries": [
+    "MosaicUI"
+  ],
+  "dependencies": [
+    "Mosaic.Tool.Camera.Camera"
+  ]
+}

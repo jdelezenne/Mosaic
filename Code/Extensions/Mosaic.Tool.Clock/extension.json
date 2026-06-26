@@ -1,0 +1,134 @@
+{
+  "name": "Mosaic.Tool.Clock",
+  "title": "Clock",
+  "version": "1.0",
+  "description": "A visual analog clock",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "categories": [
+    "Utility"
+  ],
+  "modules": [
+    "Clock"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "clock",
+        "name": "Clock",
+        "settings": [
+          {
+            "id": "showDigitalTime",
+            "name": "Show Digital Time",
+            "description": "Display digital time below the analog clock",
+            "type": "bool",
+            "defaultValue": "false",
+            "section": "Display"
+          },
+          {
+            "id": "show24HourFormat",
+            "name": "24-Hour Format",
+            "description": "Use 24-hour time format for digital display",
+            "type": "bool",
+            "defaultValue": "true",
+            "section": "Display",
+            "dependsOn": "showDigitalTime",
+            "dependsOnValue": "true"
+          },
+          {
+            "id": "useFixedSize",
+            "name": "Fixed Size",
+            "description": "Use fixed window size instead of custom size",
+            "type": "bool",
+            "defaultValue": "true",
+            "section": "Layout"
+          },
+          {
+            "id": "customWidth",
+            "name": "Custom Width",
+            "description": "Custom window width (when fixed size is disabled)",
+            "type": "int",
+            "defaultValue": "400",
+            "section": "Layout",
+            "dependsOn": "useFixedSize",
+            "dependsOnValue": "false"
+          },
+          {
+            "id": "customHeight",
+            "name": "Custom Height",
+            "description": "Custom window height (when fixed size is disabled)",
+            "type": "int",
+            "defaultValue": "450",
+            "section": "Layout",
+            "dependsOn": "useFixedSize",
+            "dependsOnValue": "false"
+          },
+          {
+            "id": "faceBackgroundColor",
+            "name": "Clock Face Background",
+            "description": "Background color of the clock face",
+            "type": "color",
+            "defaultValue": "gray@71%",
+            "section": "Colors"
+          },
+          {
+            "id": "faceBorderColor",
+            "name": "Clock Face Border",
+            "description": "Border color of the clock face",
+            "type": "color",
+            "defaultValue": "white@78%",
+            "section": "Colors"
+          },
+          {
+            "id": "hourHandColor",
+            "name": "Hour Hand",
+            "description": "Color of the hour hand",
+            "type": "color",
+            "defaultValue": "white",
+            "section": "Colors"
+          },
+          {
+            "id": "minuteHandColor",
+            "name": "Minute Hand",
+            "description": "Color of the minute hand",
+            "type": "color",
+            "defaultValue": "white",
+            "section": "Colors"
+          },
+          {
+            "id": "secondHandColor",
+            "name": "Second Hand",
+            "description": "Color of the second hand",
+            "type": "color",
+            "defaultValue": "255,99,99,255",
+            "section": "Colors"
+          },
+          {
+            "id": "numbersColor",
+            "name": "Numbers",
+            "description": "Color of the hour numbers",
+            "type": "color",
+            "defaultValue": "white",
+            "section": "Colors"
+          },
+          {
+            "id": "markersColor",
+            "name": "Hour Markers",
+            "description": "Color of the hour markers",
+            "type": "color",
+            "defaultValue": "white@86%",
+            "section": "Colors"
+          },
+          {
+            "id": "digitalTextColor",
+            "name": "Digital Text",
+            "description": "Color of the digital time display",
+            "type": "color",
+            "defaultValue": "lightgray",
+            "section": "Colors"
+          }
+        ]
+      }
+    ]
+  }
+}

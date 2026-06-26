@@ -1,0 +1,56 @@
+{
+  "name": "Mosaic.Tool.Terminal",
+  "title": "Terminal",
+  "version": "1.0",
+  "description": "System terminal integration",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "categories": [
+    "Utility"
+  ],
+  "modules": [
+    "Terminal"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "terminal",
+        "name": "Terminal",
+        "settings": [
+          {
+            "id": "inputHeight",
+            "name": "Input Height",
+            "description": "Height of the command input area",
+            "type": "float",
+            "defaultValue": "25.0",
+            "section": "Layout"
+          },
+          {
+            "id": "bottomPadding",
+            "name": "Bottom Padding",
+            "description": "Padding at the bottom of the terminal",
+            "type": "float",
+            "defaultValue": "10.0",
+            "section": "Layout"
+          },
+          {
+            "id": "maxOutputLines",
+            "name": "Max Output Lines",
+            "description": "Maximum number of output lines to keep in history",
+            "type": "int",
+            "defaultValue": "1000",
+            "section": "Behavior"
+          },
+          {
+            "id": "maxHistorySize",
+            "name": "Command History Size",
+            "description": "Maximum number of commands to keep in history",
+            "type": "int",
+            "defaultValue": "100",
+            "section": "Behavior"
+          }
+        ]
+      }
+    ]
+  }
+}

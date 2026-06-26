@@ -1,0 +1,15 @@
+{
+	"name": "Mosaic.Image.STB",
+	"title": "STB",
+	"description": "STB Image (stb_image)",
+	"author": "Mosaic",
+	"version": "1.0",
+	"icon": "icon.png",
+	"categories": [
+		"Data",
+		"Image"
+	],
+	"modules": [
+		"StbImage"
+	]
+}

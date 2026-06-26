@@ -1,0 +1,17 @@
+{
+  "name": "Mosaic.Audio.WAV",
+  "title": "Audio (WAV)",
+  "version": "1.0",
+  "author": "Mosaic",
+  "categories": [
+    "Audio",
+    "Data"
+  ],
+  "modules": [
+    "WAV"
+  ],
+  "dependencies": [
+    "Mosaic.Media.RIFF"
+  ]
+}
+

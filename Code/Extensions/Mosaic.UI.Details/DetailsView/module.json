@@ -1,0 +1,15 @@
+{
+  "name": "DetailsView",
+  "sources": [
+    "Sources/DetailsViewModule.cpp",
+    "Sources/DetailsViewModule.hpp",
+    "Sources/DetailsView.cpp",
+    "Sources/DetailsView.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "dependencies": [
+    "MosaicWorkspace"
+  ]
+}

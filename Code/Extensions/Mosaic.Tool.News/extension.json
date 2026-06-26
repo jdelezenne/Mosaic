@@ -1,0 +1,91 @@
+{
+  "name": "Mosaic.Tool.News",
+  "title": "News",
+  "version": "1.0.0",
+  "description": "Browse top headlines and articles with filters for language, time, and region.",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "categories": [
+    "Utility",
+    "Data"
+  ],
+  "modules": [
+    "News"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "news",
+        "name": "News",
+        "description": "News data source and display settings",
+        "settings": [
+          {
+            "id": "api/baseUrl",
+            "name": "API Base URL",
+            "description": "Base URL of the news API (e.g., https://gnews.io/api/v4)",
+            "type": "string",
+            "defaultValue": "https://gnews.io/api/v4"
+          },
+          {
+            "id": "api/key",
+            "name": "API Key",
+            "description": "API key/token for the news service",
+            "type": "password",
+            "defaultValue": ""
+          },
+          {
+            "id": "filters/language",
+            "name": "Language",
+            "description": "Article language (ISO code, e.g., en, fr, es)",
+            "type": "string",
+            "defaultValue": "en"
+          },
+          {
+            "id": "filters/country",
+            "name": "Country",
+            "description": "Country filter (ISO 3166-1 alpha-2, e.g., US, FR)",
+            "type": "string",
+            "defaultValue": ""
+          },
+          {
+            "id": "filters/category",
+            "name": "Category",
+            "description": "Optional category (e.g., general, world, business, technology)",
+            "type": "string",
+            "defaultValue": ""
+          },
+          {
+            "id": "filters/maxAgeHours",
+            "name": "Max Age (hours)",
+            "description": "Fetch articles published within the last N hours",
+            "type": "int",
+            "defaultValue": "24"
+          },
+          {
+            "id": "ui/compactCards",
+            "name": "Compact Cards",
+            "description": "Use compact article cards",
+            "type": "bool",
+            "defaultValue": "true"
+          },
+          {
+            "id": "ui/showImages",
+            "name": "Show Images",
+            "description": "Display article images when available",
+            "type": "bool",
+            "defaultValue": "true"
+          },
+          {
+            "id": "ui/summaryMaxLines",
+            "name": "Summary Max Lines",
+            "description": "Maximum number of lines shown for article summary",
+            "type": "int",
+            "defaultValue": "3"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+

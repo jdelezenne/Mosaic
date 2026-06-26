@@ -1,0 +1,14 @@
+{
+  "name": "Mosaic.AI.LLM",
+  "title": "Large Language Model",
+  "version": "1.0",
+  "description": "Core interface and types for Large Language Model providers",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "categories": [
+    "AI"
+  ],
+  "modules": [
+    "Core"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Plot",
+  "sources": [
+    "Sources/PlotModule.cpp",
+    "Sources/PlotModule.hpp",
+    "Sources/PlotView.cpp",
+    "Sources/PlotView.hpp"
+  ],
+  "libraries": [
+    "MosaicUI"
+  ]
+}

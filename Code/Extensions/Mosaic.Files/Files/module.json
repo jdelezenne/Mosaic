@@ -1,0 +1,16 @@
+{
+  "name": "Files",
+  "includes": [
+    "Sources"
+  ],
+  "sources": [
+    "Sources/FilesModule.cpp",
+    "Sources/FilesModule.hpp",
+    "Sources/SearchTypes.hpp",
+    "Sources/FileSearcher.hpp",
+    "Sources/FileSearcher.cpp"
+  ],
+  "dependencies": [
+    "MosaicWorkspace"
+  ]
+}

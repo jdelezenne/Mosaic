@@ -1,0 +1,15 @@
+{
+	"name": "Mosaic.DiskImage.DMG",
+	"title": "Disk Image (Apple DMG)",
+	"version": "1.0",
+	"author": "Mosaic",
+	"categories": [
+		"DiskImage",
+		"Data"
+	],
+	"modules": [
+		"DMG"
+	]
+}
+
+

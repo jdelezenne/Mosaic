@@ -1,0 +1,20 @@
+{
+  "name": "Camera",
+  "sources": [
+    "Sources/CameraModule.cpp",
+    "Sources/CameraModule.hpp",
+    "Sources/CameraService.cpp",
+    "Sources/CameraService.hpp",
+    "Sources/Platform/macOS/CameraService.mm",
+    "Sources/Platform/macOS/CameraService.hpp",
+    "Sources/Platform/Windows/CameraService.cpp",
+    "Sources/Platform/Windows/CameraService.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "dependencies": [
+    "MosaicUI"
+  ],
+  "cmake": "module.cmake"
+}

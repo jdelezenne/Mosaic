@@ -1,0 +1,74 @@
+{
+  "name": "Mosaic.UI.Types",
+  "title": "Types",
+  "version": "1.0",
+  "description": "Type symbol viewer showing registered types with hierarchical and flat list options",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "categories": [
+    "User Interface",
+    "Development"
+  ],
+  "modules": [
+    "TypesView"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "display",
+        "name": "Display",
+        "description": "Configure how types are displayed",
+        "settings": [
+          {
+            "id": "ui/viewMode",
+            "name": "View Mode",
+            "description": "Display types in hierarchical or flat list",
+            "type": "enum",
+            "values": [
+              "hierarchical",
+              "flat"
+            ],
+            "labels": [
+              "Hierarchical",
+              "Flat List"
+            ],
+            "defaultValue": "hierarchical",
+            "header": "Layout"
+          },
+          {
+            "id": "ui/showNamespace",
+            "name": "Show Namespace",
+            "description": "Display full namespace paths for types",
+            "type": "bool",
+            "defaultValue": "false",
+            "header": "Display"
+          },
+          {
+            "id": "ui/showTypeInfo",
+            "name": "Show Type Info",
+            "description": "Display additional type information (size, abstract, etc.)",
+            "type": "bool",
+            "defaultValue": "true",
+            "header": "Display"
+          },
+          {
+            "id": "ui/showMembers",
+            "name": "Show Members",
+            "description": "Display type members in child nodes",
+            "type": "bool",
+            "defaultValue": "true",
+            "header": "Display"
+          },
+          {
+            "id": "groupByModule",
+            "name": "Group by Module",
+            "description": "Group types by their module (only in hierarchical view)",
+            "type": "bool",
+            "defaultValue": "true",
+            "header": "Organization"
+          }
+        ]
+      }
+    ]
+  }
+}

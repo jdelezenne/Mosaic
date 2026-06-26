@@ -1,0 +1,25 @@
+{
+	"name": "UI",
+	"sources": [
+		"Sources/ChatViewModule.cpp",
+		"Sources/ChatViewModule.hpp",
+		"Sources/ChatView.cpp",
+		"Sources/ChatView.hpp",
+		"Sources/ChatSessionManager.cpp",
+		"Sources/ChatSessionManager.hpp",
+		"Sources/ChatSettingsRenderers.cpp",
+		"Sources/ChatSettingsRenderers.hpp",
+		"Sources/ChatStorageService.cpp",
+		"Sources/ChatStorageService.hpp"
+	],
+	"includes": [
+		"Sources"
+	],
+	"dependencies": [
+		"Mosaic.AI.LLM.Core",
+		"Mosaic.TTS.TTS"
+	],
+	"libraries": [
+		"MosaicUI"
+	]
+}

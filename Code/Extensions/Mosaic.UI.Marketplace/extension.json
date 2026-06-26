@@ -1,0 +1,49 @@
+{
+  "name": "Mosaic.UI.Marketplace",
+  "title": "Marketplace",
+  "version": "1.0",
+  "description": "Browse and install extensions from marketplace",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "categories": [
+    "User Interface"
+  ],
+  "modules": [
+    "MarketplaceView"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "marketplace",
+        "name": "Marketplace",
+        "description": "Extension marketplace settings",
+        "settings": [
+          {
+            "id": "marketplace/serverUrl",
+            "name": "Server URL",
+            "description": "Marketplace server URL for browsing and installing extensions",
+            "type": "string",
+            "defaultValue": "http://127.0.0.1:8080",
+            "section": "Connection"
+          },
+          {
+            "id": "marketplace/autoConnect",
+            "name": "Auto-connect on startup",
+            "description": "Automatically connect to the marketplace server when the application starts",
+            "type": "bool",
+            "defaultValue": "false",
+            "section": "Connection"
+          },
+          {
+            "id": "marketplace/autoCheckUpdates",
+            "name": "Auto Check Updates",
+            "description": "Automatically check for extension updates",
+            "type": "bool",
+            "defaultValue": "true",
+            "section": "Behavior"
+          }
+        ]
+      }
+    ]
+  }
+}

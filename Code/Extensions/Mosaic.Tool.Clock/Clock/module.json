@@ -1,0 +1,15 @@
+{
+  "name": "Clock",
+  "sources": [
+    "Sources/ClockModule.cpp",
+    "Sources/ClockModule.hpp",
+    "Sources/ClockView.cpp",
+    "Sources/ClockView.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "libraries": [
+    "MosaicUI"
+  ]
+}

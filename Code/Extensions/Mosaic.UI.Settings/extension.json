@@ -1,0 +1,43 @@
+{
+  "name": "Mosaic.UI.Settings",
+  "title": "Settings",
+  "version": "1.0",
+  "description": "Application settings user interface",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "categories": [
+    "User Interface",
+    "System"
+  ],
+  "modules": [
+    "SettingsView"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "general",
+        "name": "General",
+        "description": "General application settings",
+        "settings": [
+          {
+            "id": "autoSave",
+            "name": "Auto-save settings",
+            "description": "Automatically save settings when they are modified",
+            "type": "bool",
+            "defaultValue": "true",
+            "section": "Behavior",
+            "hidden": true
+          },
+          {
+            "id": "ui/showBuiltinExtensions",
+            "name": "Show built-in extensions",
+            "description": "Show built-in extensions in their own section in settings",
+            "type": "bool",
+            "defaultValue": "true",
+            "section": "User Interface"
+          }
+        ]
+      }
+    ]
+  }
+}

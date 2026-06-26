@@ -1,0 +1,15 @@
+{
+  "name": "Color",
+  "sources": [
+    "Sources/ColorModule.cpp",
+    "Sources/ColorModule.hpp",
+    "Sources/ColorView.cpp",
+    "Sources/ColorView.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "libraries": [
+    "MosaicUI"
+  ]
+}

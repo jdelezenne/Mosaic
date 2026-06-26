@@ -1,0 +1,14 @@
+{
+  "name": "Mosaic.Image.ICNS",
+  "title": "ICNS Icon",
+  "description": "Apple Icon Image forma (ICNS)",
+  "author": "Mosaic",
+  "version": "1.0.0",
+  "icon": "icon.png",
+  "categories": [
+    "Image"
+  ],
+  "modules": [
+    "ICNS"
+  ]
+}

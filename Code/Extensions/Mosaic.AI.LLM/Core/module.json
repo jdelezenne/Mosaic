@@ -1,0 +1,12 @@
+{
+  "name": "Core",
+  "sources": [
+    "Sources/LlmModule.cpp",
+    "Sources/LlmModule.hpp",
+    "Sources/LlmProvider.hpp",
+    "Sources/LlmProvider.cpp"
+  ],
+  "includes": [
+    "Sources"
+  ]
+}

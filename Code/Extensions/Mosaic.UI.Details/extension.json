@@ -1,0 +1,136 @@
+{
+  "name": "Mosaic.UI.Details",
+  "title": "Details",
+  "version": "1.0",
+  "description": "Shows details, metadata, and preview for current selection",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "categories": [
+    "User Interface"
+  ],
+  "modules": [
+    "DetailsView"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "display",
+        "name": "Display",
+        "settings": [
+          {
+            "id": "thumbnailBackground",
+            "name": "Thumbnail background",
+            "description": "Background behind thumbnails and previews",
+            "type": "enum",
+            "values": [
+              "Transparent",
+              "Checkered",
+              "Filled",
+              "Slashed"
+            ],
+            "labels": [
+              "Transparent",
+              "Checkered",
+              "Filled",
+              "Slashed"
+            ],
+            "defaultValue": "Transparent"
+          },
+          {
+            "id": "thumbnailFillColor",
+            "name": "Fill color",
+            "description": "Background color for filled mode",
+            "type": "color",
+            "defaultValue": "235,235,235,255",
+            "dependsOn": "thumbnailBackground",
+            "dependsOnValue": "Filled"
+          },
+          {
+            "id": "thumbnailCheckerSize",
+            "name": "Checker size",
+            "description": "Size of checkered pattern squares in pixels",
+            "type": "int",
+            "defaultValue": "8",
+            "minValue": "4",
+            "maxValue": "32",
+            "dependsOn": "thumbnailBackground",
+            "dependsOnValue": "Checkered"
+          },
+          {
+            "id": "thumbnailCheckerColor1",
+            "name": "Checker color 1",
+            "description": "First color of checkered pattern",
+            "type": "color",
+            "defaultValue": "200,200,200,255",
+            "dependsOn": "thumbnailBackground",
+            "dependsOnValue": "Checkered"
+          },
+          {
+            "id": "thumbnailCheckerColor2",
+            "name": "Checker color 2",
+            "description": "Second color of checkered pattern",
+            "type": "color",
+            "defaultValue": "150,150,150,255",
+            "dependsOn": "thumbnailBackground",
+            "dependsOnValue": "Checkered"
+          },
+          {
+            "id": "thumbnailSlashDirection",
+            "name": "Slash direction",
+            "description": "Direction of diagonal lines",
+            "type": "enum",
+            "values": [
+              "Forward",
+              "Backward"
+            ],
+            "labels": [
+              "Forward",
+              "Backward"
+            ],
+            "defaultValue": "Forward",
+            "dependsOn": "thumbnailBackground",
+            "dependsOnValue": "Slashed"
+          },
+          {
+            "id": "thumbnailSlashThickness",
+            "name": "Slash thickness",
+            "description": "Thickness of diagonal lines in pixels",
+            "type": "int",
+            "defaultValue": "12",
+            "minValue": "1",
+            "maxValue": "48",
+            "dependsOn": "thumbnailBackground",
+            "dependsOnValue": "Slashed"
+          },
+          {
+            "id": "ui/useActualTypeNames",
+            "name": "Use Actual Type Names",
+            "description": "Show raw reflected names instead of prettified names",
+            "type": "bool",
+            "defaultValue": "false"
+          },
+          {
+            "id": "ui/vectorPreviewPageSize",
+            "name": "Vector Metadata Page Size",
+            "description": "Number of vector elements to show per page in metadata",
+            "type": "int",
+            "defaultValue": "100"
+          }
+        ]
+      },
+      {
+        "id": "behavior",
+        "name": "Behavior",
+        "settings": [
+          {
+            "id": "decodeSelectionForDetails",
+            "name": "Decode selection to show metadata and preview",
+            "description": "Decode the single-selected file to populate Details with metadata and preview",
+            "type": "bool",
+            "defaultValue": "true"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "Mosaic.Tool.Color",
+  "title": "Color Picker",
+  "version": "1.0",
+  "description": "Color picker",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "categories": [
+    "Utility"
+  ],
+  "modules": [
+    "Color"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "colorpicker",
+        "name": "Color Picker",
+        "settings": [
+          {
+            "id": "initialColor",
+            "name": "Initial Color",
+            "description": "Starting color for the picker",
+            "type": "color",
+            "defaultValue": "255,0,0,255",
+            "section": "General"
+          },
+          {
+            "id": "pickerMode",
+            "name": "Picker Mode",
+            "description": "HSV square mode: SV+H, HS+V or HV+S",
+            "type": "enum",
+            "defaultValue": "SVH",
+            "values": [
+              "SVH",
+              "HSV",
+              "HVS"
+            ],
+            "section": "General"
+          }
+        ]
+      }
+    ]
+  }
+}

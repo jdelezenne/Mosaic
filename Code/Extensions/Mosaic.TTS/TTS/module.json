@@ -1,0 +1,16 @@
+{
+  "name": "TTS",
+  "sources": [
+    "Sources/TtsModule.cpp",
+    "Sources/TtsModule.hpp",
+    "Sources/PcmTtsProvider.cpp",
+    "Sources/PcmTtsProvider.hpp",
+    "Sources/TtsProvider.hpp",
+    "Sources/TtsProvider.cpp",
+    "Sources/TtsSettings.hpp",
+    "Sources/TtsSettings.cpp"
+  ],
+  "includes": [
+    "Sources"
+  ]
+}

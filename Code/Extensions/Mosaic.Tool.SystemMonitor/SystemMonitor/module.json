@@ -1,0 +1,24 @@
+{
+  "name": "SystemMonitor",
+  "platforms": [
+    "macOS"
+  ],
+  "sources": [
+    "Sources/SystemMonitorModule.cpp",
+    "Sources/SystemMonitorModule.hpp",
+    "Sources/SystemMonitorView.cpp",
+    "Sources/SystemMonitorView.hpp",
+    "Sources/ProcessSampler.hpp",
+    "Sources/ProcessSampler.mm"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "dependencies": [
+    "MosaicWorkspace"
+  ],
+  "libraries": [
+    "MosaicUI"
+  ]
+}
+

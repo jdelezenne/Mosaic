@@ -1,0 +1,6 @@
+{
+    "name": "PNG",
+    "includes": [
+        "Sources"
+    ]
+}

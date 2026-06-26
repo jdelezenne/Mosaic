@@ -1,0 +1,6 @@
+{
+    "name": "Aseprite",
+    "includes": [
+        "Sources"
+    ]
+}

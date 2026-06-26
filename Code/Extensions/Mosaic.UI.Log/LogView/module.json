@@ -1,0 +1,15 @@
+{
+  "name": "LogView",
+  "sources": [
+    "Sources/LogViewModule.cpp",
+    "Sources/LogViewModule.hpp",
+    "Sources/LogView.cpp",
+    "Sources/LogView.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "libraries": [
+    "MosaicUI"
+  ]
+}

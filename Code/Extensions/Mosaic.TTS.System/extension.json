@@ -1,0 +1,21 @@
+{
+  "name": "Mosaic.TTS.System",
+  "title": "Text-to-Speech System",
+  "version": "1.0",
+  "description": "Text-to-Speech (TTS) system provider",
+  "author": "Mosaic",
+  "icon": "🔊",
+  "kit": "Text-to-Speech",
+  "categories": [
+    "Text-to-Speech",
+    "Audio",
+    "System"
+  ],
+  "modules": [
+    "macOS",
+    "Windows"
+  ],
+  "dependencies": [
+    "Mosaic.TTS"
+  ]
+}

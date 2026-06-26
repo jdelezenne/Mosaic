@@ -1,0 +1,114 @@
+{
+  "name": "Mosaic.Visual.Pets",
+  "title": "Pets",
+  "version": "1.0",
+  "description": "",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "categories": [
+    "Utility",
+    "Visuals"
+  ],
+  "modules": [
+    "Pets"
+  ],
+  "dependencies": [
+    "Mosaic.Visuals"
+  ],
+  "resources": [
+    "Images/*"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "PetsBackgroundProvider",
+        "name": "Desktop Pets",
+        "description": "Configure desktop pet appearance and behavior",
+        "settings": [
+          {
+            "id": "pets.globalPetSize",
+            "name": "Pet Size",
+            "description": "Global size setting for all pets",
+            "type": "enum",
+            "defaultValue": "medium",
+            "values": [
+              "tiny",
+              "medium",
+              "large"
+            ],
+            "section": "Appearance"
+          },
+          {
+            "id": "pets.maxPets",
+            "name": "Maximum Pets",
+            "description": "Maximum number of pets that can be active at once",
+            "type": "int",
+            "defaultValue": "6",
+            "minValue": "1",
+            "maxValue": "20",
+            "section": "Behavior"
+          },
+          {
+            "id": "pets.initialSpawnCount",
+            "name": "Initial Pet Count",
+            "description": "Number of pets to spawn when the effect starts",
+            "type": "int",
+            "defaultValue": "3",
+            "minValue": "1",
+            "maxValue": "10",
+            "section": "Behavior"
+          },
+          {
+            "id": "pets.spawnIntervalSeconds",
+            "name": "Spawn Interval",
+            "description": "Average time between new pet spawns (in seconds)",
+            "type": "float",
+            "defaultValue": "3.0",
+            "minValue": "1.0",
+            "maxValue": "10.0",
+            "section": "Behavior"
+          },
+          {
+            "id": "pets.spawnJitterSeconds",
+            "name": "Spawn Jitter",
+            "description": "Random variation in spawn timing (+/- seconds)",
+            "type": "float",
+            "defaultValue": "2.0",
+            "minValue": "0.0",
+            "maxValue": "5.0",
+            "section": "Behavior"
+          },
+          {
+            "id": "pets.behaviorChangeInterval",
+            "name": "Behavior Change Frequency",
+            "description": "How often pets change their behavior (in seconds)",
+            "type": "float",
+            "defaultValue": "3.0",
+            "minValue": "1.0",
+            "maxValue": "10.0",
+            "section": "Behavior"
+          },
+          {
+            "id": "pets.animationSpeedScale",
+            "name": "Animation Speed",
+            "description": "Speed multiplier for pet animations",
+            "type": "float",
+            "defaultValue": "1.0",
+            "minValue": "0.5",
+            "maxValue": "2.0",
+            "section": "Animation"
+          },
+          {
+            "id": "pets.visiblePets",
+            "name": "Visible Pets",
+            "description": "Select which pets can appear",
+            "type": "int",
+            "defaultValue": "524287",
+            "rendererId": "pets.visiblePetsSelector",
+            "section": "Appearance"
+          }
+        ]
+      }
+    ]
+  }
+}

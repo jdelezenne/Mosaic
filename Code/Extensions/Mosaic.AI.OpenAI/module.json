@@ -1,0 +1,18 @@
+{
+  "name": "OpenAI",
+  "sources": [
+    "Sources/OpenAIModule.cpp",
+    "Sources/OpenAIModule.hpp",
+    "Sources/OpenAIProvider.cpp",
+    "Sources/OpenAIProvider.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "dependencies": [
+    "Mosaic.AI.LLM.Core"
+  ],
+  "libraries": [
+    "nlohmann_json::nlohmann_json"
+  ]
+}

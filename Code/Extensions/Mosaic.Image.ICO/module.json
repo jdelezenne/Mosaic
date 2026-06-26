@@ -1,0 +1,9 @@
+{
+    "name": "ICO",
+    "includes": [
+        "Sources"
+    ],
+    "dependencies": [
+        "Mosaic.Image.BMP"
+    ]
+}

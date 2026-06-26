@@ -1,0 +1,56 @@
+{
+  "name": "Mosaic.AI.OpenAI",
+  "title": "OpenAI",
+  "version": "1.0",
+  "description": "OpenAI API implementation for Large Language Models",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "kit": "Large Language Model",
+  "categories": [
+    "AI"
+  ],
+  "modules": [
+    "OpenAI"
+  ],
+  "dependencies": [
+    "Mosaic.AI.LLM"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "backend",
+        "name": "OpenAI",
+        "description": "Configure OpenAI API settings",
+        "settings": [
+          {
+            "id": "apiKey",
+            "name": "API Key",
+            "description": "OpenAI API key (kept locally)",
+            "type": "string",
+            "defaultValue": "",
+            "header": "Authentication",
+            "section": "OpenAI"
+          },
+          {
+            "id": "model",
+            "name": "Model",
+            "description": "Default OpenAI model identifier",
+            "type": "string",
+            "defaultValue": "gpt-4o-mini",
+            "header": "Parameters",
+            "section": "OpenAI"
+          },
+          {
+            "id": "enableStreaming",
+            "name": "Stream Responses",
+            "description": "Stream responses as they are generated",
+            "type": "bool",
+            "defaultValue": "true",
+            "header": "Parameters",
+            "section": "OpenAI"
+          }
+        ]
+      }
+    ]
+  }
+}

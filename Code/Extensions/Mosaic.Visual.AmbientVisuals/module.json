@@ -1,0 +1,10 @@
+{
+  "name": "AmbientVisuals",
+  "includes": [
+    "Sources"
+  ],
+  "dependencies": [
+    "MosaicUI",
+    "Mosaic.Visuals"
+  ]
+}

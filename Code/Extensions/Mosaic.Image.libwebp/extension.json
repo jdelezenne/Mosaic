@@ -1,0 +1,14 @@
+{
+  "name": "Mosaic.Image.libwebp",
+  "title": "libwebp WebP Image",
+  "description": "libwebp Image Decoder and Encoder",
+  "author": "Mosaic",
+  "version": "1.0.0",
+  "icon": "icon.png",
+  "categories": [
+    "Image"
+  ],
+  "modules": [
+    "libwebp"
+  ]
+}

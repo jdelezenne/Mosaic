@@ -1,0 +1,14 @@
+{
+  "name": "Mosaic.Video.FFmpeg",
+  "title": "FFmpeg",
+  "description": "Video support via FFmpeg",
+  "author": "Mosaic",
+  "version": "1.0",
+  "icon": "icon.png",
+  "categories": [
+    "Video"
+  ],
+  "modules": [
+    "FFmpeg"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Visuals",
+  "includes": [
+    "Sources"
+  ],
+  "libraries": [
+    "MosaicUI"
+  ]
+}

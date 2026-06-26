@@ -1,0 +1,15 @@
+{
+  "name": "Mosaic.UI.Binary",
+  "title": "Binary",
+  "version": "1.0",
+  "description": "Binary / hexadecimal viewer",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "categories": [
+    "User Interface",
+    "Document"
+  ],
+  "modules": [
+    "HexView"
+  ]
+}

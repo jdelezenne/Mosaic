@@ -1,0 +1,15 @@
+{
+	"name": "Mosaic.Image.QOI",
+	"title": "QOI Image",
+	"description": "Quite OK Image Format (QOI)",
+	"author": "Mosaic",
+	"version": "1.0.0",
+	"icon": "icon.png",
+	"categories": [
+		"Image"
+	],
+	"modules": [
+		"QOI"
+	]
+}
+

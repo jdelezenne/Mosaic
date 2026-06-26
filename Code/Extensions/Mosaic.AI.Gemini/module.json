@@ -1,0 +1,19 @@
+{
+  "name": "Gemini",
+  "sources": [
+    "Sources/GeminiModule.cpp",
+    "Sources/GeminiModule.hpp",
+    "Sources/GeminiProvider.cpp",
+    "Sources/GeminiProvider.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "dependencies": [
+    "Mosaic.AI.LLM.Core"
+  ],
+  "libraries": [
+    "nlohmann_json::nlohmann_json"
+  ]
+}
+

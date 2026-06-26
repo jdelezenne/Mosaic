@@ -1,0 +1,12 @@
+{
+  "name": "CollectionsView",
+  "includes": [
+    "Sources"
+  ],
+  "dependencies": [
+    "MosaicWorkspace",
+    "Mosaic.UI.Collections.UI",
+    "Mosaic.UI.Files.UI",
+    "Mosaic.UI.Files.SearchView"
+  ]
+}

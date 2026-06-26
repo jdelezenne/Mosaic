@@ -1,0 +1,19 @@
+{
+  "name": "Clipboard",
+  "sources": [
+    "Sources/ClipboardModule.cpp",
+    "Sources/ClipboardModule.hpp",
+    "Sources/ClipboardService.cpp",
+    "Sources/ClipboardService.hpp",
+    "Sources/ClipboardView.cpp",
+    "Sources/ClipboardView.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "libraries": [
+    "MosaicUI"
+  ]
+}
+
+

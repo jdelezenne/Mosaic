@@ -1,0 +1,17 @@
+{
+  "name": "Mosaic.UI.Python",
+  "title": "Python UI",
+  "description": "Python console and script editor",
+  "author": "Mosaic",
+  "version": "1.0.0",
+  "icon": "icon.png",
+  "categories": [
+    "Utility"
+  ],
+  "modules": [
+    "PythonUI"
+  ],
+  "dependencies": [
+    "Mosaic.Tool.Python"
+  ]
+}

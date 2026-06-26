@@ -1,0 +1,10 @@
+{
+    "name": "WAV",
+    "includes": [
+        "Sources"
+    ],
+    "dependencies": [
+        "Mosaic.Media.RIFF"
+    ]
+}
+

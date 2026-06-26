@@ -1,0 +1,53 @@
+{
+  "name": "Mosaic.Visuals",
+  "title": "Ambient Visuals",
+  "description": "Ambient visual effects",
+  "author": "Mosaic",
+  "version": "1.0",
+  "icon": "icon.png",
+  "categories": [
+    "User Interface",
+    "Visual"
+  ],
+  "modules": [
+    "AmbientVisual"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "ambientVisuals",
+        "name": "Ambient Visuals",
+        "description": "Ambient visuals settings and effect selection",
+        "settings": [
+          {
+            "id": "mode",
+            "name": "Mode",
+            "description": "Choose ambient visuals mode",
+            "type": "enum",
+            "values": [
+              "None",
+              "Background",
+              "Foreground"
+            ],
+            "defaultValue": "None",
+            "rendererId": "ambientVisualMode",
+            "header": "Ambient Visuals",
+            "priority": 0
+          },
+          {
+            "id": "visual",
+            "name": "Visual",
+            "description": "Choose the active ambient visual",
+            "type": "string",
+            "dependsOn": "mode",
+            "dependsOnValue": "None",
+            "dependsOnOperator": "NotEqual",
+            "rendererId": "ambientVisualSelection",
+            "header": "Ambient Visuals",
+            "priority": 1
+          }
+        ]
+      }
+    ]
+  }
+}

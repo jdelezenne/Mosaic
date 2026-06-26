@@ -1,0 +1,10 @@
+{
+  "name": "RiffView",
+  "includes": [
+    "Sources"
+  ],
+  "dependencies": [
+    "MosaicWorkspace",
+    "Mosaic.Media.RIFF"
+  ]
+}

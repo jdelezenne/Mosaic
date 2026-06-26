@@ -1,0 +1,35 @@
+{
+  "name": "Mosaic.Service.Twitch",
+  "title": "Twitch",
+  "description": "Connect to Twitch.",
+  "author": "Mosaic",
+  "version": "0.1.0",
+  "icon": "icon.png",
+  "categories": [
+    "Service",
+    "Data"
+  ],
+  "modules": [
+    "Twitch"
+  ],
+  "dependencies": [
+    "Mosaic.Services"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "auth",
+        "name": "Authentication",
+        "settings": [
+          {
+            "id": "auth/clientId",
+            "name": "Client ID",
+            "description": "Twitch application Client ID",
+            "type": "string",
+            "defaultValue": ""
+          }
+        ]
+      }
+    ]
+  }
+}

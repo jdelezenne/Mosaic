@@ -1,0 +1,26 @@
+#pragma once
+
+#include "Mosaic/Builtins/Data/Image.hpp"
+#include "Mosaic/Core/Pointers.hpp"
+#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Data/ImageDecoder.hpp"
+
+namespace Mosaic::libwebp
+{
+    class libwebpImageDecoder final : public ImageDecoder
+    {
+    private:
+        UniquePtr<Data::Image> image;
+        Vector<Vector<uint8>> frameBuffers;
+
+    public:
+        Data::Image const* getImage() const override
+        {
+            return image.get();
+        }
+
+        ErrorResult<Data::DecoderError> decode() override;
+        Result<Data::FrameBuffer, Data::DecoderError> getFrameBuffer(int frameIndex) const override;
+    };
+}
+

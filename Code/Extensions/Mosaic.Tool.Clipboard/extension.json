@@ -1,0 +1,46 @@
+{
+  "name": "Mosaic.Tool.Clipboard",
+  "title": "Clipboard",
+  "version": "1.0.0",
+  "description": "Clipboard history viewer and manager",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "categories": [
+    "Utility"
+  ],
+  "modules": [
+    "Clipboard"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "clipboard",
+        "name": "Clipboard",
+        "description": "Clipboard history settings",
+        "settings": [
+          {
+            "id": "enabled",
+            "name": "Enable Monitoring",
+            "description": "Capture clipboard changes",
+            "type": "bool",
+            "defaultValue": "true"
+          },
+          {
+            "id": "maxItems",
+            "name": "Max Items",
+            "description": "Maximum items to keep in history",
+            "type": "int",
+            "defaultValue": "100"
+          },
+          {
+            "id": "ui/newestFirst",
+            "name": "Newest First",
+            "description": "Display newest entries first in the list",
+            "type": "bool",
+            "defaultValue": "true"
+          }
+        ]
+      }
+    ]
+  }
+}

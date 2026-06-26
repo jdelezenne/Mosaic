@@ -1,0 +1,14 @@
+{
+  "name": "Mosaic.Audio.VOC",
+  "title": "Audio (VOC)",
+  "description": "Creative Voice File audio format support",
+  "version": "1.0.0",
+  "author": "Mosaic",
+  "categories": [
+    "Audio",
+    "Data"
+  ],
+  "modules": [
+    "VOC"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Mosaic.Image.BMP",
+  "title": "BMP Image",
+  "description": "Microsoft Bitmap Image (BMP)",
+  "author": "Mosaic",
+  "version": "1.0.0",
+  "icon": "icon.png",
+  "categories": [
+    "Image"
+  ],
+  "modules": [
+    "BMP"
+  ]
+}

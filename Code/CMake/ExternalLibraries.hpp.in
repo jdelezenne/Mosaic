@@ -1,0 +1,25 @@
+#pragma once
+
+#include "Mosaic/Core/Array.hpp"
+#include "Mosaic/Core/StringView.hpp"
+
+namespace Mosaic::ExternalLibraries
+{
+    struct Library final
+    {
+        StringView name;
+        StringView description;
+    };
+
+    constexpr Array<Library, @EXTERNAL_LIBRARIES_COUNT@> libraries {{@EXTERNAL_LIBRARIES_CPP@}};
+
+    constexpr usize getCount()
+    {
+        return libraries.getCount();
+    }
+
+    constexpr Library const& getLibrary(usize index)
+    {
+        return libraries[index];
+    }
+}

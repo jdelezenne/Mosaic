@@ -1,0 +1,49 @@
+{
+  "name": "Mosaic.Tool.SystemInfo",
+  "title": "System Information",
+  "version": "1.0",
+  "description": "Inspect hardware, software and network information",
+  "author": "Mosaic",
+  "icon": "💻",
+  "categories": [
+    "Utility"
+  ],
+  "modules": [
+    "SystemInfo"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "systeminfo",
+        "name": "System Information",
+        "description": "Preferences for the System Information tool",
+        "priority": 0,
+        "settings": [
+          {
+            "id": "showIcons",
+            "name": "Show Category Icons",
+            "type": "bool",
+            "defaultValue": "true",
+            "section": "Appearance"
+          },
+          {
+            "id": "autoRefresh",
+            "name": "Auto Refresh",
+            "type": "bool",
+            "defaultValue": "true",
+            "section": "Behavior"
+          },
+          {
+            "id": "refreshInterval",
+            "name": "Refresh Interval (s)",
+            "type": "float",
+            "defaultValue": "5.0",
+            "minValue": "0.5",
+            "maxValue": "60.0",
+            "section": "Behavior"
+          }
+        ]
+      }
+    ]
+  }
+}

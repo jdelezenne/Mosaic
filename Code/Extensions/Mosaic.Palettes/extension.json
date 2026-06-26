@@ -1,0 +1,14 @@
+{
+  "name": "Mosaic.Palettes",
+  "title": "Palettes",
+  "description": "Support for various palette file formats (ASE, ACT, GPL, PAL)",
+  "author": "Mosaic",
+  "version": "1.0.0",
+  "icon": "icon.png",
+  "categories": [
+    "Palette"
+  ],
+  "modules": [
+    "Palettes"
+  ]
+}

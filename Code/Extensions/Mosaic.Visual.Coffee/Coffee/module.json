@@ -1,0 +1,10 @@
+{
+  "name": "Coffee",
+  "includes": [
+    "Sources"
+  ],
+  "libraries": [
+    "MosaicUI",
+    "Mosaic.Visuals"
+  ]
+}

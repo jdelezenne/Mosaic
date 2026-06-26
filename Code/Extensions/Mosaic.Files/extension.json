@@ -1,0 +1,18 @@
+{
+  "name": "Mosaic.Files",
+  "title": "Files",
+  "version": "1.0",
+  "description": "File services and commands",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "categories": [
+    "Utility"
+  ],
+  "modules": [
+    "Files"
+  ],
+  "dependencies": [
+    "Mosaic.UI.Text",
+    "Mosaic.UI.Binary"
+  ]
+}

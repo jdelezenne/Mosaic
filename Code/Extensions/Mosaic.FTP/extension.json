@@ -1,0 +1,17 @@
+{
+  "name": "Mosaic.FTP",
+  "title": "FTP Client",
+  "version": "1.0",
+  "description": "Browse and transfer files over FTP",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "categories": [
+    "Network",
+    "Utility"
+  ],
+  "modules": [
+    "FTP"
+  ]
+}
+
+

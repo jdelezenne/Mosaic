@@ -1,0 +1,15 @@
+{
+  "name": "TypesView",
+  "sources": [
+    "Sources/TypesViewModule.cpp",
+    "Sources/TypesViewModule.hpp",
+    "Sources/TypesView.cpp",
+    "Sources/TypesView.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "libraries": [
+    "MosaicUI"
+  ]
+}

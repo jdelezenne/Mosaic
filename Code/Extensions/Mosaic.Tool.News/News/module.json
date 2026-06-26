@@ -1,0 +1,19 @@
+{
+  "name": "News",
+  "sources": [
+    "Sources/NewsModule.cpp",
+    "Sources/NewsModule.hpp",
+    "Sources/NewsService.cpp",
+    "Sources/NewsService.hpp",
+    "Sources/NewsView.cpp",
+    "Sources/NewsView.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "libraries": [
+    "MosaicUI"
+  ]
+}
+
+

@@ -1,0 +1,15 @@
+{
+  "name": "Eyes",
+  "sources": [
+    "Sources/EyesModule.cpp",
+    "Sources/EyesModule.hpp",
+    "Sources/EyesView.cpp",
+    "Sources/EyesView.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "libraries": [
+    "MosaicUI"
+  ]
+}

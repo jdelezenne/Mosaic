@@ -1,0 +1,14 @@
+{
+  "name": "Mosaic.Image.Aseprite",
+  "title": "Aseprite Image",
+  "description": "Aseprite Image Format (.ase/.aseprite)",
+  "author": "Mosaic",
+  "version": "1.0.0",
+  "icon": "icon.png",
+  "categories": [
+    "Image"
+  ],
+  "modules": [
+    "Aseprite"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Mosaic.Video.AVI",
+  "title": "Video (AVI)",
+  "version": "1.0",
+  "author": "Mosaic",
+  "categories": [
+    "Video",
+    "Data"
+  ],
+  "modules": [
+    "AVI"
+  ],
+  "dependencies": [
+    "Mosaic.Media.RIFF"
+  ]
+}
+

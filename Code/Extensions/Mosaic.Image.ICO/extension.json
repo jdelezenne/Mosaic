@@ -1,0 +1,17 @@
+{
+  "name": "Mosaic.Image.ICO",
+  "title": "ICO Image",
+  "description": "Microsoft Icon Image (ICO)",
+  "author": "Mosaic",
+  "version": "1.0.0",
+  "icon": "icon.png",
+  "categories": [
+    "Image"
+  ],
+  "modules": [
+    "ICO"
+  ],
+  "dependencies": [
+    "Mosaic.Image.BMP"
+  ]
+}

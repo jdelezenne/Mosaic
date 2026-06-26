@@ -1,0 +1,15 @@
+{
+  "name": "Mosaic.Image.FLIC",
+  "title": "FLIC Image",
+  "description": "Autodesk Animator FLIC/FLI/FLC Animation",
+  "author": "Mosaic",
+  "version": "1.0.0",
+  "icon": "icon.png",
+  "categories": [
+    "Image"
+  ],
+  "modules": [
+    "FLIC"
+  ]
+}
+

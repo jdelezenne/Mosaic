@@ -1,0 +1,7 @@
+{
+    "extensions": [
+        "Mosaic.Image.*",
+        "Mosaic.Archive.TAR",
+        "Mosaic.Archive.ZIP"
+    ]
+}

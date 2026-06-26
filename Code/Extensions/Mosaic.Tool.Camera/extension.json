@@ -1,0 +1,16 @@
+{
+  "name": "Mosaic.Tool.Camera",
+  "title": "Camera",
+  "version": "1.0",
+  "description": "Camera tool with live preview and photo capture",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "categories": [
+    "Utility",
+    "Media"
+  ],
+  "modules": [
+    "Camera",
+    "CameraUI"
+  ]
+}

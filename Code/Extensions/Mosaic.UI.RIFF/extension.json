@@ -1,0 +1,15 @@
+{
+  "name": "Mosaic.UI.RIFF",
+  "title": "RIFF Viewer",
+  "version": "1.0",
+  "author": "Mosaic",
+  "categories": [
+    "UI"
+  ],
+  "modules": [
+    "RiffView"
+  ],
+  "dependencies": [
+    "Mosaic.Media.RIFF"
+  ]
+}

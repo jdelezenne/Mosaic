@@ -1,0 +1,22 @@
+{
+  "name": "Terminal",
+  "sources": [
+    "Sources/TerminalModule.cpp",
+    "Sources/TerminalModule.hpp",
+    "Sources/TerminalService.cpp",
+    "Sources/TerminalService.hpp",
+    "Sources/TerminalView.cpp",
+    "Sources/TerminalView.hpp",
+    "Sources/Platform/Mac/TerminalService.cpp",
+    "Sources/Platform/Mac/TerminalService.hpp",
+    "Sources/Platform/Windows/TerminalService.cpp",
+    "Sources/Platform/Windows/TerminalService.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "libraries": [
+    "MosaicUI"
+  ],
+  "cmake": "module.cmake"
+}

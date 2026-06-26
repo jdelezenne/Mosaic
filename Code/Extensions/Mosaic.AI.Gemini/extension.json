@@ -1,0 +1,56 @@
+{
+  "name": "Mosaic.AI.Gemini",
+  "title": "Gemini",
+  "version": "1.0",
+  "description": "Google Gemini API implementation for Large Language Models",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "kit": "Large Language Model",
+  "categories": [
+    "AI"
+  ],
+  "modules": [
+    "Gemini"
+  ],
+  "dependencies": [
+    "Mosaic.AI.LLM"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "backend",
+        "name": "Google Gemini",
+        "description": "Configure Google Gemini API settings",
+        "settings": [
+          {
+            "id": "apiKey",
+            "name": "API Key",
+            "description": "Google Gemini API key (kept locally)",
+            "type": "string",
+            "defaultValue": "",
+            "header": "Authentication",
+            "section": "Google Gemini"
+          },
+          {
+            "id": "model",
+            "name": "Model",
+            "description": "Default Gemini model identifier",
+            "type": "string",
+            "defaultValue": "gemini-1.5-flash",
+            "header": "Parameters",
+            "section": "Google Gemini"
+          },
+          {
+            "id": "enableStreaming",
+            "name": "Stream Responses",
+            "description": "Stream responses as they are generated",
+            "type": "bool",
+            "defaultValue": "true",
+            "header": "Parameters",
+            "section": "Google Gemini"
+          }
+        ]
+      }
+    ]
+  }
+}

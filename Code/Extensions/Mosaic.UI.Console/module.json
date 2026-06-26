@@ -1,0 +1,15 @@
+{
+  "name": "Console",
+  "sources": [
+    "Sources/ConsoleModule.cpp",
+    "Sources/ConsoleModule.hpp",
+    "Sources/ConsoleView.cpp",
+    "Sources/ConsoleView.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "libraries": [
+    "MosaicUI"
+  ]
+}

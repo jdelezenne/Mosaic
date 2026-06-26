@@ -1,0 +1,19 @@
+{
+  "name": "FTP",
+  "includes": [
+    "Sources"
+  ],
+  "dependencies": [
+    "MosaicUI"
+  ],
+  "sources": [
+    "Sources/FtpModule.cpp",
+    "Sources/FtpModule.hpp",
+    "Sources/FtpView.cpp",
+    "Sources/FtpView.hpp",
+    "Sources/FtpService.cpp",
+    "Sources/FtpService.hpp"
+  ]
+}
+
+

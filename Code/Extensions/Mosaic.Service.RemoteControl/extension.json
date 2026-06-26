@@ -1,0 +1,49 @@
+{
+  "name": "Mosaic.Service.RemoteControl",
+  "title": "Remote Control Server",
+  "description": "Hosts a local HTTP server to allow remote control from a browser.",
+  "author": "Mosaic",
+  "version": "0.1",
+  "icon": "icon.png",
+  "categories": [
+    "Network",
+    "Utility"
+  ],
+  "modules": [
+    "RemoteControl"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "remote",
+        "name": "Remote Control",
+        "settings": [
+          {
+            "id": "enabled",
+            "name": "Enable Server",
+            "description": "Enable or disable the remote control HTTP server",
+            "type": "bool",
+            "defaultValue": "false"
+          },
+          {
+            "id": "port",
+            "name": "Port",
+            "description": "Port to listen on (0 for automatic)",
+            "type": "int",
+            "defaultValue": "51234",
+            "min": "0",
+            "max": "65535"
+          },
+          {
+            "id": "maxConnections",
+            "name": "Max Connections",
+            "description": "Maximum concurrent connections (0 = unlimited)",
+            "type": "int",
+            "defaultValue": "0",
+            "min": "0"
+          }
+        ]
+      }
+    ]
+  }
+}

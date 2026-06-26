@@ -1,0 +1,43 @@
+{
+  "name": "Mosaic.Tool.SystemMonitor",
+  "title": "System Monitor",
+  "version": "1.0",
+  "description": "Monitor running processes: CPU, memory and threads",
+  "author": "Mosaic",
+  "icon": "📊",
+  "categories": [
+    "Utility"
+  ],
+  "modules": [
+    "SystemMonitor"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "systemmonitor",
+        "name": "System Monitor",
+        "description": "Preferences for the System Monitor tool",
+        "priority": 0,
+        "settings": [
+          {
+            "id": "autoRefresh",
+            "name": "Auto Refresh",
+            "type": "bool",
+            "defaultValue": "true",
+            "section": "Behavior"
+          },
+          {
+            "id": "refreshInterval",
+            "name": "Refresh Interval (s)",
+            "type": "float",
+            "defaultValue": "2.0",
+            "minValue": "0.5",
+            "maxValue": "30.0",
+            "section": "Behavior"
+          }
+        ]
+      }
+    ]
+  }
+}
+

@@ -1,0 +1,15 @@
+{
+	"name": "Mosaic.UI.Archive",
+	"title": "Archive View",
+	"version": "1.0",
+	"description": "Minimal archive browser UI",
+	"author": "Mosaic",
+	"icon": "icon.png",
+	"categories": [
+		"User Interface",
+		"Tool"
+	],
+	"modules": [
+		"ArchiveView"
+	]
+}

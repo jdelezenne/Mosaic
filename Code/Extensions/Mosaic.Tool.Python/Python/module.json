@@ -1,0 +1,12 @@
+{
+  "name": "Python",
+  "sources": [
+    "Sources/PythonModule.cpp",
+    "Sources/PythonModule.hpp",
+    "Sources/PythonRuntime.cpp",
+    "Sources/PythonRuntime.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ]
+}

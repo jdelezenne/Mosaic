@@ -1,0 +1,14 @@
+{
+  "name": "Mosaic.Media.RIFF",
+  "title": "RIFF",
+  "description": "Resource Interchange File Format (RIFF)",
+  "author": "Mosaic",
+  "version": "1.0",
+  "icon": "icon.png",
+  "categories": [
+    "Data"
+  ],
+  "modules": [
+    "Core"
+  ]
+}

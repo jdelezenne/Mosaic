@@ -1,0 +1,517 @@
+{
+  "name": "Mosaic.Visual.AmbientVisuals",
+  "title": "Ambient Gallery",
+  "description": "Gallery of Ambient Visuals",
+  "author": "Mosaic",
+  "version": "1.0",
+  "icon": "icon.png",
+  "categories": [
+    "User Interface",
+    "Visual"
+  ],
+  "modules": [
+    "AmbientVisuals"
+  ],
+  "dependencies": [
+    "Mosaic.Visuals"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "MatrixRainProvider",
+        "name": "Matrix Rain",
+        "description": "Matrix-style digital rain effect settings",
+        "settings": [
+          {
+            "id": "matrixrain.fontSize",
+            "name": "Character Size",
+            "description": "Size of the Matrix characters (in pixels)",
+            "type": "float",
+            "defaultValue": "12.0",
+            "minValue": "8.0",
+            "maxValue": "24.0",
+            "section": "Appearance"
+          },
+          {
+            "id": "matrixrain.speed",
+            "name": "Fall Speed",
+            "description": "Speed of the falling characters",
+            "type": "float",
+            "defaultValue": "300.0",
+            "minValue": "100.0",
+            "maxValue": "600.0",
+            "section": "Animation"
+          }
+        ]
+      },
+      {
+        "id": "SnowBackgroundProvider",
+        "name": "Snow",
+        "description": "Gentle falling snowflakes",
+        "settings": [
+          {
+            "id": "snow.intensity",
+            "name": "Snow Intensity",
+            "description": "Control the intensity of the snow effect",
+            "type": "float",
+            "defaultValue": "1.0",
+            "minValue": "0.1",
+            "maxValue": "3.0",
+            "section": "Animation"
+          }
+        ]
+      },
+      {
+        "id": "MetaballsBackgroundProvider",
+        "name": "Metaballs",
+        "description": "Fluid organic shapes that merge and blend",
+        "settings": [
+          {
+            "id": "metaballs.coreColor",
+            "name": "Core Color",
+            "description": "Primary color for metaballs centers",
+            "type": "color",
+            "defaultValue": "0.20,0.51,1.00,1.00",
+            "section": "Appearance"
+          },
+          {
+            "id": "metaballs.glowColor",
+            "name": "Glow Color",
+            "description": "Color for the outer glow effect",
+            "type": "color",
+            "defaultValue": "0.40,0.20,0.80,1.00",
+            "section": "Appearance"
+          },
+          {
+            "id": "metaballs.intensity",
+            "name": "Intensity",
+            "description": "Overall intensity of the metaballs effect",
+            "type": "float",
+            "defaultValue": "1.0",
+            "minValue": "0.1",
+            "maxValue": "2.0",
+            "section": "Animation"
+          },
+          {
+            "id": "metaballs.speed",
+            "name": "Animation Speed",
+            "description": "Speed of metaballs movement and morphing",
+            "type": "float",
+            "defaultValue": "1.0",
+            "minValue": "0.1",
+            "maxValue": "3.0",
+            "section": "Animation"
+          }
+        ]
+      },
+      {
+        "id": "FireworksBackgroundProvider",
+        "name": "Fireworks",
+        "description": "Spectacular firework explosions",
+        "settings": [
+          {
+            "id": "fireworks.launchRate",
+            "name": "Launch Rate",
+            "description": "How frequently fireworks are launched (per second)",
+            "type": "float",
+            "defaultValue": "1.0",
+            "minValue": "0.1",
+            "maxValue": "3.0",
+            "section": "Animation"
+          },
+          {
+            "id": "fireworks.particleCount",
+            "name": "Explosion Intensity",
+            "description": "Number of particles per firework explosion",
+            "type": "int",
+            "defaultValue": "80",
+            "minValue": "30",
+            "maxValue": "150",
+            "section": "Animation"
+          }
+        ]
+      },
+      {
+        "id": "RainBackgroundProvider",
+        "name": "Rain",
+        "description": "Gentle falling raindrops",
+        "settings": [
+          {
+            "id": "rain.intensity",
+            "name": "Rain Intensity",
+            "description": "Control the intensity of the rain effect",
+            "type": "float",
+            "defaultValue": "1.0",
+            "minValue": "0.1",
+            "maxValue": "3.0",
+            "section": "Animation"
+          }
+        ]
+      },
+      {
+        "id": "StarfieldBackgroundProvider",
+        "name": "Starfield",
+        "description": "GPU-style particle starfield with forward movement",
+        "settings": [
+          {
+            "id": "starfield.amount",
+            "name": "Particle Count",
+            "description": "Number of star particles in the field",
+            "type": "int",
+            "defaultValue": "8000",
+            "minValue": "1000",
+            "maxValue": "100000",
+            "section": "Appearance"
+          },
+          {
+            "id": "starfield.radius",
+            "name": "Spawn Radius",
+            "description": "Size of the starfield cube/sphere",
+            "type": "float",
+            "defaultValue": "80.0",
+            "minValue": "10.0",
+            "maxValue": "500.0",
+            "section": "Appearance"
+          },
+          {
+            "id": "starfield.speed",
+            "name": "Movement Speed",
+            "description": "Speed of travel through the starfield",
+            "type": "float",
+            "defaultValue": "5.0",
+            "minValue": "0.0",
+            "maxValue": "50.0",
+            "section": "Animation"
+          },
+          {
+            "id": "starfield.fog",
+            "name": "Fog Enabled",
+            "description": "Enable distance-based fog effects",
+            "type": "bool",
+            "defaultValue": "true",
+            "section": "Appearance"
+          },
+          {
+            "id": "starfield.direction",
+            "name": "Move Direction",
+            "description": "Travel direction through space",
+            "type": "string",
+            "defaultValue": "forward",
+            "validValues": [
+              "forward",
+              "backward"
+            ],
+            "section": "Animation"
+          }
+        ]
+      },
+      {
+        "id": "RetrowaveBackgroundProvider",
+        "name": "Retrowave",
+        "description": "80s synthwave aesthetic with neon grid and sun",
+        "settings": [
+          {
+            "id": "retrowave.gridSpeed",
+            "name": "Grid Movement Speed",
+            "description": "Speed of the animated grid movement",
+            "type": "float",
+            "defaultValue": "1.0",
+            "minValue": "0.1",
+            "maxValue": "3.0",
+            "section": "Animation"
+          },
+          {
+            "id": "retrowave.sunPulse",
+            "name": "Sun Pulse Speed",
+            "description": "Speed of the sun pulsing animation",
+            "type": "float",
+            "defaultValue": "0.5",
+            "minValue": "0.1",
+            "maxValue": "2.0",
+            "section": "Animation"
+          },
+          {
+            "id": "retrowave.starsSpeed",
+            "name": "Star Twinkling Speed",
+            "description": "Speed of star twinkling animation",
+            "type": "float",
+            "defaultValue": "0.2",
+            "minValue": "0.0",
+            "maxValue": "1.0",
+            "section": "Animation"
+          },
+          {
+            "id": "retrowave.gridSpacing",
+            "name": "Grid Line Spacing",
+            "description": "Spacing between grid lines",
+            "type": "float",
+            "defaultValue": "0.1",
+            "minValue": "0.05",
+            "maxValue": "0.3",
+            "section": "Appearance"
+          },
+          {
+            "id": "retrowave.gridLines",
+            "name": "Grid Line Count",
+            "description": "Number of grid lines to display",
+            "type": "int",
+            "defaultValue": "50",
+            "minValue": "10",
+            "maxValue": "100",
+            "section": "Appearance"
+          }
+        ]
+      },
+      {
+        "id": "MazeBackgroundProvider",
+        "name": "3D Maze",
+        "description": "Navigate through a 3D textured maze",
+        "settings": [
+          {
+            "id": "maze.speed",
+            "name": "Movement Speed",
+            "description": "Speed of movement through the maze",
+            "type": "float",
+            "defaultValue": "1.0",
+            "minValue": "0.1",
+            "maxValue": "3.0",
+            "section": "Animation"
+          }
+        ]
+      },
+      {
+        "id": "BoingBallBackgroundProvider",
+        "name": "Amiga Boing Ball",
+        "description": "Classic Amiga Boing Ball demo with customizable options",
+        "settings": [
+          {
+            "id": "boingball.showGrid",
+            "name": "Show Grid",
+            "description": "Display the background grid",
+            "type": "bool",
+            "defaultValue": "true",
+            "section": "Appearance"
+          },
+          {
+            "id": "boingball.color1",
+            "name": "Ball Color 1",
+            "description": "First color of the checkered pattern",
+            "type": "color",
+            "defaultValue": "242,26,26,255",
+            "section": "Appearance"
+          },
+          {
+            "id": "boingball.color2",
+            "name": "Ball Color 2",
+            "description": "Second color of the checkered pattern",
+            "type": "color",
+            "defaultValue": "242,242,242,255",
+            "section": "Appearance"
+          }
+        ]
+      },
+      {
+        "id": "PerlinNoiseTerrainBackgroundProvider",
+        "name": "Perlin Noise Terrain",
+        "description": "3D terrain effect using Perlin noise",
+        "settings": [
+          {
+            "id": "terrain.renderMode",
+            "name": "Render Mode",
+            "description": "Choose wireframe, filled, or both rendering modes",
+            "type": "string",
+            "defaultValue": "wireframe",
+            "validValues": [
+              "wireframe",
+              "filled",
+              "both"
+            ],
+            "section": "Appearance"
+          },
+          {
+            "id": "terrain.wireframeAlpha",
+            "name": "Wireframe Opacity",
+            "description": "Opacity of wireframe lines (0.0 = transparent, 1.0 = opaque)",
+            "type": "float",
+            "defaultValue": "0.9",
+            "minValue": "0.0",
+            "maxValue": "1.0",
+            "section": "Appearance"
+          },
+          {
+            "id": "terrain.gridResolution",
+            "name": "Grid Resolution",
+            "description": "Detail level of the terrain mesh (higher = more detailed)",
+            "type": "int",
+            "defaultValue": "64",
+            "minValue": "16",
+            "maxValue": "128",
+            "section": "Appearance"
+          },
+          {
+            "id": "terrain.heightScale",
+            "name": "Height Scale",
+            "description": "Vertical scaling of terrain features",
+            "type": "float",
+            "defaultValue": "15.0",
+            "minValue": "5.0",
+            "maxValue": "50.0",
+            "section": "Terrain"
+          },
+          {
+            "id": "terrain.timeSpeed",
+            "name": "Animation Speed",
+            "description": "Speed of terrain animation and movement",
+            "type": "float",
+            "defaultValue": "0.3",
+            "minValue": "0.0",
+            "maxValue": "2.0",
+            "section": "Animation"
+          },
+          {
+            "id": "terrain.colorGradientSpeed",
+            "name": "Color Cycling Speed",
+            "description": "Speed of terrain color changes over time",
+            "type": "float",
+            "defaultValue": "1.0",
+            "minValue": "0.0",
+            "maxValue": "3.0",
+            "section": "Animation"
+          },
+          {
+            "id": "terrain.noiseScale",
+            "name": "Noise Scale",
+            "description": "Scale of Perlin noise features (smaller = larger terrain features)",
+            "type": "float",
+            "defaultValue": "0.08",
+            "minValue": "0.01",
+            "maxValue": "0.2",
+            "section": "Terrain"
+          },
+          {
+            "id": "terrain.cameraHeight",
+            "name": "Camera Height",
+            "description": "Height of camera above terrain",
+            "type": "float",
+            "defaultValue": "20.0",
+            "minValue": "5.0",
+            "maxValue": "50.0",
+            "section": "Camera"
+          },
+          {
+            "id": "terrain.cameraAngle",
+            "name": "Camera Tilt",
+            "description": "Downward tilt angle of camera to view terrain",
+            "type": "float",
+            "defaultValue": "0.3",
+            "minValue": "0.0",
+            "maxValue": "1.57",
+            "section": "Camera"
+          },
+          {
+            "id": "terrain.fieldOfView",
+            "name": "Field of View",
+            "description": "Camera field of view in degrees",
+            "type": "float",
+            "defaultValue": "60.0",
+            "minValue": "30.0",
+            "maxValue": "120.0",
+            "section": "Camera"
+          }
+        ]
+      },
+      {
+        "id": "WarpTunnelBackgroundProvider",
+        "name": "Warp Tunnel",
+        "description": "Hypnotic warp tunnel effect with customizable colors and movement",
+        "settings": [
+          {
+            "id": "warptunnel.primaryColor",
+            "name": "Primary Color",
+            "description": "Main color for the tunnel pattern",
+            "type": "color",
+            "defaultValue": "1.00,1.00,1.00,1.00",
+            "section": "Appearance"
+          },
+          {
+            "id": "warptunnel.secondaryColor",
+            "name": "Secondary Color",
+            "description": "Secondary color for contrast",
+            "type": "color",
+            "defaultValue": "0.00,0.00,0.00,1.00",
+            "section": "Appearance"
+          },
+          {
+            "id": "warptunnel.speed",
+            "name": "Movement Speed",
+            "description": "Speed of tunnel animation",
+            "type": "float",
+            "defaultValue": "1.0",
+            "minValue": "0.1",
+            "maxValue": "3.0",
+            "section": "Animation"
+          },
+          {
+            "id": "warptunnel.direction",
+            "name": "Direction",
+            "description": "Direction of tunnel movement",
+            "type": "string",
+            "defaultValue": "forward",
+            "validValues": [
+              "forward",
+              "backward"
+            ],
+            "section": "Animation"
+          },
+          {
+            "id": "warptunnel.intensity",
+            "name": "Pattern Intensity",
+            "description": "Intensity of the tunnel pattern visibility",
+            "type": "float",
+            "defaultValue": "15.0",
+            "minValue": "5.0",
+            "maxValue": "30.0",
+            "section": "Appearance"
+          }
+        ]
+      },
+      {
+        "id": "TetrisBackgroundProvider",
+        "name": "Tetris",
+        "description": "Falling blocks mini-game as a workspace visual",
+        "settings": [
+          {
+            "id": "tetris.dropInterval",
+            "name": "Drop Interval",
+            "description": "Seconds between automatic drops (lower = faster)",
+            "type": "float",
+            "defaultValue": "0.30",
+            "minValue": "0.02",
+            "maxValue": "2.0",
+            "section": "Gameplay"
+          },
+          {
+            "id": "tetris.horizontalStepInterval",
+            "name": "Horizontal Step Interval",
+            "description": "Seconds between horizontal AI steps (lower = faster)",
+            "type": "float",
+            "defaultValue": "0.035",
+            "minValue": "0.01",
+            "maxValue": "0.5",
+            "section": "Gameplay"
+          },
+          {
+            "id": "tetris.gameOverDelay",
+            "name": "Game Over Delay",
+            "description": "Seconds to show feedback before restart",
+            "type": "float",
+            "defaultValue": "1.2",
+            "minValue": "0.2",
+            "maxValue": "5.0",
+            "section": "Gameplay"
+          }
+        ]
+      }
+    ]
+  }
+}

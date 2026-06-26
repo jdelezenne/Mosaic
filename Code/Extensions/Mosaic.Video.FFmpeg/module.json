@@ -1,0 +1,12 @@
+{
+  "name": "FFmpeg",
+    "sources": [
+    "Sources/FFmpegModule.cpp",
+    "Sources/FFmpegModule.hpp",
+    "Sources/FFmpegVideoDecoder.cpp",
+    "Sources/FFmpegVideoDecoder.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ]
+}

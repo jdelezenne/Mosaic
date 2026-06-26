@@ -1,0 +1,14 @@
+{
+  "name": "Mosaic.Image.GIFLIB",
+  "title": "GIFLIB GIF Image",
+  "description": "GIFLIB Image Decoder and Encoder",
+  "author": "Mosaic",
+  "version": "1.0.0",
+  "icon": "icon.gif",
+  "categories": [
+    "Image"
+  ],
+  "modules": [
+    "GIFLIB"
+  ]
+}

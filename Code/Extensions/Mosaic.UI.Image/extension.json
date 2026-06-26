@@ -1,0 +1,44 @@
+{
+	"name": "Mosaic.UI.Image",
+	"title": "Image View",
+	"version": "1.0",
+	"description": "Image viewer",
+	"author": "Mosaic",
+	"icon": "icon.png",
+	"categories": [
+		"User Interface",
+		"Document"
+	],
+	"modules": [
+		"ImageView"
+	],
+	"settings": {
+		"categories": [
+			{
+				"id": "behavior",
+				"name": "Behavior",
+				"settings": [
+					{
+						"id": "defaultZoom",
+						"name": "Default zoom",
+						"description": "Initial zoom when opening an image",
+						"type": "enum",
+						"defaultValue": "Fit",
+						"values": [
+							"100%",
+							"Fit",
+							"Fill"
+						]
+					},
+					{
+						"id": "autoPlayAnimated",
+						"name": "Auto-play animated images",
+						"description": "Start playback automatically when opening an animated image",
+						"type": "bool",
+						"defaultValue": "true"
+					}
+				]
+			}
+		]
+	}
+}

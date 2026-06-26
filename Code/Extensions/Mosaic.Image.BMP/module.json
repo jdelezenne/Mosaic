@@ -1,0 +1,6 @@
+{
+    "name": "BMP",
+    "includes": [
+        "Sources"
+    ]
+}

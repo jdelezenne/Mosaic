@@ -1,0 +1,6 @@
+{
+  "name": "GIFLIB",
+  "includes": [
+    "Sources"
+  ]
+}

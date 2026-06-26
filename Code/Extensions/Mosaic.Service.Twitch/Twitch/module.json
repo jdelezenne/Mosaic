@@ -1,0 +1,21 @@
+{
+  "name": "Twitch",
+  "sources": [
+    "Sources/TwitchModule.cpp",
+    "Sources/TwitchModule.hpp",
+    "Sources/TwitchService.cpp",
+    "Sources/TwitchService.hpp",
+    "Sources/TwitchView.cpp",
+    "Sources/TwitchView.hpp"
+  ],
+  "includes": [
+    "Sources",
+    "../../Mosaic.Services/Services/Sources"
+  ],
+  "libraries": [
+    "MosaicUI"
+  ],
+  "dependencies": [
+    "Mosaic.Services.Services"
+  ]
+}

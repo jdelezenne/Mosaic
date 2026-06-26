@@ -1,0 +1,15 @@
+{
+  "name": "ExtensionsView",
+  "sources": [
+    "Sources/ExtensionsViewModule.cpp",
+    "Sources/ExtensionsViewModule.hpp",
+    "Sources/ExtensionsView.cpp",
+    "Sources/ExtensionsView.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "libraries": [
+    "MosaicWorkspace"
+  ]
+}

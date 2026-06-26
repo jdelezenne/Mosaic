@@ -1,0 +1,19 @@
+{
+  "name": "Mosaic.Image.ANI",
+  "title": "ANI Cursor",
+  "descriptionc": "Windows Animated Mouse Cursor (ANI)",
+  "author": "Mosaic",
+  "version": "1.0",
+  "icon": "icon.png",
+  "categories": [
+    "Image"
+  ],
+  "modules": [
+    "ANI"
+  ],
+  "dependencies": [
+    "Mosaic.Media.RIFF",
+    "Mosaic.Image.BMP",
+    "Mosaic.Image.ICO"
+  ]
+}

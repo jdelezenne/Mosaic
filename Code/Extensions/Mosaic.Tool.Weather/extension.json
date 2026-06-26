@@ -1,0 +1,100 @@
+{
+  "name": "Mosaic.Tool.Weather",
+  "title": "Weather",
+  "version": "1.0.0",
+  "description": "Weather information display with current conditions, forecasts, and weather data",
+  "author": "Mosaic",
+  "icon": "icon.png",
+  "categories": [
+    "Utility",
+    "Data"
+  ],
+  "modules": [
+    "Weather"
+  ],
+  "resources": [
+    "Images/*"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "weather",
+        "name": "Weather",
+        "description": "Weather display and data settings",
+        "settings": [
+          {
+            "id": "location",
+            "name": "Location",
+            "description": "Location for weather data (city name, coordinates, or 'auto' for automatic detection)",
+            "type": "string",
+            "defaultValue": "auto",
+            "section": "Location"
+          },
+          {
+            "id": "temperatureUnit",
+            "name": "Temperature Unit",
+            "description": "Temperature display unit",
+            "type": "choice",
+            "options": [
+              "celsius",
+              "fahrenheit",
+              "kelvin"
+            ],
+            "defaultValue": "celsius",
+            "section": "Units"
+          },
+          {
+            "id": "windSpeedUnit",
+            "name": "Wind Speed Unit",
+            "description": "Wind speed display unit",
+            "type": "choice",
+            "options": [
+              "kmh",
+              "mph",
+              "ms"
+            ],
+            "defaultValue": "kmh",
+            "section": "Units"
+          },
+          {
+            "id": "pressureUnit",
+            "name": "Pressure Unit",
+            "description": "Atmospheric pressure display unit",
+            "type": "choice",
+            "options": [
+              "hPa",
+              "inHg",
+              "mmHg"
+            ],
+            "defaultValue": "hPa",
+            "section": "Units"
+          },
+          {
+            "id": "showHourlyForecast",
+            "name": "Show Hourly Forecast",
+            "description": "Display hourly weather forecast",
+            "type": "bool",
+            "defaultValue": "true",
+            "section": "Display"
+          },
+          {
+            "id": "showDailyForecast",
+            "name": "Show Daily Forecast",
+            "description": "Display daily weather forecast",
+            "type": "bool",
+            "defaultValue": "true",
+            "section": "Display"
+          },
+          {
+            "id": "refreshInterval",
+            "name": "Refresh Interval",
+            "description": "How often to refresh weather data (in minutes)",
+            "type": "int",
+            "defaultValue": "30",
+            "section": "Updates"
+          }
+        ]
+      }
+    ]
+  }
+}

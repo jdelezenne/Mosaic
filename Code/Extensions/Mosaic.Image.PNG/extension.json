@@ -1,0 +1,14 @@
+{
+  "name": "Mosaic.Image.PNG",
+  "title": "PNG Image",
+  "description": "Portable Network Graphics (PNG)",
+  "author": "Mosaic",
+  "version": "1.0.0",
+  "icon": "icon.png",
+  "categories": [
+    "Image"
+  ],
+  "modules": [
+    "PNG"
+  ]
+}

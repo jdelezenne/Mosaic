@@ -1,0 +1,56 @@
+{
+  "name": "Mosaic.Service.Spotify",
+  "title": "Spotify",
+  "description": "Connect to Spotify.",
+  "author": "Mosaic",
+  "version": "0.1.0",
+  "icon": "icon.png",
+  "categories": [
+    "Service",
+    "Data"
+  ],
+  "modules": [
+    "Spotify"
+  ],
+  "dependencies": [
+    "Mosaic.Services"
+  ],
+  "settings": {
+    "categories": [
+      {
+        "id": "auth",
+        "name": "Authentication",
+        "settings": [
+          {
+            "id": "auth/clientId",
+            "name": "Client ID",
+            "description": "Spotify application Client ID",
+            "type": "string",
+            "defaultValue": ""
+          },
+          {
+            "id": "auth/accessToken",
+            "name": "",
+            "description": "",
+            "type": "hidden",
+            "defaultValue": ""
+          },
+          {
+            "id": "auth/refreshToken",
+            "name": "",
+            "description": "",
+            "type": "hidden",
+            "defaultValue": ""
+          },
+          {
+            "id": "auth/accessTokenExpiry",
+            "name": "",
+            "description": "",
+            "type": "hidden",
+            "defaultValue": 0
+          }
+        ]
+      }
+    ]
+  }
+}

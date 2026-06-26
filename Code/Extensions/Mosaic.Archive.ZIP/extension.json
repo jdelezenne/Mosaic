@@ -1,0 +1,14 @@
+{
+    "name": "Mosaic.Archive.ZIP",
+    "title": "Archive (ZIP)",
+    "version": "1.0",
+    "author": "Mosaic",
+    "icon": "icon.png",
+    "categories": [
+        "Archive",
+        "Data"
+    ],
+    "modules": [
+        "ZIP"
+    ]
+}

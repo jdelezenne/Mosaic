@@ -1,0 +1,14 @@
+{
+  "name": "Mosaic.Image.PCX",
+  "title": "PCX Image",
+  "description": "ZSoft PC Paintbrush Image (PCX)",
+  "author": "Mosaic",
+  "version": "1.0.0",
+  "icon": "icon.png",
+  "categories": [
+    "Image"
+  ],
+  "modules": [
+    "PCX"
+  ]
+}

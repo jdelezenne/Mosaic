@@ -1,0 +1,18 @@
+{
+  "name": "macOS",
+  "sources": [
+    "Sources/MacTtsModule.cpp",
+    "Sources/MacTtsModule.hpp",
+    "Sources/MacTtsProvider.mm",
+    "Sources/MacTtsProvider.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "dependencies": [
+    "Mosaic.TTS.TTS"
+  ],
+  "platforms": [
+    "macOS"
+  ]
+}

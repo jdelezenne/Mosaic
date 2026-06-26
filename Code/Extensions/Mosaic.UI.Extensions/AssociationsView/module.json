@@ -1,0 +1,16 @@
+{
+  "name": "AssociationsView",
+  "sources": [
+    "Sources/AssociationsViewModule.cpp",
+    "Sources/AssociationsViewModule.hpp",
+    "Sources/AssociationsView.cpp",
+    "Sources/AssociationsView.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "libraries": [
+    "MosaicWorkspace"
+  ]
+}
+

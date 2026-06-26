@@ -1,0 +1,30 @@
+#pragma once
+
+#include "Mosaic/Core/String.hpp"
+
+namespace Mosaic::BuildInfo
+{
+    constexpr char const* Version = "@MOSAIC_VERSION_STRING@";
+    constexpr char const* BuildTimestamp = "@MOSAIC_BUILD_TIMESTAMP@";
+    constexpr char const* BuildYear = "@MOSAIC_BUILD_YEAR@";
+    constexpr char const* GitHash = "@MOSAIC_GIT_HASH@";
+    constexpr char const* GitBranch = "@MOSAIC_GIT_BRANCH@";
+    constexpr char const* GitTag = "@MOSAIC_GIT_TAG@";
+
+    inline String getVersionString()
+    {
+        String version = Version;
+        if (GitHash[0] != '\0')
+        {
+            version += " (";
+            version += GitHash;
+            version += ")";
+        }
+        return version;
+    }
+
+    inline String getCopyrightString()
+    {
+        return "Copyright © " + String(BuildYear);
+    }
+}

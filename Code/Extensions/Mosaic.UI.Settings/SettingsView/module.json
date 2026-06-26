@@ -1,0 +1,21 @@
+{
+  "name": "SettingsView",
+  "sources": [
+    "Sources/SettingOrder.cpp",
+    "Sources/SettingOrder.hpp",
+    "Sources/SettingsViewModule.cpp",
+    "Sources/SettingsViewModule.hpp",
+    "Sources/SettingsView.cpp",
+    "Sources/SettingsView.hpp",
+    "Sources/KeybindingsPanel.cpp",
+    "Sources/KeybindingsPanel.hpp",
+    "Sources/KeybindingsView.cpp",
+    "Sources/KeybindingsView.hpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "libraries": [
+    "MosaicUI"
+  ]
+}

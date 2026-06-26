@@ -1,0 +1,10 @@
+{
+	"name": "AudioView",
+	"includes": [
+		"Sources"
+	],
+	"dependencies": [
+		"MosaicWorkspace"
+	]
+}
+

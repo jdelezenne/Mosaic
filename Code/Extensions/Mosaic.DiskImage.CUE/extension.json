@@ -1,0 +1,17 @@
+{
+    "name": "Mosaic.DiskImage.CUE",
+    "title": "Disk Image (CUE/BIN/IMG)",
+    "version": "1.0",
+    "author": "Mosaic",
+    "categories": [
+        "DiskImage",
+        "Data"
+    ],
+    "modules": [
+        "CUE"
+    ],
+    "dependencies": [
+        "Mosaic.DiskImage.ISO"
+    ]
+}
+

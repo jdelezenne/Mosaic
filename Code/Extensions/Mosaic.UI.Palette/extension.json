@@ -1,0 +1,83 @@
+{
+	"name": "Mosaic.UI.Palette",
+	"title": "Palette View",
+	"version": "1.0",
+	"description": "Palette viewer with color inspection and zoom controls",
+	"author": "Mosaic",
+	"icon": "🎨",
+	"categories": [
+		"User Interface",
+		"Document"
+	],
+	"modules": [
+		"PaletteView"
+	],
+	"settings": {
+		"categories": [
+			{
+				"id": "display",
+				"name": "Display",
+				"settings": [
+					{
+						"id": "colorSize",
+						"name": "Default color size",
+						"description": "Size of color swatches in pixels",
+						"type": "int",
+						"defaultValue": "32",
+						"min": "16",
+						"max": "128"
+					},
+				{
+					"id": "layoutMode",
+					"name": "Layout mode",
+					"description": "Layout arrangement for colors",
+					"type": "enum",
+					"values": [
+						"Fixed",
+						"Fill",
+						"Square"
+					],
+					"labels": [
+						"Fixed",
+						"Fill",
+						"Square Grid"
+					],
+					"defaultValue": "Fill"
+				},
+					{
+						"id": "colorsPerRow",
+						"name": "Colors per row",
+						"description": "Number of colors to display per row in fixed mode",
+						"type": "int",
+						"defaultValue": "16",
+						"min": "1",
+						"max": "64"
+					},
+					{
+						"id": "showBorders",
+						"name": "Show color borders",
+						"description": "Draw borders around each color",
+						"type": "bool",
+						"defaultValue": "true"
+					},
+				{
+					"id": "borderColor",
+					"name": "Border color",
+					"description": "Color of borders around color swatches",
+					"type": "color",
+					"defaultValue": "#808080FF"
+				},
+				{
+					"id": "selectionBorderColor",
+					"name": "Selection border color",
+					"description": "Color of border around selected color",
+					"type": "color",
+					"defaultValue": "#FFFF00FF"
+				}
+				]
+			}
+		]
+	}
+}
+
+

@@ -1,0 +1,20 @@
+{
+  "name": "TTSUI",
+  "sources": [
+    "Sources/TtsView.hpp",
+    "Sources/TtsView.cpp",
+    "Sources/TtsSettingsView.hpp",
+    "Sources/TtsSettingsView.cpp",
+    "Sources/TtsUIModule.hpp",
+    "Sources/TtsUIModule.cpp"
+  ],
+  "includes": [
+    "Sources"
+  ],
+  "dependencies": [
+    "Mosaic.TTS.TTS"
+  ],
+  "libraries": [
+    "MosaicUI"
+  ]
+}

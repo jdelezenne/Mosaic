@@ -1,0 +1,9 @@
+{
+  "name": "TextView",
+  "includes": [
+    "Sources"
+  ],
+  "dependencies": [
+    "MosaicUI"
+  ]
+}

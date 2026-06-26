@@ -1,0 +1,14 @@
+{
+  "name": "Mosaic.Services",
+  "title": "Services Foundation",
+  "description": "Shared utilities for service integrations.",
+  "author": "Mosaic",
+  "version": "0.1.0",
+  "icon": "icon.png",
+  "categories": [
+    "Library"
+  ],
+  "modules": [
+    "Services"
+  ]
+}

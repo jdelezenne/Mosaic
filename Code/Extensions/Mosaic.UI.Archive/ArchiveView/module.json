@@ -1,0 +1,10 @@
+{
+	"name": "ArchiveView",
+	"includes": [
+		"Sources"
+	],
+	"dependencies": [
+		"MosaicWorkspace",
+		"Mosaic.Archive.libarchive"
+	]
+}

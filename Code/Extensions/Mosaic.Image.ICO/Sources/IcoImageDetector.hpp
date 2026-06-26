@@ -1,0 +1,61 @@
+#include "Mosaic/Builtins/Data/Image.hpp"
+#include "Mosaic/Core/ByteOrder.hpp"
+#include "Mosaic/Data/DataSource.hpp"
+#include "Mosaic/Data/DataType.hpp"
+
+namespace Mosaic::Ico
+{
+    inline bool isIco(uint8 const* p, usize n)
+    {
+        if (n < 6)
+        {
+            return false;
+        }
+
+        uint16 const rsv = ByteOrder::readU16LE(p + 0);
+        uint16 const typ = ByteOrder::readU16LE(p + 2);
+        uint16 const cnt = ByteOrder::readU16LE(p + 4);
+
+        return (rsv == 0 && (typ == 1 || typ == 2) && cnt > 0);
+    }
+
+    inline Optional<Data::DataType> detectIcoImage(Data::DataSource& source)
+    {
+        uint8 header[6] = {};
+        usize const size = source.stream->read(header, sizeof(header));
+
+        if (size < sizeof(header))
+        {
+            return nilOption;
+        }
+
+        if (!isIco(header, sizeof(header)))
+        {
+            return nilOption;
+        }
+
+        uint16 const type = ByteOrder::readU16LE(header + 2);
+
+        if (type == 1u)
+        {
+            return Data::DataType{
+                .typeId = MOSAIC_TYPE_ID(Mosaic::Data::Image),
+                .extension = "ico",
+                .mime = "image/vnd.microsoft.icon",
+                .uti = "com.microsoft.ico",
+            };
+        }
+
+        if (type == 2u)
+        {
+            return Data::DataType{
+                .typeId = MOSAIC_TYPE_ID(Mosaic::Data::Image),
+                .extension = "cur",
+                .mime = "image/x-icon",
+                .uti = "com.microsoft.cur",
+            };
+        }
+
+        return nilOption;
+    }
+}
