@@ -619,7 +619,7 @@ namespace Mosaic
         if (pathIt != weatherIconPaths.end() && imageCache != nullptr)
         {
             String extensionPath = extensionService->getExtensionPath(MOSAIC_EXTENSION_NAME);
-            std::filesystem::path fullPath = std::filesystem::path(extensionPath.stdString()) / pathIt->second.stdString();
+            std::filesystem::path fullPath = std::filesystem::path(std::string(extensionPath)) / std::string(pathIt->second);
 
             CachedImage const* cachedImage = imageCache->getImage(fullPath.string());
             if (cachedImage != nullptr && cachedImage->textureId != 0)
@@ -755,7 +755,7 @@ namespace Mosaic
 
         for (auto const& [condition, relativePath] : weatherIconPaths)
         {
-            std::filesystem::path const fullPath = std::filesystem::path(extensionPath.stdString()) / relativePath.stdString();
+            std::filesystem::path const fullPath = std::filesystem::path(std::string(extensionPath)) / std::string(relativePath);
             imageCache->preloadImage(fullPath.string());
         }
 

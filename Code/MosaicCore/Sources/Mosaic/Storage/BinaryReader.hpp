@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Ark/Core/ByteOrder.hpp"
+#include "Ark/Collections/ByteOrder.hpp"
 #include "Mosaic/Storage/Stream.hpp"
 
 #include <cstring>

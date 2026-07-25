@@ -1,6 +1,7 @@
 #include "Mosaic/UI/ToolView.hpp"
 
 #include "Mosaic/Core/Assert.hpp"
+#include "Mosaic/Core/Pointers.hpp"
 
 namespace Mosaic::UI
 {
@@ -9,7 +10,7 @@ namespace Mosaic::UI
         localDockspaceEnabled = enable;
         if (enable && !localDock)
         {
-            localDock = makeUnique<LocalDockspace>(getId());
+            localDock = Mosaic::makeUnique<LocalDockspace>(getId());
         }
     }
 
@@ -20,7 +21,7 @@ namespace Mosaic::UI
             localDockspaceEnabled = true;
             if (!localDock)
             {
-                localDock = makeUnique<LocalDockspace>(getId());
+                localDock = Mosaic::makeUnique<LocalDockspace>(getId());
             }
         }
 
@@ -28,7 +29,7 @@ namespace Mosaic::UI
         {
             panelVisibility[def.id] = def.visibleByDefault;
         }
-        localPanels.emplaceLast(std::move(def));
+        localPanels.appendMake(std::move(def));
     }
 
     void ToolView::setLocalPanelVisible(String const& id, bool visible)
@@ -94,7 +95,7 @@ namespace Mosaic::UI
 
         if (!localDock)
         {
-            localDock = makeUnique<LocalDockspace>(getId());
+            localDock = Mosaic::makeUnique<LocalDockspace>(getId());
         }
 
         localDock->beginChildHost("LocalDockHost", size);

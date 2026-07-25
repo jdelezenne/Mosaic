@@ -62,54 +62,54 @@ namespace Mosaic
     {
         String lower = StringUtilities::toLower(conditionText);
 
-        if (lower.findFirst("clear") != String::noPosition || lower.findFirst("sunny") != String::noPosition)
+        if (lower.findFirst("clear") != String::InvalidIndex || lower.findFirst("sunny") != String::InvalidIndex)
         {
             return WeatherCondition::Clear;
         }
-        else if (lower.findFirst("partly") != String::noPosition || lower.findFirst("scattered") != String::noPosition)
+        else if (lower.findFirst("partly") != String::InvalidIndex || lower.findFirst("scattered") != String::InvalidIndex)
         {
             return WeatherCondition::PartlyCloudy;
         }
-        else if (lower.findFirst("cloudy") != String::noPosition)
+        else if (lower.findFirst("cloudy") != String::InvalidIndex)
         {
             return WeatherCondition::Cloudy;
         }
-        else if (lower.findFirst("overcast") != String::noPosition)
+        else if (lower.findFirst("overcast") != String::InvalidIndex)
         {
             return WeatherCondition::Overcast;
         }
-        else if (lower.findFirst("mist") != String::noPosition)
+        else if (lower.findFirst("mist") != String::InvalidIndex)
         {
             return WeatherCondition::Mist;
         }
-        else if (lower.findFirst("fog") != String::noPosition)
+        else if (lower.findFirst("fog") != String::InvalidIndex)
         {
             return WeatherCondition::Fog;
         }
-        else if (lower.findFirst("thunder") != String::noPosition || lower.findFirst("storm") != String::noPosition)
+        else if (lower.findFirst("thunder") != String::InvalidIndex || lower.findFirst("storm") != String::InvalidIndex)
         {
             return WeatherCondition::Thunderstorm;
         }
-        else if (lower.findFirst("snow") != String::noPosition)
+        else if (lower.findFirst("snow") != String::InvalidIndex)
         {
-            if (lower.findFirst("light") != String::noPosition)
+            if (lower.findFirst("light") != String::InvalidIndex)
             {
                 return WeatherCondition::LightSnow;
             }
-            else if (lower.findFirst("heavy") != String::noPosition)
+            else if (lower.findFirst("heavy") != String::InvalidIndex)
             {
                 return WeatherCondition::HeavySnow;
             }
 
             return WeatherCondition::ModerateSnow;
         }
-        else if (lower.findFirst("rain") != String::noPosition || lower.findFirst("shower") != String::noPosition)
+        else if (lower.findFirst("rain") != String::InvalidIndex || lower.findFirst("shower") != String::InvalidIndex)
         {
-            if (lower.findFirst("light") != String::noPosition)
+            if (lower.findFirst("light") != String::InvalidIndex)
             {
                 return WeatherCondition::LightRain;
             }
-            else if (lower.findFirst("heavy") != String::noPosition)
+            else if (lower.findFirst("heavy") != String::InvalidIndex)
             {
                 return WeatherCondition::HeavyRain;
             }

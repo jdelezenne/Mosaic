@@ -366,7 +366,7 @@ namespace Mosaic
                     }
 
                     article.id = StringUtilities::toString(std::hash<String>{}(article.url + article.title));
-                    data.articles.emplaceLast(std::move(article));
+                    data.articles.appendMake(std::move(article));
                 }
                 data.status = "ok";
                 data.isValid = true;
@@ -420,17 +420,17 @@ namespace Mosaic
         String path = url;
         // Strip query/hash
         size_t q = path.findFirstOf('?');
-        if (q != String::noPosition)
+        if (q != String::InvalidIndex)
         {
             path = path.substring(0, q);
         }
         size_t h = path.findFirstOf('#');
-        if (h != String::noPosition)
+        if (h != String::InvalidIndex)
         {
             path = path.substring(0, h);
         }
         size_t dot = path.findLastOf('.');
-        if (dot == String::noPosition)
+        if (dot == String::InvalidIndex)
         {
             return String();
         }

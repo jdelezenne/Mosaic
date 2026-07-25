@@ -5,7 +5,7 @@
 #include "Riff.hpp"
 
 #include "Mosaic/Builtins/Data/Image.hpp"
-#include "Ark/Core/ByteOrder.hpp"
+#include "Ark/Collections/ByteOrder.hpp"
 #include "Mosaic/Storage/MemoryStream.hpp"
 #include "Mosaic/Storage/Stream.hpp"
 
@@ -60,7 +60,8 @@ namespace Mosaic
                         nSteps = hdr.cSteps;
                         flags = hdr.flags;
                         defaultJifRate = hdr.jifRate;
-                        loopCount = static_cast<int>(Ark::ByteSwap::loadUInt32LE(&data[Ani::aniHeaderLoopCountOffset]));
+                        Ark::Collections::Slice<uint8 const> const chunkBytes(data.asPointer(), data.getCount());
+                        loopCount = static_cast<int>(Ark::ByteSwap::loadUInt32LE(chunkBytes.subslice(Ani::aniHeaderLoopCountOffset)));
                     }
                 }
                 return true;
@@ -77,11 +78,12 @@ namespace Mosaic
 
                     if (readChunkData(*source.stream, c, data) >= sizeof(uint32))
                     {
+                        Ark::Collections::Slice<uint8 const> const chunkBytes(data.asPointer(), data.getCount());
                         usize count = data.getCount() / sizeof(uint32);
                         rates.reserve(count);
                         for (usize i = 0; i < count; ++i)
                         {
-                            rates.append(static_cast<int>(Ark::ByteSwap::loadUInt32LE(&data[i * sizeof(uint32)])));
+                            rates.append(static_cast<int>(Ark::ByteSwap::loadUInt32LE(chunkBytes.subslice(i * sizeof(uint32)))));
                         }
                     }
                 }
@@ -91,11 +93,12 @@ namespace Mosaic
 
                     if (readChunkData(*source.stream, c, data) >= sizeof(uint32))
                     {
+                        Ark::Collections::Slice<uint8 const> const chunkBytes(data.asPointer(), data.getCount());
                         usize count = data.getCount() / sizeof(uint32);
                         image.reserve(count);
                         for (usize i = 0; i < count; ++i)
                         {
-                            image.append(static_cast<int>(Ark::ByteSwap::loadUInt32LE(&data[i * sizeof(uint32)])));
+                            image.append(static_cast<int>(Ark::ByteSwap::loadUInt32LE(chunkBytes.subslice(i * sizeof(uint32)))));
                         }
                     }
                 }
@@ -155,11 +158,11 @@ namespace Mosaic
                                                     
                                                     if (seq->frames[static_cast<usize>(i)].hotspot.hasValue())
                                                     {
-                                                        hotspots.emplaceLast(seq->frames[static_cast<usize>(i)].hotspot->x, seq->frames[static_cast<usize>(i)].hotspot->y);
+                                                        hotspots.appendMake(seq->frames[static_cast<usize>(i)].hotspot->x, seq->frames[static_cast<usize>(i)].hotspot->y);
                                                     }
                                                     else
                                                     {
-                                                        hotspots.emplaceLast(0, 0);
+                                                        hotspots.appendMake(0, 0);
                                                     }
                                                 }
                                             }
@@ -190,7 +193,7 @@ namespace Mosaic
 
                                     images.append(std::move(imageBuffer));
                                     pixelBuffers.append(std::move(dib.pixels));
-                                    hotspots.emplaceLast(std::make_pair(0, 0));
+                                    hotspots.appendMake(std::make_pair(0, 0));
                                 }
                             }
 
@@ -209,7 +212,7 @@ namespace Mosaic
         auto* out = new Data::Image();
         if (loopCount != 0)
         {
-            out->loopCount = Mosaic::Optional<int>{loopCount};
+            out->loopCount = Ark::Option<int>{loopCount};
         }
 
         auto addFrameByIndex = [&](int idx)
@@ -227,7 +230,7 @@ namespace Mosaic
                     Data::Hotspot hs;
                     hs.x = hx;
                     hs.y = hy;
-                    imageFrame.hotspot = Mosaic::Optional<Data::Hotspot>{hs};
+                    imageFrame.hotspot = Ark::Option<Data::Hotspot>{hs};
                 }
 
                 int jiffies = 0;
@@ -243,11 +246,11 @@ namespace Mosaic
                 if (jiffies > 0)
                 {
                     int ms = jiffies * 1000 / 60;
-                    imageFrame.durationMs = Mosaic::Optional<int>{ms};
+                    imageFrame.durationMs = Ark::Option<int>{ms};
                 }
                 else
                 {
-                    imageFrame.durationMs = Mosaic::Optional<int>{100};
+                    imageFrame.durationMs = Ark::Option<int>{100};
                 }
 
                 out->frames.append(std::move(imageFrame));
@@ -298,6 +301,6 @@ namespace Mosaic
         fb.stride = img.stride;
         fb.format = img.format;
         fb.data = imagePixelBuffers[static_cast<usize>(frameIndex)].asPointer();
-        return Result<Data::FrameBuffer, Data::DecoderError>::success(fb);
+        return Result<Data::FrameBuffer, Data::DecoderError>(fb);
     }
 }

@@ -1,9 +1,9 @@
 #pragma once
 
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Network/TcpSocket.hpp"
 
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 #include <atomic>
 #include <condition_variable>

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 namespace Mosaic::PathUtilities
 {
@@ -29,7 +29,7 @@ namespace Mosaic::PathUtilities
 
         if (out.getCount() > 1 && out.back() == '/')
         {
-            out.popLast();
+            out.removeLast();
         }
         return out;
     }

@@ -133,7 +133,7 @@ namespace Mosaic
         // Get file extension
         String extension = filePath;
         usize const dotPos = extension.find_last_of('.');
-        if (dotPos != String::noPosition)
+        if (dotPos != String::InvalidIndex)
         {
             extension = extension.substring(dotPos);
         }

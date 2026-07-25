@@ -1,7 +1,6 @@
 #pragma once
 
-#include "Mosaic/Core/String.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Providers/Provider.hpp"
 
 #include <functional>
@@ -99,12 +98,12 @@ namespace Mosaic
             {
                 size_t posDash = loc.findFirstOf('-');
                 size_t posUnd = loc.findFirstOf('_');
-                size_t pos = std::min(posDash == String::noPosition ? loc.getCount() : posDash,
-                                      posUnd == String::noPosition ? loc.getCount() : posUnd);
+                size_t pos = std::min(posDash == String::InvalidIndex ? loc.getCount() : posDash,
+                                      posUnd == String::InvalidIndex ? loc.getCount() : posUnd);
                 return loc.substring(0, pos);
             };
 
-            bool reqIsSpecific = (language.findFirstOf('-') != String::noPosition) || (language.findFirstOf('_') != String::noPosition);
+            bool reqIsSpecific = (language.findFirstOf('-') != String::InvalidIndex) || (language.findFirstOf('_') != String::InvalidIndex);
             String reqBase = getBase(language);
 
             for (auto const& vid : voicesAll)

@@ -20,7 +20,7 @@ namespace Mosaic::Icns
                 {"icns"}),
             .create = []()
             {
-                return makeShared<IcnsImageDecoder>();
+                return Mosaic::makeShared<IcnsImageDecoder>();
             },
             .detector = icnsImageDetector,
         };

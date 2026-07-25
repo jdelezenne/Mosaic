@@ -1,6 +1,6 @@
 #include "Riff.hpp"
 
-#include "Ark/Core/ByteOrder.hpp"
+#include "Ark/Collections/ByteOrder.hpp"
 
 namespace Mosaic::Riff
 {
@@ -16,8 +16,9 @@ namespace Mosaic::Riff
             return false;
         }
 
-        out.id = Ark::ByteSwap::loadUInt32LE(header + 0);
-        out.size = Ark::ByteSwap::loadUInt32LE(header + 4);
+        Ark::Collections::Slice<uint8 const> const headerBytes(header);
+        out.id = Ark::ByteSwap::loadUInt32LE(headerBytes.subslice(0));
+        out.size = Ark::ByteSwap::loadUInt32LE(headerBytes.subslice(4));
         out.dataOffset = offset + static_cast<int64>(chunkHeaderSize);
         out.hasType = false;
         out.type = 0;
@@ -32,7 +33,7 @@ namespace Mosaic::Riff
                 return false;
             }
             out.hasType = true;
-            out.type = Ark::ByteSwap::loadUInt32LE(typeBytes);
+            out.type = Ark::ByteSwap::loadUInt32LE(Ark::Collections::Slice<uint8 const>(typeBytes));
             out.dataOffset = offset + static_cast<int64>(chunkHeaderWithTypeSize);
         }
 
@@ -132,8 +133,9 @@ namespace Mosaic::Riff
                 Vector<uint8> buf;
                 if (readChunkData(stream, ds64, buf) >= ds64ChunkDataSize)
                 {
-                    uint64 riffSize = static_cast<uint64>(Ark::ByteSwap::loadUInt32LE(buf.asPointer() + 0)) |
-                                      (static_cast<uint64>(Ark::ByteSwap::loadUInt32LE(buf.asPointer() + 4)) << 32);
+                    Ark::Collections::Slice<uint8 const> const ds64Bytes(buf.asPointer(), buf.getCount());
+                    uint64 riffSize = static_cast<uint64>(Ark::ByteSwap::loadUInt32LE(ds64Bytes.subslice(0))) |
+                                      (static_cast<uint64>(Ark::ByteSwap::loadUInt32LE(ds64Bytes.subslice(4))) << 32);
                     out.hasRiffSize64 = true;
                     out.riffSize64 = riffSize;
                 }

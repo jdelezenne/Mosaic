@@ -56,11 +56,11 @@ namespace Mosaic::UI
                         uint8 const* palettePtr = frameImage.palette.hasValue() ? frameImage.palette.getValue().asPointer() : nullptr;
                         Vector<uint8> converted = Graphics::ImageConversions::convertPixelFormat(
                             fb.data, fb.stride, palettePtr, frameImage.width, frameImage.height, fb.format, Data::PixelFormat::RGBA8);
-                        convertedFrameCache.pushBack(std::move(converted));
+                        convertedFrameCache.append(std::move(converted));
                     }
                     else
                     {
-                        convertedFrameCache.pushBack(Vector<uint8>());
+                        convertedFrameCache.append(Vector<uint8>());
                     }
                 }
                 if (!convertedFrameCache.isEmpty() && !convertedFrameCache[0].isEmpty())

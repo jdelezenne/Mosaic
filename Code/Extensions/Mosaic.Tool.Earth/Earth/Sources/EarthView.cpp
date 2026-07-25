@@ -1497,7 +1497,7 @@ namespace Mosaic
                 return empty;
 
             // Dispatch new async request using base URL
-            Mosaic::SortedMap<Mosaic::String, Mosaic::String> parameters;
+            Mosaic::SortedMap<Ark::String, Ark::String> parameters;
             parameters["q"] = q;
             parameters["format"] = "jsonv2";
             parameters["limit"] = "8";
@@ -1518,7 +1518,7 @@ namespace Mosaic
         {
             String key = selectedCity;
             size_t sep = key.findFirst("###");
-            if (sep != String::noPosition)
+            if (sep != String::InvalidIndex)
             {
                 // Preserve unique key for lookup but display clean name
                 key = key; // keep full key

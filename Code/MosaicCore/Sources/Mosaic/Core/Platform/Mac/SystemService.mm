@@ -333,7 +333,7 @@ namespace Mosaic
                     
                     size_t const lastSlash = path.findLastOf('/');
 
-                    if (lastSlash != String::noPosition)
+                    if (lastSlash != String::InvalidIndex)
                     {
                         return path.substring(0, lastSlash);
                     }
@@ -1626,7 +1626,7 @@ namespace Mosaic
         
 #if defined(MOSAIC_MACOS_BUNDLE)
         // Check if we're in a bundle structure (path contains .app/Contents/MacOS)
-        if (executableDir.findFirst(".app/Contents/MacOS") != String::noPosition)
+        if (executableDir.findFirst(".app/Contents/MacOS") != String::InvalidIndex)
         {
             // We're in a bundle - use Resources directory
             std::filesystem::path bundleDir = std::filesystem::path(executableDir).parent_path(); // Remove "MacOS"
@@ -1638,14 +1638,14 @@ namespace Mosaic
             return (std::filesystem::path(executableDir) / "Content").string();
         }
 #else
-        return (std::filesystem::path(executableDir.stdString()) / "Content").string();
+        return (std::filesystem::path(std::string(executableDir)) / "Content").string();
 #endif
     }
 
     String MacSystemService::getResourcePath(String const& relativePath) const
     {
-        std::filesystem::path contentDir = getContentDirectory().stdString();
-        return (contentDir / relativePath.stdString()).string();
+        std::filesystem::path contentDir = std::string(getContentDirectory());
+        return (contentDir / std::string(relativePath)).string();
     }
 
     String MacSystemService::getExtensionsDirectory() const
@@ -1654,7 +1654,7 @@ namespace Mosaic
         
 #if defined(MOSAIC_MACOS_BUNDLE)
         // Check if we're in a bundle structure (path contains .app/Contents/MacOS)
-        if (executableDir.findFirst(".app/Contents/MacOS") != String::noPosition)
+        if (executableDir.findFirst(".app/Contents/MacOS") != String::InvalidIndex)
         {
             // We're in a bundle - use Resources directory
             std::filesystem::path bundleDir = std::filesystem::path(executableDir).parent_path(); // Remove "MacOS"
@@ -1666,7 +1666,7 @@ namespace Mosaic
             return (std::filesystem::path(executableDir) / "Extensions").string();
         }
 #else
-        return (std::filesystem::path(executableDir.stdString()) / "Extensions").string();
+        return (std::filesystem::path(std::string(executableDir)) / "Extensions").string();
 #endif
     }
 

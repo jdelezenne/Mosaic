@@ -1,10 +1,10 @@
 #pragma once
 
 #include "Mosaic/Core/SortedMap.hpp"
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Core/StringBuilder.hpp"
 #include "Mosaic/Core/StringUtilities.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Services/Service.hpp"
 
 #include <functional>

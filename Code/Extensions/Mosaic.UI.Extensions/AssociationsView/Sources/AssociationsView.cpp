@@ -100,9 +100,9 @@ namespace Mosaic::UI
         String const ext = sanitizeExt(extension);
 
         auto const json = settings->get<nlohmann::json>("data/associations/decoders");
-        if (json.is_object() && json.contains(ext.stdString()))
+        if (json.is_object() && json.contains(std::string(ext)))
         {
-            return json[ext.stdString()].get<std::string>();
+            return json[std::string(ext)].get<std::string>();
         }
 
         return {};
@@ -125,11 +125,11 @@ namespace Mosaic::UI
 
         if (decoderId.isEmpty())
         {
-            json.erase(ext.stdString());
+            json.erase(std::string(ext));
         }
         else
         {
-            json[ext.stdString()] = String(decoderId).stdString();
+            json[std::string(ext)] = std::string(String(decoderId));
         }
 
         settings->set("data/associations/decoders", json);
@@ -259,13 +259,13 @@ namespace Mosaic::UI
                     hay += " ";
                     hay += n;
                 }
-                if (hay.findFirst(filter) == String::noPosition)
+                if (hay.findFirst(filter) == String::InvalidIndex)
                 {
                     bool found = false;
 
                     for (auto const& row : extensionToDecoders[extension])
                     {
-                        if (row.decoderId.findFirst(filter) != String::noPosition)
+                        if (row.decoderId.findFirst(filter) != String::InvalidIndex)
                         {
                             found = true;
                             break;
@@ -544,12 +544,12 @@ namespace Mosaic::UI
                 {
                     String const hay = extension + " " + getPreferredFor(extension);
 
-                    if (hay.findFirst(filter) == String::noPosition)
+                    if (hay.findFirst(filter) == String::InvalidIndex)
                     {
                         bool found = false;
                         for (auto const& row : extensionToDecoders[extension])
                         {
-                            if (row.decoderId.findFirst(filter) != String::noPosition)
+                            if (row.decoderId.findFirst(filter) != String::InvalidIndex)
                             {
                                 found = true;
                                 break;
@@ -723,9 +723,9 @@ namespace Mosaic::UI
         try
         {
             auto const json = settings->get<nlohmann::json>("data/associations/encoders");
-            if (json.is_object() && json.contains(ext.stdString()))
+            if (json.is_object() && json.contains(std::string(ext)))
             {
-                return json[ext.stdString()].get<std::string>();
+                return json[std::string(ext)].get<std::string>();
             }
         }
         catch (...)
@@ -754,11 +754,11 @@ namespace Mosaic::UI
 
             if (encoderId.isEmpty())
             {
-                json.erase(ext.stdString());
+                json.erase(std::string(ext));
             }
             else
             {
-                json[ext.stdString()] = String(encoderId).stdString();
+                json[std::string(ext)] = std::string(String(encoderId));
             }
 
             settings->set("data/associations/encoders", json);

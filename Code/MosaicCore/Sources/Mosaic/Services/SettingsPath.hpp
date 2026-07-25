@@ -1,7 +1,6 @@
 #pragma once
 
-#include "Mosaic/Core/String.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Storage/Path.hpp"
 
 namespace Mosaic
@@ -58,25 +57,25 @@ namespace Mosaic
         /// @brief Get parent path
         SettingsPath parent() const
         {
-            auto pos = path.lastIndexOf('/');
-            if (!pos.hasValue())
+            auto pos = path.findLast('/');
+            if (pos == String::InvalidIndex)
             {
                 return SettingsPath();
             }
 
-            return SettingsPath(path.substring(0, pos.getValue()));
+            return SettingsPath(path.substring(0, pos));
         }
 
         /// @brief Get filename (last component)
         String filename() const
         {
-            auto pos = path.lastIndexOf('/');
-            if (!pos.hasValue())
+            auto pos = path.findLast('/');
+            if (pos == String::InvalidIndex)
             {
                 return path;
             }
 
-            return path.substring(pos.getValue() + 1);
+            return path.substring(pos + 1);
         }
 
         /// @brief Get all path components
@@ -169,7 +168,7 @@ namespace Mosaic
     /// @brief Stream output
     inline std::ostream& operator<<(std::ostream& os, SettingsPath const& path)
     {
-        return os << path.string();
+        return os << std::string(path.string());
     }
 
     /// @brief Make SettingsPath from components
@@ -189,7 +188,7 @@ namespace std
     {
         size_t operator()(Mosaic::SettingsPath const& path) const
         {
-            return std::hash<Mosaic::String>{}(path.string());
+            return std::hash<Ark::String>{}(path.string());
         }
     };
 }

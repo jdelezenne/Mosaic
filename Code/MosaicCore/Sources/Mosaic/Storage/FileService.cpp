@@ -142,7 +142,7 @@ namespace Mosaic
         }
 
         String const backPath = navigationState.backHistory.back();
-        navigationState.backHistory.popLast();
+        navigationState.backHistory.removeLast();
 
         navigationState.forwardHistory.append(navigationState.currentPath);
         navigationState.currentPath = backPath;
@@ -158,7 +158,7 @@ namespace Mosaic
         }
 
         String const forwardPath = navigationState.forwardHistory.back();
-        navigationState.forwardHistory.popLast();
+        navigationState.forwardHistory.removeLast();
 
         navigationState.backHistory.append(navigationState.currentPath);
         navigationState.currentPath = forwardPath;

@@ -2,7 +2,7 @@
 
 #include "Mosaic/Builtins/Data/Image.hpp"
 #include "Mosaic/Core/Pointers.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Data/ImageDecoder.hpp"
 
 namespace Mosaic::libwebp

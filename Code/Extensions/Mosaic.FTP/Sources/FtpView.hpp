@@ -27,7 +27,7 @@ namespace Mosaic
         String path;
 
         String portStr;
-        Vector<Mosaic::String> listing;
+        Vector<Ark::String> listing;
         Vector<FtpService::FtpEntry> entries;
         Vector<bool> logSelected;
 

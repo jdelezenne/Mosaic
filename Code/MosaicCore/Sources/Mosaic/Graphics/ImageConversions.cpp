@@ -237,7 +237,7 @@ namespace Mosaic::Graphics::ImageConversions
             for (int y = 0; y < height; ++y)
             {
                 uint8 const* srcRow = srcPixels + static_cast<usize>(y) * static_cast<usize>(srcStride);
-                uint8* dstRow = result.asMutablePointer() + static_cast<usize>(y) * bytesPerRow;
+                uint8* dstRow = result.asPointer() + static_cast<usize>(y) * bytesPerRow;
                 std::memcpy(dstRow, srcRow, bytesPerRow);
             }
             
@@ -247,63 +247,63 @@ namespace Mosaic::Graphics::ImageConversions
         if (srcFormat == Data::PixelFormat::BGR8 && dstFormat == Data::PixelFormat::RGB8)
         {
             result.resize(static_cast<usize>(width) * static_cast<usize>(height) * 3u);
-            convertBgrToRgb(srcPixels, srcStride, result.asMutablePointer(), width, height);
+            convertBgrToRgb(srcPixels, srcStride, result.asPointer(), width, height);
             return result;
         }
 
         if (srcFormat == Data::PixelFormat::BGR8 && dstFormat == Data::PixelFormat::RGBA8)
         {
             result.resize(static_cast<usize>(width) * static_cast<usize>(height) * 4u);
-            convertBgrToRgba(srcPixels, srcStride, result.asMutablePointer(), width, height);
+            convertBgrToRgba(srcPixels, srcStride, result.asPointer(), width, height);
             return result;
         }
 
         if (srcFormat == Data::PixelFormat::BGRA8 && dstFormat == Data::PixelFormat::RGBA8)
         {
             result.resize(static_cast<usize>(width) * static_cast<usize>(height) * 4u);
-            convertBgraToRgba(srcPixels, srcStride, result.asMutablePointer(), width, height);
+            convertBgraToRgba(srcPixels, srcStride, result.asPointer(), width, height);
             return result;
         }
 
         if (srcFormat == Data::PixelFormat::RGBA8 && dstFormat == Data::PixelFormat::RGB8)
         {
             result.resize(static_cast<usize>(width) * static_cast<usize>(height) * 3u);
-            convertRgbaToRgb(srcPixels, srcStride, result.asMutablePointer(), width, height);
+            convertRgbaToRgb(srcPixels, srcStride, result.asPointer(), width, height);
             return result;
         }
 
         if (srcFormat == Data::PixelFormat::RGB8 && dstFormat == Data::PixelFormat::RGBA8)
         {
             result.resize(static_cast<usize>(width) * static_cast<usize>(height) * 4u);
-            convertRgbToRgba(srcPixels, srcStride, result.asMutablePointer(), width, height);
+            convertRgbToRgba(srcPixels, srcStride, result.asPointer(), width, height);
             return result;
         }
 
         if (srcFormat == Data::PixelFormat::Gray8 && dstFormat == Data::PixelFormat::RGB8)
         {
             result.resize(static_cast<usize>(width) * static_cast<usize>(height) * 3u);
-            convertGrayToRgb(srcPixels, srcStride, result.asMutablePointer(), width, height);
+            convertGrayToRgb(srcPixels, srcStride, result.asPointer(), width, height);
             return result;
         }
 
         if (srcFormat == Data::PixelFormat::Gray8 && dstFormat == Data::PixelFormat::RGBA8)
         {
             result.resize(static_cast<usize>(width) * static_cast<usize>(height) * 4u);
-            convertGrayToRgba(srcPixels, srcStride, result.asMutablePointer(), width, height);
+            convertGrayToRgba(srcPixels, srcStride, result.asPointer(), width, height);
             return result;
         }
 
         if (srcFormat == Data::PixelFormat::GrayAlpha8 && dstFormat == Data::PixelFormat::RGBA8)
         {
             result.resize(static_cast<usize>(width) * static_cast<usize>(height) * 4u);
-            convertGrayAlphaToRgba(srcPixels, srcStride, result.asMutablePointer(), width, height);
+            convertGrayAlphaToRgba(srcPixels, srcStride, result.asPointer(), width, height);
             return result;
         }
 
         if (srcFormat == Data::PixelFormat::GrayAlpha8 && dstFormat == Data::PixelFormat::Gray8)
         {
             result.resize(static_cast<usize>(width) * static_cast<usize>(height));
-            convertGrayAlphaToGray(srcPixels, srcStride, result.asMutablePointer(), width, height);
+            convertGrayAlphaToGray(srcPixels, srcStride, result.asPointer(), width, height);
             return result;
         }
 
@@ -323,7 +323,7 @@ namespace Mosaic::Graphics::ImageConversions
             for (int y = 0; y < height; ++y)
             {
                 uint8 const* srcRow = srcPixels + static_cast<usize>(y) * static_cast<usize>(srcStride);
-                uint8* dstRow = result.asMutablePointer() + static_cast<usize>(y) * bytesPerRow;
+                uint8* dstRow = result.asPointer() + static_cast<usize>(y) * bytesPerRow;
                 std::memcpy(dstRow, srcRow, bytesPerRow);
             }
             
@@ -340,14 +340,14 @@ namespace Mosaic::Graphics::ImageConversions
             if (dstFormat == Data::PixelFormat::RGB8)
             {
                 result.resize(static_cast<usize>(width) * static_cast<usize>(height) * 3u);
-                convertIndexed8ToRgb(srcPixels, srcStride, paletteRGBA, result.asMutablePointer(), width, height);
+                convertIndexed8ToRgb(srcPixels, srcStride, paletteRGBA, result.asPointer(), width, height);
                 return result;
             }
 
             if (dstFormat == Data::PixelFormat::RGBA8)
             {
                 result.resize(static_cast<usize>(width) * static_cast<usize>(height) * 4u);
-                convertIndexed8ToRgba(srcPixels, srcStride, paletteRGBA, result.asMutablePointer(), width, height);
+                convertIndexed8ToRgba(srcPixels, srcStride, paletteRGBA, result.asPointer(), width, height);
                 return result;
             }
         }

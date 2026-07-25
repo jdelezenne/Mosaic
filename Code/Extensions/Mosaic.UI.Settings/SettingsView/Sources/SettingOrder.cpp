@@ -22,13 +22,13 @@ namespace Mosaic
         auto categoryIt = s_headerOrders.find(categoryId);
         if (categoryIt == s_headerOrders.end())
         {
-            return std::nullopt;  // No ordering defined for this category
+            return nilOption;  // No ordering defined for this category
         }
 
         auto headerIt = categoryIt->second.find(headerName);
         if (headerIt == categoryIt->second.end())
         {
-            return std::nullopt;  // No ordering defined for this header
+            return nilOption;  // No ordering defined for this header
         }
 
         return headerIt->second;
@@ -51,19 +51,19 @@ namespace Mosaic
         auto categoryIt = s_sectionOrders.find(categoryId);
         if (categoryIt == s_sectionOrders.end())
         {
-            return std::nullopt;  // No ordering defined for this category
+            return nilOption;  // No ordering defined for this category
         }
 
         auto headerIt = categoryIt->second.find(headerName);
         if (headerIt == categoryIt->second.end())
         {
-            return std::nullopt;  // No ordering defined for this header
+            return nilOption;  // No ordering defined for this header
         }
 
         auto sectionIt = headerIt->second.find(sectionName);
         if (sectionIt == headerIt->second.end())
         {
-            return std::nullopt;  // No ordering defined for this section
+            return nilOption;  // No ordering defined for this section
         }
 
         return sectionIt->second;

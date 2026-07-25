@@ -43,7 +43,7 @@ namespace Mosaic
             {
                 if (v.identifier != nil)
                 {
-                    out.emplaceLast([[v identifier] UTF8String]);
+                    out.appendMake([[v identifier] UTF8String]);
                 }
             }
         }

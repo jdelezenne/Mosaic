@@ -227,7 +227,7 @@ namespace Mosaic::Pcx
             std::memcpy(decompressed.asMutablePointer(), data.asPointer() + HeaderSize, pixelDataSize);
         }
 
-        image = makeUnique<Data::Image>();
+        image = Mosaic::makeUnique<Data::Image>();
 
         Data::ImageFrame frame;
         frame.image.width = width;
@@ -301,6 +301,6 @@ namespace Mosaic::Pcx
         frameBuffer.format = imagebuffer.format;
         frameBuffer.data = imageBuffer.asPointer();
 
-        return Result<Data::FrameBuffer, Data::DecoderError>::success(frameBuffer);
+        return Result<Data::FrameBuffer, Data::DecoderError>(frameBuffer);
     }
 }

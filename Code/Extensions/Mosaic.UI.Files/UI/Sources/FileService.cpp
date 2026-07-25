@@ -684,7 +684,7 @@ namespace Mosaic::UI
                             {
                                 label = p;
                             }
-                            entries.append({label, p, Path(p).lexicallyNormal().string()});
+                            entries.appendMake(label, p, Path(p).lexicallyNormal().string());
                         }
 
                         std::sort(entries.begin(), entries.end(), [&](AppEntry const& a, AppEntry const& b)

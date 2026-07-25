@@ -11,7 +11,7 @@ namespace Mosaic
 {
     bool AmbientVisualModule::initialize()
     {
-        ServiceContainer::get().registerService<VisualService>(makeUnique<AmbientVisualService>());
+        ServiceContainer::get().registerService<VisualService>(Mosaic::makeUnique<AmbientVisualService>());
 
         auto& ambientVisualService = getService<AmbientVisualService>();
         if (!ambientVisualService.initialize())

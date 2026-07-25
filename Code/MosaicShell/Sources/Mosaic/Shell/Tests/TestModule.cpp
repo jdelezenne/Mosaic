@@ -54,7 +54,7 @@ namespace Mosaic::Tests
         Vector<CommandInfo> commands;
 
         // Modal Dialog Commands
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.modal.info",
             .title = "Modal Info",
             .category = "tests.modal",
@@ -65,7 +65,7 @@ namespace Mosaic::Tests
                 testManager->testInfoMessageModal();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.modal.warning",
             .title = "Modal Warning",
             .category = "tests.modal",
@@ -76,7 +76,7 @@ namespace Mosaic::Tests
                 testManager->testWarningMessageModal();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.modal.error",
             .title = "Modal Error",
             .category = "tests.modal",
@@ -87,7 +87,7 @@ namespace Mosaic::Tests
                 testManager->testErrorMessageModal();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.modal.items",
             .title = "Message Items Dialog",
             .category = "tests.modal",
@@ -99,7 +99,7 @@ namespace Mosaic::Tests
             }});
 
         // Modeless Dialog Commands
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.modeless.info",
             .title = "Info Dialog",
             .category = "tests.modeless",
@@ -110,7 +110,7 @@ namespace Mosaic::Tests
                 testManager->testInfoMessageModeless();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.modeless.warning",
             .title = "Warning Dialog",
             .category = "tests.modeless",
@@ -121,7 +121,7 @@ namespace Mosaic::Tests
                 testManager->testWarningMessageModeless();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.modeless.error",
             .title = "Error Dialog",
             .category = "tests.modeless",
@@ -132,7 +132,7 @@ namespace Mosaic::Tests
                 testManager->testErrorMessageModeless();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.modeless.items",
             .title = "Message Items Dialog",
             .category = "tests.modeless",
@@ -144,7 +144,7 @@ namespace Mosaic::Tests
             }});
 
         // Input Dialog Commands
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.input.modal",
             .title = "Modal Input",
             .category = "tests.input",
@@ -155,7 +155,7 @@ namespace Mosaic::Tests
                 testManager->testInputBoxModal();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.input.modeless",
             .title = "Modeless Input",
             .category = "tests.input",
@@ -166,7 +166,7 @@ namespace Mosaic::Tests
                 testManager->testInputBoxModeless();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.input.options",
             .title = "Input with Options",
             .category = "tests.input",
@@ -177,7 +177,7 @@ namespace Mosaic::Tests
                 testManager->testInputBoxWithOptions();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.input.password",
             .title = "Password Input",
             .category = "tests.input",
@@ -188,7 +188,7 @@ namespace Mosaic::Tests
                 testManager->testInputBoxPassword();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.input.cancellation",
             .title = "Input with Cancellation",
             .category = "tests.input",
@@ -200,7 +200,7 @@ namespace Mosaic::Tests
             }});
 
         // Status Bar Commands
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.statusbar.items",
             .title = "Status Bar Items",
             .category = "tests.statusbar",
@@ -211,7 +211,7 @@ namespace Mosaic::Tests
                 testManager->testStatusBarItems();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.statusbar.messages",
             .title = "Status Messages",
             .category = "tests.statusbar",
@@ -222,7 +222,7 @@ namespace Mosaic::Tests
                 testManager->testStatusBarMessages();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.statusbar.timeout",
             .title = "Message Timeout",
             .category = "tests.statusbar",
@@ -233,7 +233,7 @@ namespace Mosaic::Tests
                 testManager->testStatusBarMessageTimeout();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.statusbar.promise",
             .title = "Message with Promise",
             .category = "tests.statusbar",
@@ -245,7 +245,7 @@ namespace Mosaic::Tests
             }});
 
         // Toast Commands
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.toasts.info",
             .title = "Info Toast",
             .category = "tests.toasts",
@@ -256,7 +256,7 @@ namespace Mosaic::Tests
                 testManager->testToastInfo();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.toasts.warning",
             .title = "Warning Toast",
             .category = "tests.toasts",
@@ -267,7 +267,7 @@ namespace Mosaic::Tests
                 testManager->testToastWarning();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.toasts.error",
             .title = "Error Toast",
             .category = "tests.toasts",
@@ -278,7 +278,7 @@ namespace Mosaic::Tests
                 testManager->testToastError();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.toasts.success",
             .title = "Success Toast",
             .category = "tests.toasts",
@@ -289,7 +289,7 @@ namespace Mosaic::Tests
                 testManager->testToastSuccess();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.toasts.multiple",
             .title = "Multiple Toasts",
             .category = "tests.toasts",
@@ -300,7 +300,7 @@ namespace Mosaic::Tests
                 testManager->testMultipleToasts();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.toasts.codicon",
             .title = "Codicon Toasts",
             .category = "tests.toasts",
@@ -312,7 +312,7 @@ namespace Mosaic::Tests
             }});
 
         // Notification Commands
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.notifications.info",
             .title = "Info Notification",
             .category = "tests.notifications",
@@ -323,7 +323,7 @@ namespace Mosaic::Tests
                 testManager->testInfo();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.notifications.warning",
             .title = "Warning Notification",
             .category = "tests.notifications",
@@ -334,7 +334,7 @@ namespace Mosaic::Tests
                 testManager->testWarning();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.notifications.error",
             .title = "Error Notification",
             .category = "tests.notifications",
@@ -345,7 +345,7 @@ namespace Mosaic::Tests
                 testManager->testError();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.notifications.temp.info",
             .title = "Temporary Info",
             .category = "tests.notifications",
@@ -356,7 +356,7 @@ namespace Mosaic::Tests
                 testManager->testTemporaryInfo();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.notifications.temp.warning",
             .title = "Temporary Warning",
             .category = "tests.notifications",
@@ -367,7 +367,7 @@ namespace Mosaic::Tests
                 testManager->testTempWarning();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.notifications.temp.error",
             .title = "Temporary Error",
             .category = "tests.notifications",
@@ -378,7 +378,7 @@ namespace Mosaic::Tests
                 testManager->testTempError();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.notifications.progress.cancellable",
             .title = "Cancellable Progress",
             .category = "tests.notifications",
@@ -389,7 +389,7 @@ namespace Mosaic::Tests
                 testManager->testCancellableProgress();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.notifications.progress.noncancellable",
             .title = "Non-Cancellable Progress",
             .category = "tests.notifications",
@@ -400,7 +400,7 @@ namespace Mosaic::Tests
                 testManager->testNonCancellableProgress();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.notifications.progress.indeterminate",
             .title = "Indeterminate Progress",
             .category = "tests.notifications",
@@ -411,7 +411,7 @@ namespace Mosaic::Tests
                 testManager->testIndeterminateProgress();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.notifications.progress.indeterminate.cancellable",
             .title = "Indeterminate + Cancellable",
             .category = "tests.notifications",
@@ -422,7 +422,7 @@ namespace Mosaic::Tests
                 testManager->testIndeterminateCancellableProgress();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.notifications.panel.open",
             .title = "Open Panel",
             .category = "tests.notifications",
@@ -433,7 +433,7 @@ namespace Mosaic::Tests
                 testManager->openNotificationPanel();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.notifications.panel.close",
             .title = "Close Panel",
             .category = "tests.notifications",
@@ -445,7 +445,7 @@ namespace Mosaic::Tests
             }});
 
         // Notification Actions Commands
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.notifications.actions.basic",
             .title = "Notification with Actions",
             .category = "tests.notifications",
@@ -456,7 +456,7 @@ namespace Mosaic::Tests
                 testManager->testNotificationWithActions();
             }});
 
-        commands.emplaceLast(CommandInfo{
+        commands.appendMake(CommandInfo{
             .id = "tests.notifications.actions.primary",
             .title = "Notification with Primary Action",
             .category = "tests.notifications",
@@ -480,7 +480,7 @@ namespace Mosaic::Tests
         testsMenu.title = "🧪 Tests";
 
         // Modal submenu
-        testsMenu.items.emplaceLast(UI::MenuItemInfo{
+        testsMenu.items.appendMake(UI::MenuItemInfo{
             .type = UI::MenuItemType::Submenu,
             .id = "tests.modal.submenu",
             .label = "Modal",
@@ -493,7 +493,7 @@ namespace Mosaic::Tests
                 {.type = UI::MenuItemType::Command, .commandId = "tests.modal.items"}}});
 
         // Modeless submenu
-        testsMenu.items.emplaceLast(UI::MenuItemInfo{
+        testsMenu.items.appendMake(UI::MenuItemInfo{
             .type = UI::MenuItemType::Submenu,
             .id = "tests.modeless.submenu",
             .label = "Modeless",
@@ -506,7 +506,7 @@ namespace Mosaic::Tests
                 {.type = UI::MenuItemType::Command, .commandId = "tests.modeless.items"}}});
 
         // Input submenu
-        testsMenu.items.emplaceLast(UI::MenuItemInfo{
+        testsMenu.items.appendMake(UI::MenuItemInfo{
             .type = UI::MenuItemType::Submenu,
             .id = "tests.input.submenu",
             .label = "Input",
@@ -520,7 +520,7 @@ namespace Mosaic::Tests
                 {.type = UI::MenuItemType::Command, .commandId = "tests.input.cancellation"}}});
 
         // Status Bar submenu
-        testsMenu.items.emplaceLast(UI::MenuItemInfo{
+        testsMenu.items.appendMake(UI::MenuItemInfo{
             .type = UI::MenuItemType::Submenu,
             .id = "tests.statusbar.submenu",
             .label = "Status Bar",
@@ -533,7 +533,7 @@ namespace Mosaic::Tests
                 {.type = UI::MenuItemType::Command, .commandId = "tests.statusbar.promise"}}});
 
         // Toasts submenu
-        testsMenu.items.emplaceLast(UI::MenuItemInfo{
+        testsMenu.items.appendMake(UI::MenuItemInfo{
             .type = UI::MenuItemType::Submenu,
             .id = "tests.toasts.submenu",
             .label = "Toasts",
@@ -549,7 +549,7 @@ namespace Mosaic::Tests
                 {.type = UI::MenuItemType::Command, .commandId = "tests.toasts.codicon"}}});
 
         // Notifications submenu
-        testsMenu.items.emplaceLast(UI::MenuItemInfo{
+        testsMenu.items.appendMake(UI::MenuItemInfo{
             .type = UI::MenuItemType::Submenu,
             .id = "tests.notifications.submenu",
             .label = "Notifications",

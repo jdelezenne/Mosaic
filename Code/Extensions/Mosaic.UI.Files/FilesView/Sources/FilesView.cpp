@@ -1021,7 +1021,7 @@ namespace Mosaic
                     while (start <= currentPath.getCount())
                     {
                         usize slash = currentPath.findFirstOf('/', start);
-                        String token = (slash == String::noPosition) ? currentPath.substring(start) : currentPath.substring(start, slash - start);
+                        String token = (slash == String::InvalidIndex) ? String(currentPath.substring(start)) : String(currentPath.substring(start, slash - start));
                         if (!token.isEmpty())
                         {
                             if (accum.isEmpty())
@@ -1035,7 +1035,7 @@ namespace Mosaic
                             segments.append({token, accum});
                         }
 
-                        if (slash == String::noPosition)
+                        if (slash == String::InvalidIndex)
                         {
                             break;
                         }
@@ -1819,7 +1819,7 @@ namespace Mosaic
         lowerName = StringUtilities::toLower(lowerName);
         lowerFilter = StringUtilities::toLower(lowerFilter);
 
-        return lowerName.findFirst(lowerFilter) != String::noPosition;
+        return lowerName.findFirst(lowerFilter) != String::InvalidIndex;
     }
 
     void FilesView::renderListView()
@@ -3691,7 +3691,7 @@ namespace Mosaic
                             {
                                 label = p;
                             }
-                            entries.append({label, p, Path(p).lexicallyNormal().string()});
+                            entries.appendMake(label, p, Path(p).lexicallyNormal().string());
                         }
 
                         auto toLower = [](String s)
@@ -4495,7 +4495,7 @@ namespace Mosaic
         {
             // For file system paths, show just the folder name
             usize lastSlash = path.findLast("/\\");
-            if (lastSlash != String::noPosition && lastSlash < path.getCount() - 1)
+            if (lastSlash != String::InvalidIndex && lastSlash < path.getCount() - 1)
             {
                 return path.substring(lastSlash + 1);
             }

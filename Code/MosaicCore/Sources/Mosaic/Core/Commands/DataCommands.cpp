@@ -151,7 +151,7 @@ namespace Mosaic
                         {
                             String lower = Mosaic::StringUtilities::toLower(displayName);
 
-                            if (lower.findFirstOf(filter) == String::noPosition)
+                            if (lower.findFirstOf(filter) == String::InvalidIndex)
                             {
                                 continue;
                             }
@@ -496,7 +496,7 @@ namespace Mosaic
                     }
 
                     Data::DataSource source;
-                    source.stream = makeShared<FileStream>(std::move(inStream));
+                    source.stream = Mosaic::makeShared<FileStream>(std::move(inStream));
 
                     Vector<Data::DecoderInfo const*> candidates;
 
@@ -1476,7 +1476,7 @@ namespace Mosaic
                                 }
 
                                 auto eq = v.findFirst("=");
-                                if (eq == String::noPosition)
+                                if (eq == String::InvalidIndex)
                                 {
                                     return CommandResult::makeError("--option must be in key=value form");
                                 }
@@ -1895,7 +1895,7 @@ namespace Mosaic
                     };
 
                     // Optional handling: allow 'nil' to clear
-                    bool isOptional = targetType->name.contains("Optional<") || targetType->qualifiedName.contains("Mosaic::Optional<") || targetType->qualifiedName.contains("std::optional<");
+                    bool isOptional = targetType->name.contains("Optional<") || targetType->qualifiedName.contains("Ark::Option<") || targetType->qualifiedName.contains("std::optional<");
 
                     if (isOptional)
                     {

@@ -3,8 +3,7 @@
 #include "Mosaic/Core/Array.hpp"
 #include "Mosaic/Core/Color.hpp"
 #include "Mosaic/Core/Math.hpp"
-#include "Mosaic/Core/String.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 namespace Mosaic
 {

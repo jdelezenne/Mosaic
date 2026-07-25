@@ -232,13 +232,13 @@ namespace Mosaic
         Module* owner = getOwnerModule(provider);
         if (owner == nullptr)
         {
-            return std::nullopt;
+            return nilOption;
         }
 
         auto iter = moduleOwners.find(owner);
         if (iter == moduleOwners.end())
         {
-            return std::nullopt;
+            return nilOption;
         }
 
         return iter->second;

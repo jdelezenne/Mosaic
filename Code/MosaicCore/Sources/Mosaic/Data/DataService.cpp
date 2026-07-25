@@ -238,9 +238,9 @@ namespace Mosaic::Data
         try
         {
             auto const json = settingsService.get<nlohmann::json>("data/associations/decoders");
-            if (json.is_object() && json.contains(extNormalized.stdString()))
+            if (json.is_object() && json.contains(std::string(extNormalized)))
             {
-                String const value = json[extNormalized.stdString()].get<std::string>();
+                String const value = json[std::string(extNormalized)].get<std::string>();
                 if (!value.isEmpty())
                 {
                     return value;
@@ -266,9 +266,9 @@ namespace Mosaic::Data
         try
         {
             auto const json = settingsService.get<nlohmann::json>("data/associations/encoders");
-            if (json.is_object() && json.contains(extLower.stdString()))
+            if (json.is_object() && json.contains(std::string(extLower)))
             {
-                String const value = json[extLower.stdString()].get<std::string>();
+                String const value = json[std::string(extLower)].get<std::string>();
                 if (!value.isEmpty())
                 {
                     return value;
@@ -574,7 +574,7 @@ namespace Mosaic::Data
         }
 
         FileUtilities::createDirectories(Path(outPath).parentPath());
-        auto outStream = makeShared<FileStream>();
+        auto outStream = Mosaic::makeShared<FileStream>();
         if (!outStream->open(Path(outPath), FileMode::Truncate))
         {
             return false;
@@ -656,7 +656,7 @@ namespace Mosaic::Data
             case ResourceKind::File:
             {
                 auto const& file = std::get<FileLocation>(location.value);
-                auto fileStream = makeShared<FileStream>();
+                auto fileStream = Mosaic::makeShared<FileStream>();
                 if (!fileStream->open(Path(file.absolutePath), FileMode::Read))
                 {
                     return nilOption;
@@ -690,7 +690,7 @@ namespace Mosaic::Data
                 Vector<uint8> bytes;
                 bytes.resize(response.body.getCount());
                 std::memcpy(bytes.asMutablePointer(), response.body.asPointer(), response.body.getCount());
-                auto memoryStream = makeShared<MemoryStream>(std::move(bytes));
+                auto memoryStream = Mosaic::makeShared<MemoryStream>(std::move(bytes));
                 if (auto parsed = Network::UrlUtilities::parse(url.url))
                 {
                     extension = Path(parsed->path).extension();
@@ -968,7 +968,7 @@ namespace Mosaic::Data
             case ResourceKind::File:
             {
                 auto const& file = std::get<FileLocation>(location.value);
-                auto fileStream = makeShared<FileStream>();
+                auto fileStream = Mosaic::makeShared<FileStream>();
                 if (!fileStream->open(Path(file.absolutePath), FileMode::Read))
                 {
                     return DataServiceError::FailedToOpenFile;
@@ -997,7 +997,7 @@ namespace Mosaic::Data
                 Vector<uint8> bytes;
                 bytes.resize(response.body.getCount());
                 std::memcpy(bytes.asMutablePointer(), response.body.asPointer(), response.body.getCount());
-                auto memoryStream = makeShared<MemoryStream>(std::move(bytes));
+                auto memoryStream = Mosaic::makeShared<MemoryStream>(std::move(bytes));
 
                 if (auto parsed = Network::UrlUtilities::parse(url.url))
                 {

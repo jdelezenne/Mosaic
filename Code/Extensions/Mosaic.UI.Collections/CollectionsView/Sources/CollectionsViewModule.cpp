@@ -19,10 +19,10 @@ namespace Mosaic
             .closeAction = UI::CloseAction::Hide,
             .createView = []()
             {
-                return makeUnique<CollectionsView>();
+                return Mosaic::makeUnique<CollectionsView>();
             }};
 
-        auto viewProvider = makeUnique<UI::ViewProvider>(viewInfo);
+        auto viewProvider = Mosaic::makeUnique<UI::ViewProvider>(viewInfo);
         providerService.registerProvider(this, std::move(viewProvider));
 
         UI::KeybindingInfo keybinding{"views." + viewInfo.id, {UI::KeyCode::F7}, "Show Collections"};

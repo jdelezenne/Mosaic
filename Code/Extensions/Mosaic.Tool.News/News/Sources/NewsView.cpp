@@ -183,7 +183,7 @@ namespace Mosaic
                 String titleLower = StringUtilities::toLower(a.title);
                 String queryLower = StringUtilities::toLower(searchQuery);
 
-                if (titleLower.findFirst(queryLower) == String::noPosition)
+                if (titleLower.findFirst(queryLower) == String::InvalidIndex)
                 {
                     continue;
                 }
@@ -226,7 +226,7 @@ namespace Mosaic
             {
                 int count = 0;
                 size_t pos = 0;
-                while (count < maxLines && (pos = clipped.findFirstOf('\n', pos)) != String::noPosition)
+                while (count < maxLines && (pos = clipped.findFirstOf('\n', pos)) != String::InvalidIndex)
                 {
                     ++count;
                     ++pos;

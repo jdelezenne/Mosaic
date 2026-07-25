@@ -1,6 +1,6 @@
 #include "HexWidget.hpp"
 
-#include "Ark/Core/ByteOrder.hpp"
+#include "Ark/Collections/ByteOrder.hpp"
 #include "Mosaic/Platform/SystemService.hpp"
 #include "Mosaic/Services/ServiceContainer.hpp"
 #include "Mosaic/UI/FontService.hpp"
@@ -680,8 +680,8 @@ namespace Mosaic::UI
         {
             return 0;
         }
-        uint8 const* ptr = b.asPointer() + i;
-        return little ? Ark::ByteSwap::loadUInt16LE(ptr) : Ark::ByteSwap::loadUInt16BE(ptr);
+        Ark::Collections::Slice<uint8 const> const bytes(b.asPointer(), b.getCount());
+        return little ? Ark::ByteSwap::loadUInt16LE(bytes.subslice(i)) : Ark::ByteSwap::loadUInt16BE(bytes.subslice(i));
     }
 
     uint32 HexWidget::readU24(Vector<uint8> const& b, size_t i, bool little)
@@ -711,8 +711,8 @@ namespace Mosaic::UI
         {
             return 0;
         }
-        uint8 const* ptr = b.asPointer() + i;
-        return little ? Ark::ByteSwap::loadUInt32LE(ptr) : Ark::ByteSwap::loadUInt32BE(ptr);
+        Ark::Collections::Slice<uint8 const> const bytes(b.asPointer(), b.getCount());
+        return little ? Ark::ByteSwap::loadUInt32LE(bytes.subslice(i)) : Ark::ByteSwap::loadUInt32BE(bytes.subslice(i));
     }
 
     uint64 HexWidget::readU64(Vector<uint8> const& b, size_t i, bool little)
@@ -721,8 +721,8 @@ namespace Mosaic::UI
         {
             return 0;
         }
-        uint8 const* ptr = b.asPointer() + i;
-        return little ? Ark::ByteSwap::loadUInt64LE(ptr) : Ark::ByteSwap::loadUInt64BE(ptr);
+        Ark::Collections::Slice<uint8 const> const bytes(b.asPointer(), b.getCount());
+        return little ? Ark::ByteSwap::loadUInt64LE(bytes.subslice(i)) : Ark::ByteSwap::loadUInt64BE(bytes.subslice(i));
     }
     int16_t HexWidget::toI16(uint16_t v)
     {

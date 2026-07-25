@@ -1,6 +1,6 @@
 #include "Mosaic/UI/Codicon/Utilities.hpp"
 
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Services/ServiceContainer.hpp"
 #include "Mosaic/UI/FontService.hpp"
 
@@ -27,11 +27,11 @@ namespace Mosaic::UI::Codicon
         String input(text);
 
         // Quick check: if there's no '$(' in the text, just return as normal text
-        if (input.findFirst("$(") == String::noPosition)
+        if (input.findFirst("$(") == String::InvalidIndex)
         {
             if (!input.isEmpty())
             {
-                spans.emplaceLast(TextSpan::Type::Normal, input);
+                spans.appendMake(TextSpan::Type::Normal, input);
             }
 
             return spans;
@@ -39,7 +39,8 @@ namespace Mosaic::UI::Codicon
 
         // Regex to match $(codicon-name) pattern
         std::regex codiconPattern(R"(\$\(([a-zA-Z0-9\-_]+)\))");
-        std::sregex_iterator iter(input.begin(), input.end(), codiconPattern);
+        std::string const inputStd = std::string(input);
+        std::sregex_iterator iter(inputStd.begin(), inputStd.end(), codiconPattern);
         std::sregex_iterator end;
 
         usize lastPos = 0;
@@ -55,7 +56,7 @@ namespace Mosaic::UI::Codicon
 
                 if (!normalText.isEmpty())
                 {
-                    spans.emplaceLast(TextSpan::Type::Normal, normalText);
+                    spans.appendMake(TextSpan::Type::Normal, normalText);
                 }
             }
 
@@ -65,12 +66,12 @@ namespace Mosaic::UI::Codicon
 
             if (!codiconChar.isEmpty())
             {
-                spans.emplaceLast(TextSpan::Type::Codicon, codiconChar);
+                spans.appendMake(TextSpan::Type::Codicon, codiconChar);
             }
             else
             {
                 // If codicon not found, keep the original text
-                spans.emplaceLast(TextSpan::Type::Normal, match.str());
+                spans.appendMake(TextSpan::Type::Normal, match.str());
             }
 
             lastPos = static_cast<usize>(match.position()) + static_cast<usize>(match.length());
@@ -83,7 +84,7 @@ namespace Mosaic::UI::Codicon
             String remainingText = input.substring(lastPos);
             if (!remainingText.isEmpty())
             {
-                spans.emplaceLast(TextSpan::Type::Normal, remainingText);
+                spans.appendMake(TextSpan::Type::Normal, remainingText);
             }
         }
 
@@ -93,7 +94,7 @@ namespace Mosaic::UI::Codicon
     String toText(StringView text)
     {
         // Quick check: if there's no '$(' in the text, return as-is
-        if (text.findFirst("$(") == String::noPosition)
+        if (text.findFirst("$(") == String::InvalidIndex)
         {
             return String(text);
         }

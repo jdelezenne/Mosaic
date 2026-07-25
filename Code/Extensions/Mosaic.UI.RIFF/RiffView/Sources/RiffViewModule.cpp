@@ -11,7 +11,7 @@
 #include "Mosaic/Storage/FileStream.hpp"
 #include "Riff.hpp"
 
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 #include <optional>
 

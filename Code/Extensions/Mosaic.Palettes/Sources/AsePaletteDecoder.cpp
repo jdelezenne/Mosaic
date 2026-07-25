@@ -45,7 +45,7 @@ namespace Mosaic::Palettes
             return Data::DecoderError::IoError;
         }
 
-        palette = makeUnique<Data::Palette>();
+        palette = Mosaic::makeUnique<Data::Palette>();
         palette->format = Data::PaletteFormat::RGBA8;
         palette->colorSpace = Data::ColorSpace::sRGB;
 

@@ -192,7 +192,7 @@ namespace Mosaic
         commands.append(std::move(deleteCommand));
 
         MOSAIC_REQUIRE_SERVICE(providerService, ProviderService);
-        auto provider = makeUnique<CommandProvider>(std::move(commands), std::move(categories));
+        auto provider = Mosaic::makeUnique<CommandProvider>(std::move(commands), std::move(categories));
         providerService.registerProvider(this, std::move(provider));
 
         return true;

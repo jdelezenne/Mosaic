@@ -4,8 +4,7 @@
 
 #include "Mosaic/Core/HashMap.hpp"
 #include "Mosaic/Core/HashSet.hpp"
-#include "Mosaic/Core/String.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Platform/SystemService.hpp"
 #include "Mosaic/Storage/FileEntry.hpp"
 #include "Mosaic/Storage/FileSystem.hpp"

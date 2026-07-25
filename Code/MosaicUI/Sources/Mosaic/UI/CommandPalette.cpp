@@ -421,16 +421,16 @@ namespace Mosaic::UI
                                     pos.x += ImGui::measureText(items[i].icon).x + 6.0f;
                                 }
 
-                                auto matchIndex = hay2.firstIndex(command);
-                                if (matchIndex.hasValue())
+                                auto matchIndex = hay2.findFirst(command);
+                                if (matchIndex != String::InvalidIndex)
                                 {
                                     dl2.addText(pos, ImGui::getColorU32(ImGui::Color::Text), itemText);
                                 }
                                 else
                                 {
-                                    String pre = itemText.substring(0, matchIndex.getValue());
-                                    String mid = itemText.substring(matchIndex.getValue(), command.getCount());
-                                    String suf = itemText.substring(matchIndex.getValue() + command.getCount());
+                                    String pre = itemText.substring(0, matchIndex);
+                                    String mid = itemText.substring(matchIndex, command.getCount());
+                                    String suf = itemText.substring(matchIndex + command.getCount());
 
                                     // Use normal text color for non-matching parts
                                     dl2.addText(pos, ImGui::getColorU32(ImGui::Color::Text), pre);

@@ -136,14 +136,14 @@ namespace Mosaic
     void ConsoleView::addOutputLine(String const& text, bool isError)
     {
         // Split multi-line text
-        std::istringstream stream(text.stdString());
+        std::istringstream stream{std::string(text)};
         std::string sline;
 
         while (std::getline(stream, sline))
         {
             String line = sline.c_str();
-            bool hasDescription = line.findFirst(" - ") != String::noPosition ||
-                                  (line.findFirst("  ") != String::noPosition && line.getCount() > 15);
+            bool hasDescription = line.findFirst(" - ") != String::InvalidIndex ||
+                                  (line.findFirst("  ") != String::InvalidIndex && line.getCount() > 15);
             outputLines.push_back({line, false, isError, hasDescription});
         }
 
@@ -500,7 +500,7 @@ namespace Mosaic
 
             // Load output history
             String outputHistoryPath = (Path(historyDir) / "console_output.json").string();
-            std::ifstream outputFile(outputHistoryPath.stdString());
+            std::ifstream outputFile{std::string(outputHistoryPath)};
             if (outputFile.is_open())
             {
                 nlohmann::json outputJson;
@@ -531,7 +531,7 @@ namespace Mosaic
 
             // Load command history
             String commandHistoryPath = (Path(historyDir) / "console_commands.json").string();
-            std::ifstream commandFile(commandHistoryPath.stdString());
+            std::ifstream commandFile{std::string(commandHistoryPath)};
             if (commandFile.is_open())
             {
                 nlohmann::json commandJson;
@@ -558,7 +558,7 @@ namespace Mosaic
 
             // Load custom console variables
             String variablesPath = (Path(historyDir) / "console_variables.json").string();
-            std::ifstream variablesFile(variablesPath.stdString());
+            std::ifstream variablesFile{std::string(variablesPath)};
             if (variablesFile.is_open())
             {
                 nlohmann::json variablesJson;
@@ -612,7 +612,7 @@ namespace Mosaic
             }
 
             String outputHistoryPath = (Path(historyDir) / "console_output.json").string();
-            std::ofstream outputFile(outputHistoryPath.stdString());
+            std::ofstream outputFile{std::string(outputHistoryPath)};
             if (outputFile.is_open())
             {
                 outputFile << outputJson.dump(2);
@@ -629,7 +629,7 @@ namespace Mosaic
             }
 
             String commandHistoryPath = (Path(historyDir) / "console_commands.json").string();
-            std::ofstream commandFile(commandHistoryPath.stdString());
+            std::ofstream commandFile{std::string(commandHistoryPath)};
             if (commandFile.is_open())
             {
                 commandFile << commandJson.dump(2);
@@ -648,12 +648,12 @@ namespace Mosaic
 
                     if (!value.isEmpty())
                     {
-                        variablesJson[varName.stdString()] = value.stdString();
+                        variablesJson[std::string(varName)] = std::string(value);
                     }
                 }
 
                 String variablesPath = (Path(historyDir) / "console_variables.json").string();
-                std::ofstream variablesFile(variablesPath.stdString());
+                std::ofstream variablesFile{std::string(variablesPath)};
                 if (variablesFile.is_open())
                 {
                     variablesFile << variablesJson.dump(2);
@@ -694,12 +694,12 @@ namespace Mosaic
 
     void ConsoleView::renderTextWithGreenDescription(String const& text)
     {
-        size_t descStart = String::noPosition;
+        size_t descStart = String::InvalidIndex;
         bool isDashFormat = false;
 
         // Look for " - " first (help/variables commands)
         size_t dashPos = text.findFirst(" - ");
-        if (dashPos != String::noPosition)
+        if (dashPos != String::InvalidIndex)
         {
             descStart = dashPos + 3; // Skip " - "
             isDashFormat = true;
@@ -718,7 +718,7 @@ namespace Mosaic
             }
         }
 
-        if (descStart == String::noPosition)
+        if (descStart == String::InvalidIndex)
         {
             // No description found, render as normal white text
             ImGui::textColored(ImVec4(1.0f, 1.0f, 1.0f, 1.0f), text);

@@ -97,6 +97,16 @@ namespace Mosaic
             storage.push_back(std::move(value));
         }
 
+        void append(T const& value)
+        {
+            pushBack(value);
+        }
+
+        void append(T&& value)
+        {
+            pushBack(std::move(value));
+        }
+
         template <typename... Args>
         reference emplaceBack(Args&&... args)
         {

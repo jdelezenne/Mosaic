@@ -1,7 +1,6 @@
 #pragma once
 
-#include "Mosaic/Core/String.hpp"
-#include "Mosaic/Core/StringView.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Storage/Stream.hpp"
 
 #include <format>
@@ -57,13 +56,13 @@ namespace Mosaic
             return StringView(buffer);
         }
 
-        /// @brief Copy contents to a Mosaic::String.
+        /// @brief Copy contents to a Ark::String.
         String toString() const
         {
             return buffer;
         }
 
-        /// @brief Move contents out as a Mosaic::String and reset the builder.
+        /// @brief Move contents out as a Ark::String and reset the builder.
         String takeString()
         {
             String out;
@@ -74,7 +73,7 @@ namespace Mosaic
         /// @brief Append a single character.
         StringBuilder& append(char ch)
         {
-            buffer.pushBack(ch);
+            buffer.append(ch);
             return *this;
         }
 
@@ -116,7 +115,7 @@ namespace Mosaic
         /// @brief Append a newline character ('\n').
         StringBuilder& appendLine()
         {
-            buffer.pushBack('\n');
+            buffer.append('\n');
             return *this;
         }
 
@@ -124,7 +123,7 @@ namespace Mosaic
         StringBuilder& appendLine(StringView sv)
         {
             append(sv);
-            buffer.pushBack('\n');
+            buffer.append('\n');
             return *this;
         }
 
@@ -132,7 +131,7 @@ namespace Mosaic
         StringBuilder& appendLine(char const* s)
         {
             append(s);
-            buffer.pushBack('\n');
+            buffer.append('\n');
             return *this;
         }
 
@@ -163,7 +162,7 @@ namespace Mosaic
         StringBuilder& appendLineFormat(std::format_string<Args...> fmt, Args&&... args)
         {
             appendFormat(fmt, std::forward<Args>(args)...);
-            buffer.pushBack('\n');
+            buffer.append('\n');
             return *this;
         }
 

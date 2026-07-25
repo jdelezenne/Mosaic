@@ -1,10 +1,10 @@
 #pragma once
 
 #include "Mosaic/Core/Function.hpp"
-#include "Mosaic/Core/String.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 #include <chrono>
+#include <mutex>
 
 #if defined(DEBUG) || defined(_DEBUG) || !defined(NDEBUG) || defined(MOSAIC_DEBUG_TESTS)
 #define MOSAIC_ENABLE_SOURCE_LOCATION 1
@@ -51,10 +51,10 @@ namespace Mosaic
                 return "";
             }
 
-            auto pos = file.lastIndexWith("/\\");
-            if (pos.hasValue())
+            auto pos = file.findLastOf("/\\");
+            if (pos != String::InvalidIndex)
             {
-                return file.substring(pos.getValue() + 1);
+                return file.substring(pos + 1);
             }
 
             return file;
@@ -98,6 +98,7 @@ namespace Mosaic
         using LogListener = std::function<void(LogEntry const&)>;
 
     private:
+        mutable std::mutex mutex;
         Vector<LogEntry> entries;
         Vector<LogListener> listeners;
         Logging::Level minimumLevel = Logging::Level::Debug;
@@ -110,19 +111,23 @@ namespace Mosaic
         // Configuration
         void setMinimumLevel(Logging::Level level)
         {
+            std::lock_guard<std::mutex> lock(mutex);
             minimumLevel = level;
         }
         Logging::Level getMinimumLevel() const
         {
+            std::lock_guard<std::mutex> lock(mutex);
             return minimumLevel;
         }
 
         void setMaximumEntries(size_t max)
         {
+            std::lock_guard<std::mutex> lock(mutex);
             maxEntries = max;
         }
         size_t getMaxEntries() const
         {
+            std::lock_guard<std::mutex> lock(mutex);
             return maxEntries;
         }
 
@@ -187,9 +192,10 @@ namespace Mosaic
             logCritical(category, formattedMessage);
         }
 
-        // Entry access
-        Vector<LogEntry> const& getEntries() const
+        // Entry access. Returns a snapshot; safe to use across threads.
+        Vector<LogEntry> getEntries() const
         {
+            std::lock_guard<std::mutex> lock(mutex);
             return entries;
         }
         void clearEntries();

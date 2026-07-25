@@ -53,7 +53,7 @@ namespace Mosaic::UI
         void finalize() override;
         bool isInitialized() const override;
 
-        void renderFileIcon(FileEntry const& file, SystemIconSize iconSize, Optional<float> renderSize = std::nullopt);
+        void renderFileIcon(FileEntry const& file, SystemIconSize iconSize, Optional<float> renderSize = nilOption);
         void renderFileTooltip(FileEntry const& file);
 
         void renderFileContextMenu(String const& viewId);

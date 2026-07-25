@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Storage/Stream.hpp"
 
 #include <cstring>

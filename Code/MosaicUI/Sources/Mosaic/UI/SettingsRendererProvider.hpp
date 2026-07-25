@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Providers/Provider.hpp"
 #include "Mosaic/UI/SettingsRendererRegistry.hpp"
 

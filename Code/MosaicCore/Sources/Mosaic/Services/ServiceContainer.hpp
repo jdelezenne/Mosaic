@@ -5,7 +5,7 @@
 #include "Mosaic/Core/Function.hpp"
 #include "Mosaic/Core/Logging.hpp"
 #include "Mosaic/Core/Pointers.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 #include <type_traits>
 #include <typeindex>
@@ -94,7 +94,7 @@ namespace Mosaic
         template <typename T, typename... Args>
         void registerService(Args&&... args)
         {
-            registerService(makeUnique<T>(std::forward<Args>(args)...));
+            registerService(Mosaic::makeUnique<T>(std::forward<Args>(args)...));
         }
 
         // Register service by interface and implementation type
@@ -149,11 +149,11 @@ namespace Mosaic
                          void>
         registerService(Args&&... args)
         {
-            registerService(makeUnique<TImplementation>(std::forward<Args>(args)...));
+            registerService(Mosaic::makeUnique<TImplementation>(std::forward<Args>(args)...));
         }
 
         // Register service with explicit interface type and deduced implementation type
-        // Usage: registerServiceAs<IInterface>(makeUnique<Implementation>())
+        // Usage: registerServiceAs<IInterface>(Mosaic::makeUnique<Implementation>())
         template <typename TInterface, typename TImplementation>
         std::enable_if_t<std::is_abstract_v<TInterface> &&
                              std::is_base_of_v<TInterface, TImplementation>,

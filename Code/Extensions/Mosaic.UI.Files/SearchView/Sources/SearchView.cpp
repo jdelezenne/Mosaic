@@ -1005,7 +1005,7 @@ namespace Mosaic
                            {
                                return (char)std::tolower(ch);
                            });
-            return h.findFirst(n) != String::noPosition;
+            return h.findFirst(n) != String::InvalidIndex;
         };
 
         switch (c.op)

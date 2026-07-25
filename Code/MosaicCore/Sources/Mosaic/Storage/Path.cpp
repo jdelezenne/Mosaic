@@ -24,13 +24,13 @@ namespace Mosaic
 
     bool Path::isAbsolute() const
     {
-        std::filesystem::path const path(pathString.stdString());
+        std::filesystem::path const path{std::string(pathString)};
         return path.is_absolute();
     }
 
     bool Path::hasExtension() const
     {
-        std::filesystem::path const path(pathString.stdString());
+        std::filesystem::path const path{std::string(pathString)};
         return path.has_extension();
     }
 
@@ -38,7 +38,7 @@ namespace Mosaic
     {
         String normalized = pathString;
         std::replace(normalized.begin(), normalized.end(), '\\', '/');
-        std::filesystem::path const path(normalized.stdString());
+        std::filesystem::path const path{std::string(normalized)};
         return Path(path.lexically_normal().string());
     }
 
@@ -49,55 +49,55 @@ namespace Mosaic
             return "";
         }
 
-        std::filesystem::path const path(pathString.stdString());
+        std::filesystem::path const path{std::string(pathString)};
         return path.filename().string();
     }
 
     String Path::extension() const
     {
         String const fileName = filename();
-        auto const dot = fileName.lastIndexOf('.');
-        if (!dot || dot == 0)
+        auto const dot = fileName.findLast('.');
+        if (dot == String::InvalidIndex || dot == 0)
         {
             return "";
         }
 
-        return fileName.substring(dot.getValue() + 1);
+        return fileName.substring(dot + 1);
     }
 
     String Path::stem() const
     {
         String const fileName = filename();
-        auto const dot = fileName.lastIndexOf('.');
-        if (!dot || dot == 0)
+        auto const dot = fileName.findLast('.');
+        if (dot == String::InvalidIndex || dot == 0)
         {
             return fileName;
         }
 
-        return fileName.substring(0, dot.getValue());
+        return fileName.substring(0, dot);
     }
 
     Path Path::parentPath() const
     {
-        std::filesystem::path const path(pathString.stdString());
+        std::filesystem::path const path{std::string(pathString)};
         return Path(path.parent_path().string());
     }
 
     bool Path::hasParentPath() const
     {
-        std::filesystem::path const path(pathString.stdString());
+        std::filesystem::path const path{std::string(pathString)};
         return !path.parent_path().empty();
     }
 
     Path Path::rootPath() const
     {
-        std::filesystem::path const path(pathString.stdString());
+        std::filesystem::path const path{std::string(pathString)};
         return Path(path.root_path().string());
     }
 
     Path Path::relativePath() const
     {
-        std::filesystem::path p(pathString.stdString());
+        std::filesystem::path p{std::string(pathString)};
         std::filesystem::path rel = p.relative_path();
         return Path(rel.string());
     }
@@ -105,8 +105,8 @@ namespace Mosaic
     Path Path::relative(Path const& base) const
     {
         std::error_code errorCode;
-        std::filesystem::path const p(pathString.stdString());
-        std::filesystem::path const b(base.string().stdString());
+        std::filesystem::path const p{std::string(pathString)};
+        std::filesystem::path const b{std::string(base.string())};
         std::filesystem::path rel = std::filesystem::relative(p, b, errorCode);
         if (errorCode.value() != 0)
         {
@@ -117,7 +117,7 @@ namespace Mosaic
 
     Path Path::replaceExtension(StringView newExtension) const
     {
-        std::filesystem::path p(pathString.stdString());
+        std::filesystem::path p{std::string(pathString)};
         if (newExtension.isEmpty())
         {
             p.replace_extension();
@@ -126,14 +126,14 @@ namespace Mosaic
         {
             String ext(".");
             ext += newExtension;
-            p.replace_extension(ext.stdString());
+            p.replace_extension(std::string(ext));
         }
         return Path(p.string());
     }
 
     Path Path::toNativeSeparators() const
     {
-        std::filesystem::path const p(pathString.stdString());
+        std::filesystem::path const p{std::string(pathString)};
         return Path(p.string());
     }
 
@@ -146,8 +146,8 @@ namespace Mosaic
 
     Path Path::join(String const& segment) const
     {
-        std::filesystem::path const path(pathString.stdString());
-        return Path((path / segment.stdString()).string());
+        std::filesystem::path const path{std::string(pathString)};
+        return Path((path / std::string(segment)).string());
     }
 
     Path Path::operator/(Path const& segment) const

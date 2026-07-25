@@ -32,34 +32,34 @@ namespace Mosaic::Pict
 
     void PictImageDecoder::setupOpcodesCommon()
     {
-        opcodes.pushBack({0x0000, &PictImageDecoder::opcodeNop, "NOP"});
-        opcodes.pushBack({0x0001, &PictImageDecoder::opcodeClip, "Clip"});
-        opcodes.pushBack({0x0003, &PictImageDecoder::opcodeTxFont, "TxFont"});
-        opcodes.pushBack({0x0004, &PictImageDecoder::opcodeTxFace, "TxFace"});
-        opcodes.pushBack({0x0007, &PictImageDecoder::opcodePnSize, "PnSize"});
-        opcodes.pushBack({0x0009, &PictImageDecoder::opcodePnPat, "PnPat"});
-        opcodes.pushBack({0x000D, &PictImageDecoder::opcodeTxSize, "TxSize"});
-        opcodes.pushBack({0x0010, &PictImageDecoder::opcodeTxRatio, "TxRatio"});
-        opcodes.pushBack({0x0011, &PictImageDecoder::opcodeVersionOp, "VersionOp"});
-        opcodes.pushBack({0x001E, &PictImageDecoder::opcodeNop, "DefHilite"});
-        opcodes.pushBack({0x0022, &PictImageDecoder::opcodeShortLine, "ShortLine"});
-        opcodes.pushBack({0x0023, &PictImageDecoder::opcodeShortLineFrom, "ShortLineFrom"});
-        opcodes.pushBack({0x0028, &PictImageDecoder::opcodeLongText, "LongText"});
-        opcodes.pushBack({0x0091, &PictImageDecoder::opcodeBitsRgn, "BitsRgn"});
-        opcodes.pushBack({0x0099, &PictImageDecoder::opcodePackBitsRgn, "PackBitsRgn"});
-        opcodes.pushBack({0x00A0, &PictImageDecoder::opcodeShortComment, "ShortComment"});
-        opcodes.pushBack({0x00A1, &PictImageDecoder::opcodeLongComment, "LongComment"});
-        opcodes.pushBack({0x00FF, &PictImageDecoder::opcodeOpEndPic, "OpEndPic"});
-        opcodes.pushBack({0x0C00, &PictImageDecoder::opcodeHeaderOp, "HeaderOp"});
-        opcodes.pushBack({0x1101, &PictImageDecoder::opcodeVersionOp1, "VersionOp1"});
+        opcodes.append({0x0000, &PictImageDecoder::opcodeNop, "NOP"});
+        opcodes.append({0x0001, &PictImageDecoder::opcodeClip, "Clip"});
+        opcodes.append({0x0003, &PictImageDecoder::opcodeTxFont, "TxFont"});
+        opcodes.append({0x0004, &PictImageDecoder::opcodeTxFace, "TxFace"});
+        opcodes.append({0x0007, &PictImageDecoder::opcodePnSize, "PnSize"});
+        opcodes.append({0x0009, &PictImageDecoder::opcodePnPat, "PnPat"});
+        opcodes.append({0x000D, &PictImageDecoder::opcodeTxSize, "TxSize"});
+        opcodes.append({0x0010, &PictImageDecoder::opcodeTxRatio, "TxRatio"});
+        opcodes.append({0x0011, &PictImageDecoder::opcodeVersionOp, "VersionOp"});
+        opcodes.append({0x001E, &PictImageDecoder::opcodeNop, "DefHilite"});
+        opcodes.append({0x0022, &PictImageDecoder::opcodeShortLine, "ShortLine"});
+        opcodes.append({0x0023, &PictImageDecoder::opcodeShortLineFrom, "ShortLineFrom"});
+        opcodes.append({0x0028, &PictImageDecoder::opcodeLongText, "LongText"});
+        opcodes.append({0x0091, &PictImageDecoder::opcodeBitsRgn, "BitsRgn"});
+        opcodes.append({0x0099, &PictImageDecoder::opcodePackBitsRgn, "PackBitsRgn"});
+        opcodes.append({0x00A0, &PictImageDecoder::opcodeShortComment, "ShortComment"});
+        opcodes.append({0x00A1, &PictImageDecoder::opcodeLongComment, "LongComment"});
+        opcodes.append({0x00FF, &PictImageDecoder::opcodeOpEndPic, "OpEndPic"});
+        opcodes.append({0x0C00, &PictImageDecoder::opcodeHeaderOp, "HeaderOp"});
+        opcodes.append({0x1101, &PictImageDecoder::opcodeVersionOp1, "VersionOp1"});
     }
 
     void PictImageDecoder::setupOpcodesNormal()
     {
         setupOpcodesCommon();
-        opcodes.pushBack({0x0090, &PictImageDecoder::opcodeBitsRect, "BitsRect"});
-        opcodes.pushBack({0x0098, &PictImageDecoder::opcodePackBitsRect, "PackBitsRect"});
-        opcodes.pushBack({0x009A, &PictImageDecoder::opcodeDirectBitsRect, "DirectBitsRect"});
+        opcodes.append({0x0090, &PictImageDecoder::opcodeBitsRect, "BitsRect"});
+        opcodes.append({0x0098, &PictImageDecoder::opcodePackBitsRect, "PackBitsRect"});
+        opcodes.append({0x009A, &PictImageDecoder::opcodeDirectBitsRect, "DirectBitsRect"});
     }
 
     void PictImageDecoder::opcodeNop(ByteStream&)
@@ -683,7 +683,7 @@ namespace Mosaic::Pict
             return Data::DecoderError::UnsupportedFormat;
         }
 
-        image = makeUnique<Data::Image>();
+        image = Mosaic::makeUnique<Data::Image>();
 
         Data::PixelFormat format = Data::PixelFormat::Unknown;
         int channels = 0;
@@ -759,7 +759,7 @@ namespace Mosaic::Pict
         frame.image.format = format;
         frame.image.stride = surfaceWidth * channels;
 
-        image->frames.pushBack(frame);
+        image->frames.append(frame);
 
         return makeSuccess<Data::DecoderError>();
     }

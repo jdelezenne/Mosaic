@@ -10,7 +10,7 @@ namespace Mosaic::UI
 {
     void ViewRegistry::registerToolView(ToolViewInfo const& info)
     {
-        if (info.id.firstIndexOf('@').hasValue())
+        if (info.id.findFirst('@') != String::InvalidIndex)
         {
             MOSAIC_LOG_ERROR("ViewRegistry", "Rejected tool view id containing '@': {}", info.id);
             return;
@@ -24,7 +24,7 @@ namespace Mosaic::UI
 
     void ViewRegistry::registerDocumentView(DocumentViewInfo const& info)
     {
-        if (info.id.firstIndexOf('@').hasValue())
+        if (info.id.findFirst('@') != String::InvalidIndex)
         {
             MOSAIC_LOG_ERROR("ViewRegistry", "Rejected document view id containing '@': {}", info.id);
             return;
@@ -94,7 +94,7 @@ namespace Mosaic::UI
 
         for (auto const& [id, info] : toolViews)
         {
-            result.pushBack(info);
+            result.append(info);
         }
 
         return result;
@@ -106,7 +106,7 @@ namespace Mosaic::UI
 
         for (auto const& [id, info] : documentViews)
         {
-            result.pushBack(info);
+            result.append(info);
         }
 
         return result;
@@ -202,7 +202,7 @@ namespace Mosaic::UI
             {
                 if (seen.insert(view.id).second)
                 {
-                    result.pushBack(view);
+                    result.append(view);
                 }
             }
         }
@@ -222,7 +222,7 @@ namespace Mosaic::UI
                                      });
             if (iter != types.end())
             {
-                result.pushBack(info);
+                result.append(info);
             }
         }
         return result;

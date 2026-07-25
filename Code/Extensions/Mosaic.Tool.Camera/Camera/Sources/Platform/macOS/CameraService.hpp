@@ -2,7 +2,7 @@
 
 #include "../../CameraService.hpp"
 
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 namespace Mosaic
 {

@@ -223,7 +223,7 @@ namespace Mosaic::StringUtilities
 
         // Create buffer and format string
         String result(static_cast<usize>(size), '\0');
-        std::vsnprintf(result.asMutablePointer(), static_cast<usize>(size) + 1, format, args);
+        std::vsnprintf(result.asPointer(), static_cast<usize>(size) + 1, format, args);
         va_end(args);
 
         return result;

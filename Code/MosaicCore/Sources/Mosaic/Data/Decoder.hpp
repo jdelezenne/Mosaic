@@ -1,11 +1,9 @@
 #pragma once
 
 #include "Mosaic/Core/Function.hpp"
-#include "Mosaic/Core/Optional.hpp"
-#include "Mosaic/Core/Result.hpp"
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Core/TypeInfo/TypeInfo.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Data/DataErrors.hpp"
 #include "Mosaic/Data/DataSource.hpp"
 #include "Mosaic/Data/DataType.hpp"

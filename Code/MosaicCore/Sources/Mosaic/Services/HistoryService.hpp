@@ -1,8 +1,6 @@
 #pragma once
 
-#include "Mosaic/Core/Optional.hpp"
-#include "Mosaic/Core/String.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Data/DataSource.hpp"
 #include "Mosaic/Services/Service.hpp"
 

@@ -16,7 +16,7 @@ namespace Mosaic
             .name = std::move(name),
             .type = CollectionType::Collection,
         };
-        items.pushBack(std::move(item));
+        items.append(std::move(item));
     }
 
     void CollectionsService::addSmartCollection(String name)
@@ -26,7 +26,7 @@ namespace Mosaic
             .name = std::move(name),
             .type = CollectionType::SmartCollection,
         };
-        items.pushBack(std::move(item));
+        items.append(std::move(item));
     }
 
     void CollectionsService::removeById(String const& id)
@@ -84,7 +84,7 @@ namespace Mosaic
                 return;
             }
 
-            std::ifstream in(storageFilePath.stdString());
+            std::ifstream in{std::string(storageFilePath)};
             if (!in)
             {
                 return;
@@ -132,7 +132,7 @@ namespace Mosaic
                         sc.type = static_cast<Mosaic::Files::SearchCriterion::ValueType>(c.value("type", 0));
                         sc.op = static_cast<Mosaic::Files::SearchCriterion::Operator>(c.value("op", 0));
                         sc.value = c.value("value", String());
-                        item.query.criteria.pushBack(std::move(sc));
+                        item.query.criteria.append(std::move(sc));
                     }
                     item.query.sourcePath = req.sourcePath;
                     item.query.includeSubfolders = req.includeSubfolders;
@@ -140,7 +140,7 @@ namespace Mosaic
                 }
                 if (!item.id.isEmpty())
                 {
-                    items.pushBack(std::move(item));
+                    items.append(std::move(item));
                 }
             }
         }
@@ -204,7 +204,7 @@ namespace Mosaic
                 }
                 j.push_back(std::move(obj));
             }
-            std::ofstream out(storageFilePath.stdString());
+            std::ofstream out{std::string(storageFilePath)};
             if (out)
             {
                 out << j.dump(2);
@@ -258,7 +258,7 @@ namespace Mosaic
                 {
                     if (std::find(it.paths.begin(), it.paths.end(), p) == it.paths.end())
                     {
-                        it.paths.pushBack(p);
+                        it.paths.append(p);
                     }
                 }
                 break;

@@ -9,18 +9,18 @@ namespace Mosaic
     String SettingsPath::normalize(String path)
     {
         // Backslashes are invalid - settings paths must use forward slashes only
-        if (path.lastIndexOf('\\').hasValue())
+        if (path.findLast('\\') != String::InvalidIndex)
         {
             MOSAIC_ASSERT_ALWAYS("Settings paths cannot contain backslashes");
             return {};
         }
 
         // Remove duplicate slashes
-        auto pos = path.firstIndex("//");
-        while (pos.hasValue())
+        auto pos = path.findFirst("//");
+        while (pos != String::InvalidIndex)
         {
-            path.removeRange(pos.getValue(), 1);
-            pos = path.firstIndex("//", pos.getValue());
+            path.removeRange(pos, 1);
+            pos = path.findFirst("//", pos);
         }
 
         // Remove leading slash (settings paths are relative)
@@ -32,7 +32,7 @@ namespace Mosaic
         // Remove trailing slash
         if (!path.isEmpty() && path.back() == '/')
         {
-            path.popLast();
+            path.removeLast();
         }
 
         return path;
@@ -70,21 +70,21 @@ namespace Mosaic
         }
 
         String::size_type start = 0;
-        Optional<String::size_type> pos = 0;
+        String::size_type pos = 0;
 
-        while ((pos = path.firstIndexOf('/', start)).hasValue())
+        while ((pos = path.findFirst('/', start)) != String::InvalidIndex)
         {
-            if (pos.getValue() > start)
+            if (pos > start)
             {
-                result.pushLast(path.substring(start, pos.getValue() - start));
+                result.append(path.substring(start, pos - start));
             }
 
-            start = pos.getValue() + 1;
+            start = pos + 1;
         }
 
         if (start < path.getCount())
         {
-            result.pushLast(path.substring(start));
+            result.append(path.substring(start));
         }
 
         return result;

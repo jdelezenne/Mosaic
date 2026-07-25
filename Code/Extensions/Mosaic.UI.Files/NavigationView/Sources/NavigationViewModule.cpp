@@ -23,10 +23,10 @@ namespace Mosaic
             .allowMultipleInstances = false,
             .createView = []()
             {
-                return makeUnique<NavigationView>();
+                return Mosaic::makeUnique<NavigationView>();
             }};
 
-        auto viewProvider = makeUnique<UI::ViewProvider>(viewInfo);
+        auto viewProvider = Mosaic::makeUnique<UI::ViewProvider>(viewInfo);
         providerService.registerProvider(this, std::move(viewProvider));
 
         UI::KeybindingInfo keybinding{"views." + viewInfo.id, {UI::KeyCode::F1}, "Show Navigation"};

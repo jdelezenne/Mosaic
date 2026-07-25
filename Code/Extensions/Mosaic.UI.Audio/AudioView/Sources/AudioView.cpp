@@ -769,14 +769,14 @@ namespace Mosaic
             addRow("Channels", buf);
             snprintf(buf, sizeof(buf), "%.2f s", info.getDurationSeconds());
             addRow("Duration", buf);
-            char const* layout = info.channelLayout.isEmpty() ? "-" : info.channelLayout.stdString().c_str();
+            char const* layout = info.channelLayout.isEmpty() ? "-" : std::string(info.channelLayout).c_str();
             addRow("Layout", layout);
 
             if (!info.metadata.isEmpty())
             {
                 for (auto const& kv : info.metadata)
                 {
-                    addRow(kv.first.stdString().c_str(), kv.second.stdString().c_str());
+                    addRow(std::string(kv.first).c_str(), std::string(kv.second).c_str());
                 }
             }
 

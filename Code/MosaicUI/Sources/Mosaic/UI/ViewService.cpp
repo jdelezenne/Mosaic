@@ -1,7 +1,7 @@
 #include "Mosaic/UI/ViewService.hpp"
 
 #include "Mosaic/Core/Logging.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Data/ArchiveDecoder.hpp"
 #include "Mosaic/Data/DataService.hpp"
 #include "Mosaic/Network/HttpClient.hpp"
@@ -52,7 +52,7 @@ namespace Mosaic::UI
                         (void)value;
                         if (keep.find(key) == keep.end())
                         {
-                            keysToRemove.emplaceLast(key);
+                            keysToRemove.appendMake(key);
                         }
                     }
 
@@ -273,7 +273,7 @@ namespace Mosaic::UI
                         return makeError<String>(Data::dataServiceErrorToString(error));
                     }
 
-                    auto fs = makeShared<FileStream>();
+                    auto fs = Mosaic::makeShared<FileStream>();
                     if (fs->open(filePath, FileMode::Read))
                     {
                         stream = fs;
@@ -380,7 +380,7 @@ namespace Mosaic::UI
 
             if (!target.isEmpty())
             {
-                String fileName = Path(target).filename().stdString();
+                String fileName = std::string(Path(target).filename());
                 if (!fileName.isEmpty())
                 {
                     view->setTitle(fileName);
@@ -1364,13 +1364,13 @@ namespace Mosaic::UI
         {
             for (String const& instanceId : pendingRestoreViewIds)
             {
-                auto const dashPos = instanceId.lastIndexOf('-');
-                if (!dashPos.hasValue() || dashPos == 0 || dashPos == instanceId.getCount() - 1)
+                auto const dashPos = instanceId.findLast('-');
+                if (dashPos == String::InvalidIndex || dashPos == 0 || dashPos == instanceId.getCount() - 1)
                 {
                     continue;
                 }
 
-                String const typeId = instanceId.substring(0, dashPos.getValue());
+                String const typeId = instanceId.substring(0, dashPos);
 
                 if (registry.canCreateToolView(typeId))
                 {
@@ -2029,7 +2029,7 @@ namespace Mosaic::UI
             {
                 if (getView(viewId) != nullptr)
                 {
-                    viewIds.emplaceLast(viewId);
+                    viewIds.appendMake(viewId);
                 }
             }
 
@@ -2083,13 +2083,13 @@ namespace Mosaic::UI
 
     void ViewService::bumpNextViewIdFromId(String const& id)
     {
-        auto const dashOpt = id.lastIndexOf('-');
-        if (!dashOpt.hasValue() || dashOpt.getValue() + 1 >= id.getCount())
+        auto const dashOpt = id.findLast('-');
+        if (dashOpt == String::InvalidIndex || dashOpt + 1 >= id.getCount())
         {
             return;
         }
 
-        String const suffix = id.substring(dashOpt.getValue() + 1);
+        String const suffix = id.substring(dashOpt + 1);
         int n = 0;
         for (char c : suffix)
         {
@@ -2142,12 +2142,12 @@ namespace Mosaic::UI
 
                         if (!id.isEmpty() && id.front() == '.')
                         {
-                            id.removeAt(id.begin());
+                            id.remove(0, 1);
                         }
 
                         if (openSet.find(id) == openSet.end())
                         {
-                            keysToRemove.emplaceLast(key);
+                            keysToRemove.appendMake(key);
                         }
                     }
 

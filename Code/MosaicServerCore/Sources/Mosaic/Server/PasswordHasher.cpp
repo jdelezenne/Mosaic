@@ -24,7 +24,7 @@ namespace Mosaic::Server
     {
         if (!ready)
         {
-            return std::nullopt;
+            return nilOption;
         }
 
         String input = password;
@@ -42,7 +42,7 @@ namespace Mosaic::Server
             crypto_pwhash_MEMLIMIT_INTERACTIVE);
         if (rc != 0)
         {
-            return std::nullopt;
+            return nilOption;
         }
         return String(out);
     }

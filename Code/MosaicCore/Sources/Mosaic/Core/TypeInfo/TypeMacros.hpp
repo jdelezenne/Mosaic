@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Mosaic/Core/Common.hpp"
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Core/TypeInfo/AttributeDescriptor.hpp"
 #include "Mosaic/Core/TypeInfo/FieldDescriptor.hpp"
 #include "Mosaic/Core/Types.hpp"
@@ -19,7 +19,7 @@ public:                                                                         
         return ::Mosaic::getTypeId<ThisType>();                                                                  \
     }                                                                                                            \
                                                                                                                  \
-    static ::Mosaic::String getStaticTypeName()                                                                  \
+    static ::Ark::String getStaticTypeName()                                                                  \
     {                                                                                                            \
         return ::Mosaic::getQualifiedTypeNameString<ThisType>();                                                 \
     }                                                                                                            \
@@ -93,9 +93,9 @@ namespace Mosaic
                 {
                     fieldDescriptor.attributes.emplace("Default", ::Mosaic::AttributeDescriptor("Default", static_cast<double>(*fieldPtr)));
                 }
-                else if constexpr (std::is_same_v<FieldT, String> || std::is_same_v<FieldT, ::Mosaic::String>)
+                else if constexpr (std::is_same_v<FieldT, String> || std::is_same_v<FieldT, ::Ark::String>)
                 {
-                    fieldDescriptor.attributes.emplace("Default", ::Mosaic::AttributeDescriptor("Default", ::Mosaic::String(*fieldPtr)));
+                    fieldDescriptor.attributes.emplace("Default", ::Mosaic::AttributeDescriptor("Default", ::Ark::String(*fieldPtr)));
                 }
                 else
                 {
@@ -118,8 +118,8 @@ namespace Mosaic
                 {                                                                                                      \
                     return;                                                                                            \
                 }                                                                                                      \
-                d->name = ::Mosaic::String(AliasLiteral);                                                              \
-                d->qualifiedName = ::Mosaic::String(AliasLiteral);                                                     \
+                d->name = ::Ark::String(AliasLiteral);                                                              \
+                d->qualifiedName = ::Ark::String(AliasLiteral);                                                     \
                 static ::Mosaic::AutoTypeRegistration MOSAIC_CONCAT(s_autoTypeAliasReg_, __LINE__)(d);                 \
             }                                                                                                          \
         } MOSAIC_CONCAT(s_typeAliasRegistrar_, __LINE__);
@@ -136,7 +136,7 @@ public:                                                                         
         return ::Mosaic::getTypeId<ThisType>();                                                                  \
     }                                                                                                            \
                                                                                                                  \
-    static ::Mosaic::String getStaticTypeName()                                                                  \
+    static ::Ark::String getStaticTypeName()                                                                  \
     {                                                                                                            \
         return ::Mosaic::getQualifiedTypeNameString<ThisType>();                                                 \
     }                                                                                                            \
@@ -242,7 +242,7 @@ private:                                                                        
             size_t offset = offsetof(ThisType, Field);                                                        \
             _Pragma("clang diagnostic pop")                                                                   \
             auto fieldDescriptor = ::Mosaic::makeFieldDescriptor(                                             \
-                ::Mosaic::String(#Field),                                                                     \
+                ::Ark::String(#Field),                                                                     \
                 ::Mosaic::getTypeId<decltype(ThisType::Field)>(),                                             \
                 ::Mosaic::getTypeId<ThisType>(),                                                              \
                 offset,                                                                                       \
@@ -262,7 +262,7 @@ private:                                                                        
             using ReturnType = decltype(std::declval<ThisType>().GetterMethod());                             \
             static ::Mosaic::Internal::TypeRegistrar<ReturnType> MOSAIC_CONCAT(s_propTypeReg_, GetterMethod); \
             auto propertyDescriptor = ::Mosaic::makePropertyDescriptor<ThisType, ReturnType>(                 \
-                ::Mosaic::String(#GetterMethod),                                                              \
+                ::Ark::String(#GetterMethod),                                                              \
                 ::Mosaic::getTypeId<ReturnType>(),                                                            \
                 ::Mosaic::getTypeId<ThisType>(),                                                              \
                 &ThisType::GetterMethod);                                                                     \
@@ -281,7 +281,7 @@ private:                                                                        
             using ReturnType = decltype(std::declval<ThisType>().GetterMethod());                             \
             static ::Mosaic::Internal::TypeRegistrar<ReturnType> MOSAIC_CONCAT(s_propTypeReg_, GetterMethod); \
             auto propertyDescriptor = ::Mosaic::makePropertyDescriptor<ThisType, ReturnType>(                 \
-                ::Mosaic::String(#GetterMethod),                                                              \
+                ::Ark::String(#GetterMethod),                                                              \
                 ::Mosaic::getTypeId<ReturnType>(),                                                            \
                 ::Mosaic::getTypeId<ThisType>(),                                                              \
                 &ThisType::GetterMethod,                                                                      \
@@ -317,7 +317,7 @@ private:                                                                        
             {                                                                                                     \
                 ::Mosaic::TypeDescriptor* descriptor = ::Mosaic::Internal::getOrCreateTypeDescriptor<EnumType>(); \
                 descriptor->addEnumValue(::Mosaic::EnumValueDescriptor(                                           \
-                    ::Mosaic::String(#ValueName),                                                                 \
+                    ::Ark::String(#ValueName),                                                                 \
                     static_cast<::Mosaic::int64>(EnumType::ValueName)));                                          \
             }                                                                                                     \
         } MOSAIC_CONCAT(s_enumReg_, __LINE__);                                                                    \
@@ -369,17 +369,17 @@ private:                                                                        
                     return;                                                                                                  \
                 }                                                                                                            \
                                                                                                                              \
-                ::Mosaic::String aliasQualified = ::Mosaic::String(#Type);                                                   \
-                ::Mosaic::String aliasSimple = aliasQualified;                                                               \
+                ::Ark::String aliasQualified = ::Ark::String(#Type);                                                   \
+                ::Ark::String aliasSimple = aliasQualified;                                                               \
                 {                                                                                                            \
                     size_t pos = aliasQualified.findLast("::");                                                            \
-                    if (pos != ::Mosaic::String::noPosition)                                                                 \
+                    if (pos != ::Ark::String::InvalidIndex)                                                                 \
                     {                                                                                                        \
                         aliasSimple = aliasQualified.substring(pos + 2);                                                     \
                     }                                                                                                        \
                 }                                                                                                            \
                                                                                                                              \
-                ::Mosaic::String originalQualified = ::Mosaic::getQualifiedTypeNameString<Type>();                           \
+                ::Ark::String originalQualified = ::Mosaic::getQualifiedTypeNameString<Type>();                           \
                                                                                                                              \
                 d->name = aliasSimple;                                                                                       \
                 d->qualifiedName = aliasQualified;                                                                           \
@@ -404,11 +404,11 @@ private:                                                                        
                 ::Mosaic::TypeDescriptor* descriptor = ::Mosaic::Internal::getOrCreateTypeDescriptor<Type>(); \
                 if (descriptor)                                                                   \
                 {                                                                                 \
-                    descriptor->toStringConverter = [](void const* ptr) -> ::Mosaic::String       \
+                    descriptor->toStringConverter = [](void const* ptr) -> ::Ark::String       \
                     {                                                                             \
                         if (ptr == nullptr)                                                       \
                         {                                                                         \
-                            return ::Mosaic::String();                                            \
+                            return ::Ark::String();                                            \
                         }                                                                         \
                         auto const* typedPtr = static_cast<Type const*>(ptr);                     \
                         return ConverterLambda(*typedPtr);                                        \

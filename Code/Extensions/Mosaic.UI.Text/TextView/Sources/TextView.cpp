@@ -406,7 +406,7 @@ namespace Mosaic
 
         while (pos + m <= n)
         {
-            size_t found = String::noPosition;
+            size_t found = String::InvalidIndex;
 
             if (searchCaseSensitive)
             {
@@ -417,7 +417,7 @@ namespace Mosaic
                 found = haystackCmp.findFirst(needle, pos);
             }
 
-            if (found == String::noPosition)
+            if (found == String::InvalidIndex)
             {
                 break;
             }
@@ -434,7 +434,7 @@ namespace Mosaic
                 }
             }
 
-            searchMatches.emplaceLast(static_cast<int>(found), static_cast<int>(found + m));
+            searchMatches.appendMake(static_cast<int>(found), static_cast<int>(found + m));
             pos = found + m;
         }
     }

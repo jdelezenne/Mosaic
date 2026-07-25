@@ -3,7 +3,7 @@
 #include "Mosaic/Builtins/Data/Text.hpp"
 #include "Mosaic/Builtins/Decoders/TextBufferCache.hpp"
 #include "Mosaic/Core/Pointers.hpp"
-#include "Mosaic/Core/StringView.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Data/Decoder.hpp"
 #include "Mosaic/Storage/Stream.hpp"
 

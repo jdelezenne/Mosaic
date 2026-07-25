@@ -203,28 +203,28 @@ namespace Mosaic
         {
             size_t l = resp.findFirstOf('(');
             size_t r = resp.findFirstOf(')');
-            if (l == String::noPosition || r == String::noPosition || r <= l + 2)
+            if (l == String::InvalidIndex || r == String::InvalidIndex || r <= l + 2)
             {
                 return false;
             }
             char delim = resp[l + 1];
             size_t first = resp.findFirstOf(delim, l + 1);
-            if (first == String::noPosition)
+            if (first == String::InvalidIndex)
             {
                 return false;
             }
             size_t second = resp.findFirstOf(delim, first + 1);
-            if (second == String::noPosition)
+            if (second == String::InvalidIndex)
             {
                 return false;
             }
             size_t third = resp.findFirstOf(delim, second + 1);
-            if (third == String::noPosition)
+            if (third == String::InvalidIndex)
             {
                 return false;
             }
             size_t fourth = resp.findFirstOf(delim, third + 1);
-            if (fourth == String::noPosition || fourth > r)
+            if (fourth == String::InvalidIndex || fourth > r)
             {
                 return false;
             }
@@ -252,7 +252,7 @@ namespace Mosaic
         }
         size_t l = resp.findFirstOf('(');
         size_t r = resp.findFirstOf(')');
-        if (l == String::noPosition || r == String::noPosition || r <= l + 1)
+        if (l == String::InvalidIndex || r == String::InvalidIndex || r <= l + 1)
         {
             return false;
         }
@@ -310,7 +310,7 @@ namespace Mosaic
                 {
                     break;
                 }
-                if (line.findFirst(" MLSD") != String::noPosition || line.findFirst("MLSD") != String::noPosition)
+                if (line.findFirst(" MLSD") != String::InvalidIndex || line.findFirst("MLSD") != String::InvalidIndex)
                 {
                     featureHasMlsd = true;
                 }
@@ -455,7 +455,7 @@ namespace Mosaic
                         {
                             if (!currentLine.isEmpty() && currentLine.back() == '\r')
                             {
-                                currentLine.popLast();
+                                currentLine.removeLast();
                             }
                             result.append(currentLine);
                             currentLine.removeAll();
@@ -472,7 +472,7 @@ namespace Mosaic
                 {
                     if (!currentLine.isEmpty() && currentLine.back() == '\r')
                     {
-                        currentLine.popLast();
+                        currentLine.removeLast();
                     }
                     result.append(currentLine);
                 }
@@ -525,11 +525,11 @@ namespace Mosaic
             bool parsed = false;
             size_t eqPos = line.findFirstOf('=');
             size_t semiPos = line.findFirstOf(';');
-            if (eqPos != String::noPosition && semiPos != String::noPosition && eqPos < semiPos)
+            if (eqPos != String::InvalidIndex && semiPos != String::InvalidIndex && eqPos < semiPos)
             {
                 size_t nameSep = line.findFirstOf(' ');
                 size_t lastSemi = line.findLastOf(';');
-                if (nameSep != String::noPosition && lastSemi != String::noPosition && nameSep > lastSemi)
+                if (nameSep != String::InvalidIndex && lastSemi != String::InvalidIndex && nameSep > lastSemi)
                 {
                     String facts = line.substring(0, nameSep);
                     String name = line.substring(nameSep + 1);
@@ -538,13 +538,13 @@ namespace Mosaic
                     while (start < facts.getCount())
                     {
                         size_t sep = facts.findFirstOf('=', start);
-                        if (sep == String::noPosition)
+                        if (sep == String::InvalidIndex)
                         {
                             break;
                         }
                         size_t end = facts.findFirstOf(';', sep);
-                        String key = facts.substring(start, sep - start);
-                        String value = end == String::noPosition ? facts.substring(sep + 1) : facts.substring(sep + 1, end - sep - 1);
+                        String key = String(facts.substring(start, sep - start));
+                        String value = end == String::InvalidIndex ? String(facts.substring(sep + 1)) : String(facts.substring(sep + 1, end - sep - 1));
                         for (auto& ch : key)
                         {
                             ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
@@ -564,7 +564,7 @@ namespace Mosaic
                             e.date = value;
                         }
 
-                        if (end == String::noPosition)
+                        if (end == String::InvalidIndex)
                         {
                             break;
                         }
@@ -820,10 +820,10 @@ namespace Mosaic
         lastResponse = resp;
         // Response like: 257 "/path" is current directory
         size_t firstQuote = resp.findFirstOf('"');
-        if (firstQuote != String::noPosition)
+        if (firstQuote != String::InvalidIndex)
         {
             size_t secondQuote = resp.findFirstOf('"', firstQuote + 1);
-            if (secondQuote != String::noPosition && secondQuote > firstQuote)
+            if (secondQuote != String::InvalidIndex && secondQuote > firstQuote)
             {
                 return resp.substring(firstQuote + 1, secondQuote - firstQuote - 1);
             }

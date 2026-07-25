@@ -5,7 +5,7 @@
 #include "Mosaic/Core/StringUtilities.hpp"
 #endif
 
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 #include <chrono>
 #include <filesystem>
@@ -98,20 +98,20 @@ namespace Mosaic
     bool FileUtilities::isDirectory(Path const& path)
     {
         std::error_code errorCode;
-        bool const result = std::filesystem::is_directory(std::filesystem::path(path.string().stdString()), errorCode);
+        bool const result = std::filesystem::is_directory(std::filesystem::path(std::string(path.string())), errorCode);
         return result && errorCode.value() == 0;
     }
 
     bool FileUtilities::isRegularFile(Path const& path)
     {
         std::error_code errorCode;
-        bool const result = std::filesystem::is_regular_file(std::filesystem::path(path.string().stdString()), errorCode);
+        bool const result = std::filesystem::is_regular_file(std::filesystem::path(std::string(path.string())), errorCode);
         return result && errorCode.value() == 0;
     }
 
     bool FileUtilities::isTextFile(String const& filePath)
     {
-        std::ifstream file(filePath.stdString(), std::ios::binary);
+        std::ifstream file(std::string(filePath), std::ios::binary);
         if (!file.is_open())
         {
             return true;
@@ -188,7 +188,7 @@ namespace Mosaic
     {
         try
         {
-            std::filesystem::path const fsPath(absolutePath.stdString());
+            std::filesystem::path const fsPath{std::string(absolutePath)};
             if (!fsPath.is_absolute())
             {
                 return {"", ""};
@@ -229,7 +229,7 @@ namespace Mosaic
 
         try
         {
-            Path const fsPath(path.stdString());
+            Path const fsPath{std::string(path)};
             String const pathStr = fsPath.string();
 
 #if defined(MOSAIC_PLATFORM_WINDOWS)
@@ -248,17 +248,17 @@ namespace Mosaic
             }
 
             // macOS volume path
-            if (auto index = pathStr.firstIndex("/Volumes/", 0); index == 0)
+            if (auto index = pathStr.findFirst("/Volumes/", 0); index == 0)
             {
                 usize const start = String("/Volumes/").getCount();
-                auto const end = pathStr.firstIndexOf('/', start);
-                if (!end.hasValue())
+                auto const end = pathStr.findFirst('/', start);
+                if (end == String::InvalidIndex)
                 {
                     return pathStr.substring(start);
                 }
                 else
                 {
-                    return pathStr.substring(start, end.getValue() - start);
+                    return pathStr.substring(start, end - start);
                 }
             }
 
@@ -280,7 +280,7 @@ namespace Mosaic
 
         try
         {
-            Path const fsPath(path.stdString());
+            Path const fsPath{std::string(path)};
             if (!fsPath.isAbsolute())
             {
                 return "";
@@ -291,17 +291,17 @@ namespace Mosaic
 #else
             // Unix-like: root is either "/" or "/Volumes/<Name>"
             String const pathStr = fsPath.string();
-            if (auto index = pathStr.firstIndex("/Volumes/", 0); index == 0)
+            if (auto index = pathStr.findFirst("/Volumes/", 0); index == 0)
             {
                 usize const start = String("/Volumes/").getCount();
-                auto const slash = pathStr.firstIndexOf('/', start);
-                if (!slash.hasValue())
+                auto const slash = pathStr.findFirst('/', start);
+                if (slash == String::InvalidIndex)
                 {
                     return pathStr;
                 }
                 else
                 {
-                    return pathStr.substring(0, slash.getValue());
+                    return pathStr.substring(0, slash);
                 }
             }
 
@@ -355,7 +355,7 @@ namespace Mosaic
 
         try
         {
-            Path const fsPath(path.stdString());
+            Path const fsPath{std::string(path)};
             if (!fsPath.isAbsolute())
             {
                 return false;
@@ -378,7 +378,7 @@ namespace Mosaic
             if (pathStr.startsWith("/Volumes/"))
             {
                 usize const start = String("/Volumes/").getCount();
-                return !pathStr.firstIndexOf('/', start).hasValue();
+                return pathStr.findFirst('/', start) == String::InvalidIndex;
             }
 
             return false;
@@ -417,20 +417,20 @@ namespace Mosaic
     bool FileUtilities::exists(Path const& path)
     {
         std::error_code errorCode;
-        bool const result = std::filesystem::exists(std::filesystem::path(path.string().stdString()), errorCode);
+        bool const result = std::filesystem::exists(std::filesystem::path(std::string(path.string())), errorCode);
         return result && errorCode.value() == 0;
     }
 
     bool FileUtilities::createDirectories(Path const& path)
     {
         std::error_code errorCode;
-        std::filesystem::create_directories(path.string().stdString(), errorCode);
+        std::filesystem::create_directories(std::string(path.string()), errorCode);
         return errorCode.value() == 0;
     }
 
     bool FileUtilities::ensureParentDirectory(Path const& filePath)
     {
-        Path const p(filePath.string().stdString());
+        Path const p{std::string(filePath.string())};
         Path const parent = p.parentPath();
         if (parent.isEmpty())
         {
@@ -442,32 +442,32 @@ namespace Mosaic
     bool FileUtilities::remove(Path const& path)
     {
         std::error_code errorCode;
-        std::filesystem::remove(path.string().stdString(), errorCode);
+        std::filesystem::remove(std::string(path.string()), errorCode);
         return errorCode.value() == 0;
     }
 
     bool FileUtilities::removeAll(Path const& path)
     {
         std::error_code errorCode;
-        std::filesystem::remove_all(path.string().stdString(), errorCode);
+        std::filesystem::remove_all(std::string(path.string()), errorCode);
         return errorCode.value() == 0;
     }
 
     uint64 FileUtilities::fileSize(Path const& path)
     {
         std::error_code errorCode;
-        auto const size = std::filesystem::file_size(path.string().stdString(), errorCode);
+        auto const size = std::filesystem::file_size(std::string(path.string()), errorCode);
         return errorCode.value() == 0 ? static_cast<uint64>(size) : 0ULL;
     }
 
     bool FileUtilities::copyDirectoryRecursively(Path const& source, Path const& destination, bool overwriteExisting)
     {
         std::error_code errorCode;
-        std::filesystem::create_directories(destination.string().stdString(), errorCode);
+        std::filesystem::create_directories(std::string(destination.string()), errorCode);
         std::filesystem::copy_options const options =
             overwriteExisting ? (std::filesystem::copy_options::recursive | std::filesystem::copy_options::overwrite_existing)
                               : std::filesystem::copy_options::recursive;
-        std::filesystem::copy(source.string().stdString(), destination.string().stdString(), options, errorCode);
+        std::filesystem::copy(std::string(source.string()), std::string(destination.string()), options, errorCode);
         return errorCode.value() == 0;
     }
 
@@ -477,9 +477,9 @@ namespace Mosaic
         std::filesystem::copy_options const options =
             overwriteExisting ? std::filesystem::copy_options::overwrite_existing
                               : std::filesystem::copy_options::none;
-        std::filesystem::create_directories(std::filesystem::path(destination.string().stdString()).parent_path(), errorCode);
+        std::filesystem::create_directories(std::filesystem::path(std::string(destination.string())).parent_path(), errorCode);
         errorCode.clear();
-        std::filesystem::copy_file(source.string().stdString(), destination.string().stdString(), options, errorCode);
+        std::filesystem::copy_file(std::string(source.string()), std::string(destination.string()), options, errorCode);
         return errorCode.value() == 0;
     }
 
@@ -490,8 +490,8 @@ namespace Mosaic
         {
             FileUtilities::removeAll(to.string());
         }
-        FileUtilities::createDirectories(Path(to.string().stdString()).parentPath());
-        std::filesystem::rename(from.string().stdString(), to.string().stdString(), errorCode);
+        FileUtilities::createDirectories(Path(std::string(to.string())).parentPath());
+        std::filesystem::rename(std::string(from.string()), std::string(to.string()), errorCode);
         return errorCode.value() == 0;
     }
 
@@ -499,7 +499,7 @@ namespace Mosaic
     {
         try
         {
-            std::ifstream in(path.string().stdString());
+            std::ifstream in{std::string(path.string())};
             if (!in.is_open())
             {
                 return false;
@@ -521,8 +521,8 @@ namespace Mosaic
         try
         {
             std::error_code errorCode;
-            std::filesystem::create_directories(std::filesystem::path(path.string().stdString()).parent_path(), errorCode);
-            std::ofstream out(path.string().stdString());
+            std::filesystem::create_directories(std::filesystem::path(std::string(path.string())).parent_path(), errorCode);
+            std::ofstream out{std::string(path.string())};
             if (!out.is_open())
             {
                 return false;
@@ -541,7 +541,7 @@ namespace Mosaic
     {
         try
         {
-            std::ifstream in(path.string().stdString(), std::ios::binary);
+            std::ifstream in(std::string(path.string()), std::ios::binary);
             if (!in.is_open())
             {
                 return false;
@@ -570,7 +570,7 @@ namespace Mosaic
         try
         {
             FileUtilities::createDirectories(Path(path.string()).parentPath());
-            std::ofstream out(path.string().stdString(), std::ios::binary);
+            std::ofstream out(std::string(path.string()), std::ios::binary);
             if (!out.is_open())
             {
                 return false;
@@ -607,11 +607,11 @@ namespace Mosaic
     Vector<Path> FileUtilities::listDirectories(Path const& directory)
     {
         Vector<Path> out;
-        for (auto const& entry : std::filesystem::directory_iterator(directory.string().stdString()))
+        for (auto const& entry : std::filesystem::directory_iterator(std::string(directory.string())))
         {
             if (entry.is_directory())
             {
-                out.pushLast(Path(entry.path().string()));
+                out.append(Path(entry.path().string()));
             }
         }
         return out;
@@ -621,7 +621,7 @@ namespace Mosaic
     {
         Vector<Path> out;
         std::error_code errorCode;
-        for (auto const& entry : std::filesystem::directory_iterator(directory.string().stdString(), errorCode))
+        for (auto const& entry : std::filesystem::directory_iterator(std::string(directory.string()), errorCode))
         {
             if (errorCode)
             {
@@ -630,7 +630,7 @@ namespace Mosaic
 
             if (entry.is_regular_file())
             {
-                out.pushLast(Path(entry.path().string()));
+                out.append(Path(entry.path().string()));
             }
         }
         return out;
@@ -638,15 +638,15 @@ namespace Mosaic
 
     static void appendEntriesForFlags(Path const& dir, bool includeDirectories, bool includeFiles, Vector<Path>& out)
     {
-        for (auto const& entry : std::filesystem::directory_iterator(dir.string().stdString()))
+        for (auto const& entry : std::filesystem::directory_iterator(std::string(dir.string())))
         {
             if (includeDirectories && entry.is_directory())
             {
-                out.pushLast(Path(entry.path().string()));
+                out.append(Path(entry.path().string()));
             }
             else if (includeFiles && entry.is_regular_file())
             {
-                out.pushLast(Path(entry.path().string()));
+                out.append(Path(entry.path().string()));
             }
         }
     }
@@ -654,14 +654,14 @@ namespace Mosaic
     Vector<Path> FileUtilities::listEntries(Path const& directory, bool includeDirectories, bool includeFiles)
     {
         Vector<Path> out;
-        appendEntriesForFlags(Path(directory.string().stdString()), includeDirectories, includeFiles, out);
+        appendEntriesForFlags(Path(std::string(directory.string())), includeDirectories, includeFiles, out);
         return out;
     }
 
     void FileUtilities::forEachEntry(Path const& directory, bool includeDirectories, bool includeFiles, DirectoryEntryCallback const& callback)
     {
         std::error_code errorCode;
-        for (auto const& entry : std::filesystem::directory_iterator(directory.string().stdString(), errorCode))
+        for (auto const& entry : std::filesystem::directory_iterator(std::string(directory.string()), errorCode))
         {
             if (errorCode)
             {
@@ -687,7 +687,7 @@ namespace Mosaic
             }
 #if defined(MOSAIC_PLATFORM_MACOS)
             struct stat st;
-            if (stat(path.string().stdString().c_str(), &st) == 0)
+            if (stat(std::string(path.string()).c_str(), &st) == 0)
             {
                 return (st.st_flags & UF_HIDDEN) != 0;
             }
@@ -704,7 +704,7 @@ namespace Mosaic
     {
         try
         {
-            auto const ftime = std::filesystem::last_write_time(path.string().stdString());
+            auto const ftime = std::filesystem::last_write_time(std::string(path.string()));
             using file_clock = std::filesystem::file_time_type::clock;
             auto const delta = std::chrono::duration_cast<std::chrono::system_clock::duration>(ftime - file_clock::now());
             return std::chrono::system_clock::now() + delta;
@@ -719,7 +719,7 @@ namespace Mosaic
     {
         try
         {
-            auto const ftime = std::filesystem::last_write_time(path.string().stdString());
+            auto const ftime = std::filesystem::last_write_time(std::string(path.string()));
             return ftime;
         }
         catch (...)

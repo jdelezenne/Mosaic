@@ -1,7 +1,7 @@
 #include "UdifStream.hpp"
 #include "DmgStructures.hpp"
 #include "Ark/Compression/Deflate.hpp"
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 #include <algorithm>
 
@@ -229,12 +229,12 @@ namespace Mosaic
 
         String s(reinterpret_cast<char const*>(buf.asPointer()), buf.getCount());
         size_t xmlStart = s.findLast("<?xml");
-        if (xmlStart == String::noPosition)
+        if (xmlStart == String::InvalidIndex)
         {
             return false;
         }
         size_t xmlEnd = s.findFirst("</plist>", xmlStart);
-        if (xmlEnd == String::noPosition)
+        if (xmlEnd == String::InvalidIndex)
         {
             return false;
         }
@@ -304,12 +304,12 @@ namespace Mosaic
         while (true)
         {
             size_t d1 = xml.findFirst("<data>", pos);
-            if (d1 == String::noPosition)
+            if (d1 == String::InvalidIndex)
             {
                 break;
             }
             size_t d2 = xml.findFirst("</data>", d1);
-            if (d2 == String::noPosition)
+            if (d2 == String::InvalidIndex)
             {
                 break;
             }
@@ -327,7 +327,7 @@ namespace Mosaic
                              (static_cast<uint32>(bytes[3]));
                 if (tag == static_cast<uint32>(DiskImage::Udif::Tag::Mish))
                 {
-                    mishTables.emplaceLast(std::move(bytes));
+                    mishTables.appendMake(std::move(bytes));
                 }
             }
             pos = d2 + 7;
@@ -376,7 +376,7 @@ namespace Mosaic
                 ck.outLength = outLen * 512ull;
                 ck.compOffset = compOff;
                 ck.compLength = compLen;
-                chunks.emplaceLast(ck);
+                chunks.appendMake(ck);
                 ofs += 40;
             }
         }

@@ -1,8 +1,6 @@
 #pragma once
 
-#include "Mosaic/Core/String.hpp"
-#include "Mosaic/Core/StringView.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/UI/Codicon/Codicon.hpp"
 #include "Mosaic/UI/ImGuiTypes.hpp"
 
@@ -10,6 +8,7 @@
 #include <format>
 #include <initializer_list>
 #include <span>
+#include <string>
 #include <utility>
 
 #include <imgui.h>
@@ -20,8 +19,8 @@
 
 namespace ImGui
 {
-    using String = Mosaic::String;
-    using StringView = Mosaic::StringView;
+    using String = Ark::String;
+    using StringView = Ark::StringSlice;
 
     // Private helper function for efficient codicon conversion
     namespace Internal
@@ -477,12 +476,15 @@ namespace ImGui
     /// @return True if text was modified
     inline bool inputText(StringView label, String& text, InputTextFlags flags = InputTextFlags::None, ImGuiInputTextCallback callback = nullptr, void* userData = nullptr)
     {
-        return ::ImGui::InputText(
+        std::string buffer = std::string(text);
+        bool const changed = ::ImGui::InputText(
             label.asPointer(),
-            &text.stdString(),
+            &buffer,
             static_cast<ImGuiInputTextFlags>(flags),
             callback,
             userData);
+        text = String(std::move(buffer));
+        return changed;
     }
 
     /// @brief Text input with hint placeholder
@@ -493,13 +495,16 @@ namespace ImGui
     /// @return True if text was modified
     inline bool inputTextWithHint(StringView label, StringView hint, String& text, InputTextFlags flags = InputTextFlags::None, ImGuiInputTextCallback callback = nullptr, void* userData = nullptr)
     {
-        return ::ImGui::InputTextWithHint(
+        std::string buffer = std::string(text);
+        bool const changed = ::ImGui::InputTextWithHint(
             label.asPointer(),
             hint.asPointer(),
-            &text.stdString(),
+            &buffer,
             static_cast<ImGuiInputTextFlags>(flags),
             callback,
             userData);
+        text = String(std::move(buffer));
+        return changed;
     }
 
     /// @brief Multiline text input widget
@@ -510,7 +515,10 @@ namespace ImGui
     /// @return True if text was modified
     inline bool inputTextMultiline(StringView label, String& text, ImVec2 const& size = ImVec2(0, 0), InputTextFlags flags = InputTextFlags::None)
     {
-        return ::ImGui::InputTextMultiline(label.asPointer(), &text.stdString(), size, static_cast<ImGuiInputTextFlags>(flags));
+        std::string buffer = std::string(text);
+        bool const changed = ::ImGui::InputTextMultiline(label.asPointer(), &buffer, size, static_cast<ImGuiInputTextFlags>(flags));
+        text = String(std::move(buffer));
+        return changed;
     }
 
 #pragma endregion
@@ -1951,16 +1959,16 @@ namespace ImGui
         auto converted = Internal::convertCodicons(label);
 
         // Convert codicons in items and create char* array for ImGui
-        Mosaic::Vector<String> convertedItems;
-        Mosaic::Vector<char const*> cItems;
+        Ark::Collections::Array<String> convertedItems;
+        Ark::Collections::Array<char const*> cItems;
 
         convertedItems.reserve(items.size());
         cItems.reserve(items.size());
 
         for (auto const& item : items)
         {
-            convertedItems.pushBack(Internal::convertCodicons(item));
-            cItems.pushBack(convertedItems.back().asPointer());
+            convertedItems.append(Internal::convertCodicons(item));
+            cItems.append(convertedItems.back().asPointer());
         }
 
         return ::ImGui::Combo(converted.asPointer(), currentItem, cItems.asPointer(), static_cast<int>(cItems.getCount()), heightInItems);
@@ -1972,9 +1980,9 @@ namespace ImGui
     /// @param items Vector of string items
     /// @param heightInItems Height in items (-1 for default)
     /// @return True if selection changed
-    inline bool combo(StringView label, int* currentItem, Mosaic::Vector<StringView> const& items, int heightInItems = -1)
+    inline bool combo(StringView label, int* currentItem, Ark::Collections::Array<StringView> const& items, int heightInItems = -1)
     {
-        return combo(label, currentItem, std::span<StringView const>(items), heightInItems);
+        return combo(label, currentItem, std::span<StringView const>(items.data(), items.size()), heightInItems);
     }
 
     /// @brief Combo box widget with vector of strings
@@ -1983,16 +1991,16 @@ namespace ImGui
     /// @param items Vector of string items
     /// @param heightInItems Height in items (-1 for default)
     /// @return True if selection changed
-    inline bool combo(StringView label, int* currentItem, Mosaic::Vector<String> const& items, int heightInItems = -1)
+    inline bool combo(StringView label, int* currentItem, Ark::Collections::Array<String> const& items, int heightInItems = -1)
     {
-        Mosaic::Vector<StringView> views;
+        Ark::Collections::Array<StringView> views;
         views.reserve(items.getCount());
         for (auto const& item : items)
         {
-            views.pushBack(item);
+            views.append(item);
         }
 
-        return combo(label, currentItem, std::span<StringView const>(views), heightInItems);
+        return combo(label, currentItem, std::span<StringView const>(views.data(), views.size()), heightInItems);
     }
 
     inline bool combo(StringView label, int* currentItem, char const* itemsSeparatedByZeros, int heightInItems = -1)

@@ -749,7 +749,7 @@ namespace Mosaic
         {
             {
                 ImGui::pushStyleColor(ImGui::Color::Text, Theme::GetColor("textDisabled"));
-                std::filesystem::path filePath(entry.sourceLocation.file.stdString());
+                std::filesystem::path filePath{std::string(entry.sourceLocation.file)};
                 String fileName = filePath.filename().string();
                 ImGui::text(fileName);
                 ImGui::popStyleColor();
@@ -1087,7 +1087,7 @@ namespace Mosaic
             String lowerFilter = categoryFilter;
             lowerCategory = StringUtilities::toLower(lowerCategory);
             lowerFilter = StringUtilities::toLower(lowerFilter);
-            if (lowerCategory.findFirst(lowerFilter) == String::noPosition)
+            if (lowerCategory.findFirst(lowerFilter) == String::InvalidIndex)
                 return false;
         }
 
@@ -1097,7 +1097,7 @@ namespace Mosaic
             String lowerSearch = searchText;
             lowerMessage = StringUtilities::toLower(lowerMessage);
             lowerSearch = StringUtilities::toLower(lowerSearch);
-            if (lowerMessage.findFirst(lowerSearch) == String::noPosition)
+            if (lowerMessage.findFirst(lowerSearch) == String::InvalidIndex)
                 return false;
         }
 
@@ -1499,7 +1499,7 @@ namespace Mosaic
         size_t pos = 0;
         size_t lastPos = 0;
 
-        while ((pos = lowerText.findFirst(lowerSearch, lastPos)) != String::noPosition)
+        while ((pos = lowerText.findFirst(lowerSearch, lastPos)) != String::InvalidIndex)
         {
             // Render text before match
             if (pos > lastPos)
@@ -1834,7 +1834,7 @@ namespace Mosaic
         {
             String categoryLower = category;
             std::transform(categoryLower.begin(), categoryLower.end(), categoryLower.begin(), ::tolower);
-            if (categoryLower.findFirst(searchLower) != String::noPosition)
+            if (categoryLower.findFirst(searchLower) != String::InvalidIndex)
             {
                 filteredCategories.append(category);
             }

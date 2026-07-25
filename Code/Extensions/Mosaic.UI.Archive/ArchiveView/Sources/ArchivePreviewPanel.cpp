@@ -91,7 +91,7 @@ namespace Mosaic::UI
             {
                 float const t = static_cast<float>(i) / static_cast<float>(segments);
                 float const a = startAngle + t * (endAngle - startAngle);
-                points.emplaceLast(center.x + std::cos(a) * radius, center.y + std::sin(a) * radius);
+                points.appendMake(center.x + std::cos(a) * radius, center.y + std::sin(a) * radius);
             }
 
             if (!points.isEmpty())

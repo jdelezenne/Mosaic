@@ -35,7 +35,7 @@ namespace Mosaic
             return Data::DecoderError::InvalidData;
         }
 
-        image = makeUnique<Data::Image>();
+        image = Mosaic::makeUnique<Data::Image>();
         image->frames.reserve(static_cast<usize>(z));
 
         usize const frameSize = static_cast<usize>(x) * static_cast<usize>(y) * static_cast<usize>(4);

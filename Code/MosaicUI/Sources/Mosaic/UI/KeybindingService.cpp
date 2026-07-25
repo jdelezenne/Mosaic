@@ -312,9 +312,9 @@ namespace Mosaic::UI
         // First, update existing entries
         for (auto& [commandId, data] : commandBindings)
         {
-            if (json.contains(commandId.stdString()) && json[commandId.stdString()].is_string())
+            if (json.contains(std::string(commandId)) && json[std::string(commandId)].is_string())
             {
-                String bindingString = json[commandId.stdString()].get<String>();
+                String bindingString = json[std::string(commandId)].get<String>();
 
                 if (!bindingString.isEmpty())
                 {
@@ -381,7 +381,7 @@ namespace Mosaic::UI
                         String bindingStr = bindingToString(data.currentBinding);
                         if (!bindingStr.isEmpty())
                         {
-                            json[commandId.stdString()] = bindingStr.stdString();
+                            json[std::string(commandId)] = std::string(bindingStr);
                         }
                     }
                 }
@@ -500,7 +500,7 @@ namespace Mosaic::UI
         if (pos == 0 && text.contains('+'))
         {
             Vector<String> parts;
-            std::stringstream ss(text.stdString());
+            std::stringstream ss{std::string(text)};
             std::string part;
 
             while (std::getline(ss, part, '+'))

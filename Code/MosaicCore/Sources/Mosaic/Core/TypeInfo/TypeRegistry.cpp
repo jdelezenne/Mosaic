@@ -144,7 +144,7 @@ namespace Mosaic
 
         for (auto const& [typeId, descriptor] : typesByIndex)
         {
-            result.pushLast(descriptor);
+            result.append(descriptor);
         }
 
         return result;
@@ -196,7 +196,7 @@ namespace Mosaic
         {
             if (descriptor->hasTraits(requiredTraits))
             {
-                result.pushLast(descriptor);
+                result.append(descriptor);
             }
         }
 
@@ -218,7 +218,7 @@ namespace Mosaic
         {
             if (descriptor->isDerivedFrom(baseTypeId))
             {
-                result.pushLast(descriptor);
+                result.append(descriptor);
             }
         }
 
@@ -370,12 +370,12 @@ namespace Mosaic
         auto it = typesByIndex.find(typeId);
         if (it == typesByIndex.end())
         {
-            return std::nullopt;
+            return nilOption;
         }
 
         auto* descriptor = it->second;
         auto* enumValue = descriptor->findEnumValue(name);
-        return enumValue ? Optional<int64_t>(enumValue->value) : std::nullopt;
+        return enumValue ? Optional<int64_t>(enumValue->value) : nilOption;
     }
 
     String TypeRegistry::getTypeNameFromId(TypeId typeId) const

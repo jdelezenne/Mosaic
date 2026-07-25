@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Mosaic/Core/Pointers.hpp"
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Platform/AudioService.hpp"
 #include "Mosaic/Providers/MusicProvider.hpp"
 #include "Mosaic/UI/View.hpp"

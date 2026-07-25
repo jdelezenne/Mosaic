@@ -68,8 +68,8 @@ namespace Mosaic::UI
             while (start < content.getCount() && lines < maxLines)
             {
                 size_t nl = content.findFirstOf('\n', start);
-                String line = content.substring(start, (nl == String::noPosition) ? String::noPosition : (nl - start));
-                size_t nextStart = (nl == String::noPosition) ? content.getCount() : nl + 1;
+                String line = content.substring(start, (nl == String::InvalidIndex) ? String::InvalidIndex : (nl - start));
+                size_t nextStart = (nl == String::InvalidIndex) ? content.getCount() : nl + 1;
 
                 bool nonEmpty = false;
                 for (char c : line)
@@ -122,7 +122,7 @@ namespace Mosaic::UI
                 }
                 y += lineH;
                 lines++;
-                if (nl == String::noPosition)
+                if (nl == String::InvalidIndex)
                 {
                     break;
                 }

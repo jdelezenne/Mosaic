@@ -30,7 +30,7 @@ namespace Mosaic::UI
             return false;
         }
 
-        virtual bool save(Optional<String> const& /*targetPath*/ = std::nullopt)
+        virtual bool save(Optional<String> const& /*targetPath*/ = nilOption)
         {
             return false;
         }

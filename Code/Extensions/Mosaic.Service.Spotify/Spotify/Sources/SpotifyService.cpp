@@ -2,7 +2,7 @@
 
 #include "Mosaic/Core/Array.hpp"
 #include "Mosaic/Core/Logging.hpp"
-#include "Mosaic/Core/Result.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Core/StringUtilities.hpp"
 #include "Mosaic/Extensions/ExtensionSettings.hpp"
 #include "Mosaic/Network/HttpClient.hpp"
@@ -73,7 +73,7 @@ namespace Mosaic::Spotify
 
             // Transfer playback to first available device
             nlohmann::json body;
-            body["device_ids"] = {firstId.stdString()};
+            body["device_ids"] = {std::string(firstId)};
             String bodyStr = body.dump();
             auto tr = client.request(Network::HttpRequest{
                 .url = transferUrl,
@@ -145,7 +145,7 @@ namespace Mosaic::Spotify
         Network::HttpClient client("");
         client.setDefaultHeader("Authorization", String("Bearer ") + accessToken);
         nlohmann::json body;
-        body["device_ids"] = {deviceId.stdString()};
+        body["device_ids"] = {std::string(deviceId)};
         body["play"] = play;
         String bodyStr = body.dump();
         auto tr = client.request(Network::HttpRequest{
@@ -378,11 +378,11 @@ namespace Mosaic::Spotify
         }
     }
 
-    static Mosaic::String base64UrlEncode(uint8 const* bytes, usize len)
+    static Ark::String base64UrlEncode(uint8 const* bytes, usize len)
     {
         static char const* b64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
-        Mosaic::String out;
+        Ark::String out;
         usize i = 0;
         while (i + 2 < len)
         {
@@ -425,13 +425,13 @@ namespace Mosaic::Spotify
         }
         while (!out.isEmpty() && out.back() == '=')
         {
-            out.popLast();
+            out.removeLast();
         }
 
         return out;
     }
 
-    static Mosaic::String generateCodeVerifier()
+    static Ark::String generateCodeVerifier()
     {
         static char const charset[] = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._~";
 
@@ -439,7 +439,7 @@ namespace Mosaic::Spotify
         std::mt19937 gen(rd());
         std::uniform_int_distribution<int> dist(0, static_cast<int>(sizeof(charset) - 2));
         int const length = 64;
-        Mosaic::String v;
+        Ark::String v;
         v.reserve(length);
 
         for (int i = 0; i < length; ++i)
@@ -450,7 +450,7 @@ namespace Mosaic::Spotify
         return v;
     }
 
-    static Mosaic::String computeCodeChallengeS256(Mosaic::String const& verifier)
+    static Ark::String computeCodeChallengeS256(Ark::String const& verifier)
     {
         Sha256Ctx context;
         sha256Init(context);
@@ -1584,7 +1584,7 @@ namespace Mosaic::Spotify
         client.setDefaultHeader("Content-Type", "application/json");
         String url = String("https://api.spotify.com/v1/me/tracks");
         nlohmann::json body;
-        body["ids"] = {trackId.stdString()};
+        body["ids"] = {std::string(trackId)};
         auto resp = client.request(Network::HttpRequest{.url = url, .method = "PUT", .body = String(body.dump().c_str())});
         return resp.isSuccess();
     }
@@ -1609,7 +1609,7 @@ namespace Mosaic::Spotify
         client.setDefaultHeader("Content-Type", "application/json");
         String url = String("https://api.spotify.com/v1/me/albums");
         nlohmann::json body;
-        body["ids"] = {albumId.stdString()};
+        body["ids"] = {std::string(albumId)};
         auto resp = client.request(Network::HttpRequest{.url = url, .method = "PUT", .body = String(body.dump().c_str())});
         return resp.isSuccess();
     }
@@ -2571,7 +2571,7 @@ namespace Mosaic::Spotify
 
             if (!synced.isEmpty())
             {
-                std::istringstream iss(synced.stdString());
+                std::istringstream iss{std::string(synced)};
                 std::string line;
                 while (std::getline(iss, line))
                 {
@@ -2600,7 +2600,7 @@ namespace Mosaic::Spotify
             }
             else if (!plain.isEmpty())
             {
-                std::istringstream iss(plain.stdString());
+                std::istringstream iss{std::string(plain)};
                 std::string text;
                 int t = 0;
                 while (std::getline(iss, text))

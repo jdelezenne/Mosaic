@@ -1155,11 +1155,11 @@ namespace Mosaic
                     String const filename = path.filename();
                     size_t const fpsPos = filename.findLast("_8fps.gif");
 
-                    if (fpsPos == String::noPosition)
+                    if (fpsPos == String::InvalidIndex)
                         continue;
                     size_t const us = filename.findLastOf('_', fpsPos - 1);
 
-                    if (us == String::noPosition)
+                    if (us == String::InvalidIndex)
                         continue;
                     String variant = filename.substring(0, us);
                     String suffix = filename.substring(us + 1, fpsPos - (us + 1));

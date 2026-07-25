@@ -23,7 +23,7 @@ namespace Mosaic::Palettes
             .create =
                 []()
             {
-                return makeShared<AsePaletteDecoder>();
+                return Mosaic::makeShared<AsePaletteDecoder>();
             },
             .detector = asePaletteDetector,
         };
@@ -34,7 +34,7 @@ namespace Mosaic::Palettes
             .create =
                 []()
             {
-                return makeShared<ActPaletteDecoder>();
+                return Mosaic::makeShared<ActPaletteDecoder>();
             },
             .detector = actPaletteDetector,
         };
@@ -45,7 +45,7 @@ namespace Mosaic::Palettes
             .create =
                 []()
             {
-                return makeShared<GplPaletteDecoder>();
+                return Mosaic::makeShared<GplPaletteDecoder>();
             },
             .detector = gplPaletteDetector,
         };
@@ -56,7 +56,7 @@ namespace Mosaic::Palettes
             .create =
                 []()
             {
-                return makeShared<JascPalDecoder>();
+                return Mosaic::makeShared<JascPalDecoder>();
             },
             .detector = jascPalDetector,
         };
@@ -67,7 +67,7 @@ namespace Mosaic::Palettes
             .create =
                 []()
             {
-                return makeShared<WindowsPalDecoder>();
+                return Mosaic::makeShared<WindowsPalDecoder>();
             },
             .detector = windowsPalDetector,
         };

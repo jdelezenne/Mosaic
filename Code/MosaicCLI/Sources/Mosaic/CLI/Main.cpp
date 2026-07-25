@@ -3,9 +3,9 @@
 #include "Mosaic/Core/CoreModule.hpp"
 #include "Mosaic/Core/FileLogTarget.hpp"
 #include "Mosaic/Core/Logging.hpp"
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Core/StringUtilities.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Data/DataService.hpp"
 #include "Mosaic/Extensions/ExtensionService.hpp"
 #include "Mosaic/Platform/SystemService.hpp"
@@ -341,7 +341,7 @@ namespace Mosaic
         }
 
         Path path = Path(dir) / "history.txt";
-        std::ifstream in(path.string().stdString());
+        std::ifstream in{std::string(path.string())};
         if (!in)
         {
             return;
@@ -370,7 +370,7 @@ namespace Mosaic
         std::error_code ec;
         FileUtilities::createDirectories(dataDir);
         Path path = dataDir / "history.txt";
-        std::ofstream out(path.string().stdString(), std::ios::trunc);
+        std::ofstream out(std::string(path.string()), std::ios::trunc);
         if (!out)
         {
             return;
@@ -441,7 +441,7 @@ namespace Mosaic
             {
                 if (cursor > 0 && !buffer.isEmpty())
                 {
-                    buffer.removeAt(buffer.begin() + static_cast<long>(cursor) - 1);
+                    buffer.removeAt(cursor - 1);
                     cursor--;
                     redrawPrompt(prompt, buffer, cursor);
                 }
@@ -607,7 +607,7 @@ namespace Mosaic
             }
             else
             {
-                buffer.insert(buffer.begin() + static_cast<long>(cursor), c);
+                buffer.insert(cursor, c);
                 cursor++;
                 redrawPrompt(prompt, buffer, cursor);
             }

@@ -4,7 +4,7 @@
 #include "Mosaic/Core/Logging.hpp"
 #include "Mosaic/Core/Platform/SharedLibrary.hpp"
 #include "Mosaic/Core/StringUtilities.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Extensions/ExtensionService.hpp"
 #include "Mosaic/Platform/SystemService.hpp"
 #include "Mosaic/Services/NotificationService.hpp"
@@ -262,7 +262,7 @@ namespace Mosaic::UI
                                                       auto const allAuthors = getAllAuthors(cachedAvailableExtensions);
 
                                                       Vector<String> authorItems;
-                                                      authorItems.emplaceLast("All");
+                                                      authorItems.appendMake("All");
                                                       for (auto const& author : allAuthors)
                                                       {
                                                           authorItems.append(author);
@@ -323,7 +323,7 @@ namespace Mosaic::UI
                                 // Extract category name from display name (remove icon and space)
                                 String categoryName = displayItem;
                                 size_t spacePos = categoryName.findFirstOf(' ');
-                                if (spacePos != String::noPosition && spacePos < categoryName.getCount() - 1)
+                                if (spacePos != String::InvalidIndex && spacePos < categoryName.getCount() - 1)
                                 {
                                     categoryName = categoryName.substring(spacePos + 1);
                                 }
@@ -335,7 +335,7 @@ namespace Mosaic::UI
                                 // Extract category name from display name (remove icon and space)
                                 String categoryName = displayItem;
                                 size_t spacePos = categoryName.findFirstOf(' ');
-                                if (spacePos != String::noPosition && spacePos < categoryName.getCount() - 1)
+                                if (spacePos != String::InvalidIndex && spacePos < categoryName.getCount() - 1)
                                 {
                                     categoryName = categoryName.substring(spacePos + 1);
                                 }
@@ -1636,37 +1636,37 @@ namespace Mosaic::UI
                         if (!m.path.isEmpty())
                         {
                             // Try to extract filename from path first
-                            std::filesystem::path filePath(m.path.stdString());
+                            std::filesystem::path filePath{std::string(m.path)};
                             String pathFilename = filePath.filename().string().c_str();
 
                             // If path ends with an extension, use it as-is
-                            if (pathFilename.findFirstOf('.') != String::noPosition)
+                            if (pathFilename.findFirstOf('.') != String::InvalidIndex)
                             {
                                 return pathFilename;
                             }
                         }
 
                         // Use the same logic as ExtensionService to determine actual filename
-                        std::filesystem::path const basePath(extension.path.stdString());
+                        std::filesystem::path const basePath{std::string(extension.path)};
                         String const extension_suffix = Platform::getSharedLibraryExtension();
 
                         // Try the naming conventions in order of preference (same as ExtensionService)
-                        String const fullPathNestedPrefixed = (basePath / m.name.stdString() / (String("Mosaic.") + m.name).stdString()).string().c_str() + extension_suffix;
-                        String const fullPathNested = (basePath / m.name.stdString() / m.name.stdString()).string().c_str() + extension_suffix;
-                        String const fullPathFlat = (basePath / m.name.stdString()).string().c_str() + extension_suffix;
+                        String const fullPathNestedPrefixed = (basePath / std::string(m.name) / std::string((String("Mosaic.") + m.name))).string().c_str() + extension_suffix;
+                        String const fullPathNested = (basePath / std::string(m.name) / std::string(m.name)).string().c_str() + extension_suffix;
+                        String const fullPathFlat = (basePath / std::string(m.name)).string().c_str() + extension_suffix;
 
                         // Check which file actually exists and return its filename
                         if (FileUtilities::exists(fullPathNestedPrefixed))
                         {
-                            return std::filesystem::path(fullPathNestedPrefixed.stdString()).filename().string().c_str();
+                            return std::filesystem::path(std::string(fullPathNestedPrefixed)).filename().string().c_str();
                         }
                         else if (FileUtilities::exists(fullPathNested))
                         {
-                            return std::filesystem::path(fullPathNested.stdString()).filename().string().c_str();
+                            return std::filesystem::path(std::string(fullPathNested)).filename().string().c_str();
                         }
                         else if (FileUtilities::exists(fullPathFlat))
                         {
-                            return std::filesystem::path(fullPathFlat.stdString()).filename().string().c_str();
+                            return std::filesystem::path(std::string(fullPathFlat)).filename().string().c_str();
                         }
 
                         // Fallback to expected prefixed naming convention

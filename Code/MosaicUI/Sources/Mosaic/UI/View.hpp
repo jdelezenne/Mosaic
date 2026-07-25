@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Mosaic/Core/Common.hpp"
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Data/DataHandle.hpp"
 #include "Mosaic/Services/SelectionService.hpp"
 #include "Mosaic/Services/SettingsService.hpp"

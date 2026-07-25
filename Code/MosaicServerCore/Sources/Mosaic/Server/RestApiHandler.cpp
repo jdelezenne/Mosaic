@@ -102,7 +102,7 @@ namespace Mosaic::Server
             {
                 // strip any path
                 size_t p = s.findLastOf("/\\");
-                if (p != String::noPosition && p + 1 < s.getCount())
+                if (p != String::InvalidIndex && p + 1 < s.getCount())
                     s = s.substring(p + 1);
                 if (s.isEmpty())
                     s = "upload.bin";
@@ -111,7 +111,7 @@ namespace Mosaic::Server
                     if (!std::isalnum((unsigned char)c) && c != '.' && c != '-' && c != '_')
                         c = '_';
                 }
-                if (s.findFirstOf('.') == String::noPosition)
+                if (s.findFirstOf('.') == String::InvalidIndex)
                     s += ".bin";
                 return s;
             };
@@ -122,7 +122,7 @@ namespace Mosaic::Server
             auto splitExt = [](String const& s)
             {
                 size_t p = s.findLastOf('.');
-                if (p == String::noPosition)
+                if (p == String::InvalidIndex)
                     return std::pair<String, String>{s, ""};
                 return std::pair<String, String>{s.substring(0, p), s.substring(p)};
             };
@@ -134,7 +134,7 @@ namespace Mosaic::Server
             }
 
             String path = dir + name;
-            std::ofstream out(path.stdString(), std::ios::binary);
+            std::ofstream out(std::string(path), std::ios::binary);
             if (!out.is_open())
                 return ApiResponse::serverError("Failed to save file").toHttpResponse(500);
             out.write(request.body.asPointer(), request.body.getCount());
@@ -177,7 +177,7 @@ namespace Mosaic::Server
             if (!icon.isEmpty())
             {
                 size_t pos = icon.findLastOf('/');
-                if (pos != String::noPosition && pos + 1 < icon.getCount())
+                if (pos != String::InvalidIndex && pos + 1 < icon.getCount())
                     icon = icon.substring(pos + 1);
             }
 
@@ -663,7 +663,7 @@ namespace Mosaic::Server
             String tempFile = tempDir + "/" + StringUtilities::toString(std::time(nullptr)) + "_extension.mosaicpkg";
 
             // Write uploaded data to temporary file
-            std::ofstream file(tempFile.stdString(), std::ios::binary);
+            std::ofstream file(std::string(tempFile), std::ios::binary);
             if (!file.is_open())
             {
                 return ApiResponse::serverError("Failed to create temporary file").toHttpResponse(500);
@@ -830,7 +830,7 @@ namespace Mosaic::Server
                                     mkt["icon"] = ext.icon;
                                 try
                                 {
-                                    std::ofstream mf((extractDir + "/marketplace.json").stdString());
+                                    std::ofstream mf{std::string((extractDir + "/marketplace.json"))};
                                     mf << mkt.dump(2);
                                 }
                                 catch (...)
@@ -841,7 +841,7 @@ namespace Mosaic::Server
                                 try
                                 {
                                     String extPath = extractDir + "/extension.json";
-                                    std::ifstream ef(extPath.stdString());
+                                    std::ifstream ef{std::string(extPath)};
                                     String ec((std::istreambuf_iterator<char>(ef)), std::istreambuf_iterator<char>());
                                     ef.close();
                                     if (!ec.isEmpty())
@@ -857,11 +857,11 @@ namespace Mosaic::Server
                                         {
                                             String iconBase = ext.icon;
                                             size_t p = iconBase.findLastOf('/');
-                                            if (p != String::noPosition && p + 1 < iconBase.getCount())
+                                            if (p != String::InvalidIndex && p + 1 < iconBase.getCount())
                                                 iconBase = iconBase.substring(p + 1);
                                             ej["icon"] = iconBase;
                                         }
-                                        std::ofstream eo(extPath.stdString());
+                                        std::ofstream eo{std::string(extPath)};
                                         eo << ej.dump(2);
                                     }
                                 }
@@ -1007,7 +1007,7 @@ namespace Mosaic::Server
             auto originalFileSize = FileUtilities::fileSize(originalPackagePath);
             MOSAIC_LOG_DEBUG("RestApiHandler", "Serving original package: {} ({} bytes)", originalPackagePath, originalFileSize);
 
-            std::ifstream pkgFile(originalPackagePath.stdString(), std::ios::binary);
+            std::ifstream pkgFile(std::string(originalPackagePath), std::ios::binary);
             if (!pkgFile.is_open())
             {
                 MOSAIC_LOG_ERROR("RestApiHandler", "Failed to open package file: {}", originalPackagePath);
@@ -1348,7 +1348,7 @@ namespace Mosaic::Server
             // Basic format checks
             auto isValidEmail = [](String const& e)
             {
-                return e.findFirstOf('@') != String::noPosition && e.findFirstOf('.') != String::noPosition;
+                return e.findFirstOf('@') != String::InvalidIndex && e.findFirstOf('.') != String::InvalidIndex;
             };
             auto isValidUsername = [](String const& u)
             {
@@ -1939,7 +1939,7 @@ namespace Mosaic::Server
 
             auto isValidEmail = [](String const& e)
             {
-                return e.findFirstOf('@') != String::noPosition && e.findFirstOf('.') != String::noPosition;
+                return e.findFirstOf('@') != String::InvalidIndex && e.findFirstOf('.') != String::InvalidIndex;
             };
             auto isValidUsername = [](String const& u)
             {
@@ -2128,9 +2128,9 @@ namespace Mosaic::Server
             }
 
             // Validate filename for security (no path traversal)
-            if (filename.findFirst("..") != String::noPosition ||
-                filename.findFirst("/") != String::noPosition ||
-                filename.findFirst("\\") != String::noPosition)
+            if (filename.findFirst("..") != String::InvalidIndex ||
+                filename.findFirst("/") != String::InvalidIndex ||
+                filename.findFirst("\\") != String::InvalidIndex)
             {
                 return badRequest("Invalid filename");
             }
@@ -2178,7 +2178,7 @@ namespace Mosaic::Server
             }
 
             // Read file content
-            std::ifstream file(imagePath.stdString(), std::ios::binary);
+            std::ifstream file(std::string(imagePath), std::ios::binary);
             if (!file.is_open())
             {
                 return corsResponse(ApiResponse::serverError("Failed to open image file").toHttpResponse(500), request);
@@ -2341,14 +2341,14 @@ namespace Mosaic::Server
             if (!iconBase.isEmpty())
             {
                 size_t p = iconBase.findLastOf('/');
-                if (p != String::noPosition && p + 1 < iconBase.getCount())
+                if (p != String::InvalidIndex && p + 1 < iconBase.getCount())
                     iconBase = iconBase.substring(p + 1);
             }
             for (const auto& imageBuffer : extension.images)
             {
                 String name = imageBuffer;
                 size_t ps = name.findLastOf('/');
-                if (ps != String::noPosition && ps + 1 < name.getCount())
+                if (ps != String::InvalidIndex && ps + 1 < name.getCount())
                     name = name.substring(ps + 1);
                 if (!iconBase.isEmpty() && name == iconBase)
                     continue;
@@ -2557,11 +2557,11 @@ namespace Mosaic::Server
     } // TODO
     bool RestApiHandler::isJsonRequest(HttpRequest const& request)
     {
-        return request.getHeader("Content-Type").findFirst("application/json") != String::noPosition;
+        return request.getHeader("Content-Type").findFirst("application/json") != String::InvalidIndex;
     }
     bool RestApiHandler::acceptsJson(HttpRequest const& request)
     {
-        return request.getHeader("Accept").findFirst("application/json") != String::noPosition;
+        return request.getHeader("Accept").findFirst("application/json") != String::InvalidIndex;
     }
 
     // Logging

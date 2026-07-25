@@ -59,26 +59,26 @@ namespace Mosaic
             std::transform(lowerModelId.begin(), lowerModelId.end(), lowerModelId.begin(), ::tolower);
 
             // Gemini models generally have text capabilities
-            if (lowerModelId.findFirst("gemini") != String::noPosition)
+            if (lowerModelId.findFirst("gemini") != String::InvalidIndex)
             {
                 capabilities |= LlmCapability::Text;
 
                 // Most Gemini models have vision capabilities
-                if (lowerModelId.findFirst("gemini-1.5") != String::noPosition ||
-                    lowerModelId.findFirst("gemini-pro-vision") != String::noPosition ||
-                    lowerModelId.findFirst("gemini-1.0-pro-vision") != String::noPosition)
+                if (lowerModelId.findFirst("gemini-1.5") != String::InvalidIndex ||
+                    lowerModelId.findFirst("gemini-pro-vision") != String::InvalidIndex ||
+                    lowerModelId.findFirst("gemini-1.0-pro-vision") != String::InvalidIndex)
                 {
                     capabilities |= LlmCapability::Vision;
                 }
 
                 // Function calling for Pro models
-                if (lowerModelId.findFirst("pro") != String::noPosition)
+                if (lowerModelId.findFirst("pro") != String::InvalidIndex)
                 {
                     capabilities |= LlmCapability::FunctionCalling;
                 }
             }
             // Embedding models
-            else if (lowerModelId.findFirst("embedding") != String::noPosition)
+            else if (lowerModelId.findFirst("embedding") != String::InvalidIndex)
             {
                 capabilities |= LlmCapability::Embedding;
             }
@@ -241,7 +241,7 @@ namespace Mosaic
 
                                             // Extract model ID from full name (e.g., "models/gemini-pro" -> "gemini-pro")
                                             size_t pos = fullName.findLastOf('/');
-                                            String modelId = (pos != String::noPosition) ? fullName.substring(pos + 1) : fullName;
+                                            String modelId = (pos != String::InvalidIndex) ? String(fullName.substring(pos + 1)) : String(fullName);
 
                                             LlmModel llmModel;
                                             llmModel.id = modelId;
@@ -566,7 +566,7 @@ namespace Mosaic
             buffer->streamBuffer.append(ptr, totalSize);
 
             size_t pos = 0;
-            while ((pos = buffer->streamBuffer.findFirstOf('\n')) != String::noPosition)
+            while ((pos = buffer->streamBuffer.findFirstOf('\n')) != String::InvalidIndex)
             {
                 String line = buffer->streamBuffer.substring(0, pos);
                 buffer->streamBuffer.removeRange(0, pos + 1);
@@ -674,7 +674,7 @@ namespace Mosaic
         String base = config.endpoint;
 
         // Ensure base points to the models collection exactly once
-        if (base.findFirst("/models") == String::noPosition)
+        if (base.findFirst("/models") == String::InvalidIndex)
         {
             if (!base.isEmpty() && base.back() != '/')
             {
@@ -686,7 +686,7 @@ namespace Mosaic
         {
             if (!base.isEmpty() && base.back() == '/')
             {
-                base.popLast();
+                base.removeLast();
             }
         }
 

@@ -122,13 +122,13 @@ namespace Mosaic::Network
             return s;
         };
         String toClean = rstrip(lstrip(to));
-        auto at = toClean.firstIndexOf('@');
-        if (at.hasValue())
+        auto at = toClean.findFirst('@');
+        if (at != String::InvalidIndex)
         {
             outError = "Invalid recipient";
             return false;
         }
-        String domain = toClean.substring(at.getValue() + 1);
+        String domain = toClean.substring(at + 1);
         Vector<MxRecord> mx;
         if (!DnsClient::resolveMx(domain, mx) || mx.isEmpty())
         {

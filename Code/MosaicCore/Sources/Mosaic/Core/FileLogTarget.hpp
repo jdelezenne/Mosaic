@@ -53,7 +53,7 @@ namespace Mosaic
                 FileUtilities::createDirectories(Mosaic::Path(logFilePath.parentPath().string()));
 
                 // Open the log file in append mode
-                logFile.open(logFilePath.string().stdString(), std::ios::app);
+                logFile.open(std::string(logFilePath.string()), std::ios::app);
 
                 // Initialize size tracking
                 currentSizeBytes = FileUtilities::exists(logFilePath) ? FileUtilities::fileSize(logFilePath) : 0;
@@ -95,7 +95,7 @@ namespace Mosaic
                     // Drop oldest to keep queue bounded
                     entryQueue.popFront();
                 }
-                entryQueue.pushBack(entry);
+                entryQueue.append(entry);
                 qlock.unlock();
                 queueCv.notify_one();
             }
@@ -169,7 +169,7 @@ namespace Mosaic
                 FileUtilities::rename(logFilePath, backup);
 
                 // Reopen the log file (now empty)
-                logFile.open(logFilePath.string().stdString(), std::ios::app);
+                logFile.open(std::string(logFilePath.string()), std::ios::app);
                 currentSizeBytes = FileUtilities::exists(logFilePath) ? FileUtilities::fileSize(logFilePath) : 0;
                 pendingSinceLastFlush = 0;
                 sinceLastRotateCheck = 0;

@@ -350,7 +350,7 @@ void ServerCore::registerRoutes()
             String faviconPath = exeDir + "/Content/favicon.ico";
             if (FileUtilities::exists(faviconPath))
             {
-                std::ifstream file(faviconPath.stdString(), std::ios::binary);
+                std::ifstream file(std::string(faviconPath), std::ios::binary);
                 String content((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
                 response.statusCode = 200;
                 response.contentType = "image/x-icon";
@@ -370,7 +370,7 @@ void ServerCore::registerRoutes()
             HttpResponse response;
             String exeDir = systemService ? systemService->getExecutableDirectory() : "";
             String file = request.getPathParam("file");
-            if (file.findFirst("..") != String::noPosition)
+            if (file.findFirst("..") != String::InvalidIndex)
             {
                 response.statusCode = 400;
                 response.setJson(R"({"error":"Invalid path"})");
@@ -383,7 +383,7 @@ void ServerCore::registerRoutes()
                 response.setJson(R"({"error":"Not found"})");
                 return response;
             }
-            std::ifstream f(full.string().stdString(), std::ios::binary);
+            std::ifstream f(std::string(full.string()), std::ios::binary);
             String content((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
             response.statusCode = 200;
             String lower = full.string();
@@ -408,7 +408,7 @@ void ServerCore::registerRoutes()
             HttpResponse response;
             String exeDir = systemService ? systemService->getExecutableDirectory() : "";
             String file = request.getPathParam("file");
-            if (file.findFirst("..") != String::noPosition)
+            if (file.findFirst("..") != String::InvalidIndex)
             {
                 response.statusCode = 400;
                 response.setJson(R"({"error":"Invalid path"})");
@@ -421,7 +421,7 @@ void ServerCore::registerRoutes()
                 response.setJson(R"({"error":"Not found"})");
                 return response;
             }
-            std::ifstream f(full.string().stdString(), std::ios::binary);
+            std::ifstream f(std::string(full.string()), std::ios::binary);
             String content((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
             response.statusCode = 200;
             String lower = full.string();

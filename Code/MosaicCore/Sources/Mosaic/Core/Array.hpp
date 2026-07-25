@@ -1,5 +1,7 @@
 #pragma once
 
+#include "Mosaic/Core/Foundation.hpp"
+
 #include "Mosaic/Core/Types.hpp"
 
 #include <algorithm>

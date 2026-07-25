@@ -4,7 +4,7 @@
 #include "Mosaic/Builtins/Data/Image.hpp"
 #include "Ark/Compression/Deflate.hpp"
 #include "Ark/Cryptography/Crc32.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Storage/StreamReader.hpp"
 
 namespace Mosaic::Png
@@ -1063,10 +1063,10 @@ namespace Mosaic::Png
             Vector<uint8> prevCanvas;
             prevCanvas.resize(pixels.getCount(), 0);
 
-            image = makeUnique<Data::Image>();
+            image = Mosaic::makeUnique<Data::Image>();
             if (playCount != 0)
             {
-                image->loopCount = Mosaic::Optional<int>{static_cast<int>(playCount)};
+                image->loopCount = Ark::Option<int>{static_cast<int>(playCount)};
             }
 
             // Start from first frame with fcTL; per spec default image before first fcTL not part of animation unless referenced
@@ -1211,11 +1211,11 @@ namespace Mosaic::Png
 
                 if (fr.hasControl)
                 {
-                    imageFrame.durationMs = Mosaic::Optional<int>{clampDelayMs(fr.control.delayNum, fr.control.delayDen)};
+                    imageFrame.durationMs = Ark::Option<int>{clampDelayMs(fr.control.delayNum, fr.control.delayDen)};
                 }
 
                 image->frames.append(std::move(imageFrame));
-                imagePixels.pushBack(pixels);
+                imagePixels.append(pixels);
 
                 if (fr.hasControl)
                 {
@@ -1239,7 +1239,7 @@ namespace Mosaic::Png
         }
         else
         {
-            image = makeUnique<Data::Image>();
+            image = Mosaic::makeUnique<Data::Image>();
             Data::ImageFrame imageFrame;
             imageFrame.image = std::move(imageBuffer);
             image->frames.append(std::move(imageFrame));

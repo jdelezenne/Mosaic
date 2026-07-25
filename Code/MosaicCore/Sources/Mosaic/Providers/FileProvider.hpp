@@ -4,7 +4,7 @@
 #include "Mosaic/Data/FileExtension.hpp"
 #include "Mosaic/Providers/Provider.hpp"
 
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 namespace Mosaic
 {

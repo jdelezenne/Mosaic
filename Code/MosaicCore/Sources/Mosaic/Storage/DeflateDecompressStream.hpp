@@ -1,8 +1,8 @@
 #pragma once
 
-#include "Mosaic/Core/Optional.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Core/Pointers.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Storage/Stream.hpp"
 
 #include <zlib.h>

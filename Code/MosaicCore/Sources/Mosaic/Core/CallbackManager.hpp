@@ -3,7 +3,7 @@
 #include "Mosaic/Core/Common.hpp"
 #include "Mosaic/Core/Logging.hpp"
 
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 #include <functional>
 

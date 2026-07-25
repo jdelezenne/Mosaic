@@ -148,7 +148,7 @@ namespace Mosaic
         // Detect std::function<...> generically via name inspection
         {
             constexpr auto name = getQualifiedTypeName<T>();
-            if (name.findFirst("function<") != StringView::noPosition)
+            if (name.findFirst("function<") != StringView::InvalidIndex)
             {
                 traits |= TypeTraits::Function;
             }

@@ -2,9 +2,7 @@
 
 #include "Mosaic/Core/HashMap.hpp"
 #include "Mosaic/Core/MathUtilities.hpp"
-#include "Mosaic/Core/Optional.hpp"
-#include "Mosaic/Core/Result.hpp"
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Core/StringUtilities.hpp"
 #include "Mosaic/Core/TypeInfo/AttributeDescriptor.hpp"
 

@@ -1,8 +1,7 @@
 #pragma once
 
 #include "Mosaic/Builtins/Decoders/TextDecoder.hpp"
-#include "Mosaic/Core/String.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Data/DataHandle.hpp"
 #include "Mosaic/UI/DocumentView.hpp"
 

@@ -3,7 +3,7 @@
 #include "Mosaic/Builtins/Data/Image.hpp"
 #include "Mosaic/Core/Pointers.hpp"
 #include "Mosaic/Core/TypeInfo/TypeInfo.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 #include <functional>
 

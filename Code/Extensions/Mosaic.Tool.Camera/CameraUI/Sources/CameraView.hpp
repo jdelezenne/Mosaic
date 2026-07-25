@@ -5,7 +5,7 @@
 #include "Mosaic/UI/ToolView.hpp"
 
 #include "Mosaic/Core/Pointers.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 #include <atomic>
 #include <mutex>

@@ -1,7 +1,6 @@
 #pragma once
 
-#include "Mosaic/Core/String.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Extensions/ExtensionService.hpp"
 #include "Mosaic/UI/AsyncImageList.hpp"
 #include "Mosaic/UI/DropdownButton.hpp"

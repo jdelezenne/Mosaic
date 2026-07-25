@@ -17,7 +17,7 @@ namespace Mosaic
             return it->second;
         }
 
-        return std::nullopt;
+        return nilOption;
     }
 
     bool ColorNames::hasColor(String const& colorName)

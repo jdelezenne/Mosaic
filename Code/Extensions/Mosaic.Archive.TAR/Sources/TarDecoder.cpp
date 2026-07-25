@@ -268,7 +268,7 @@ namespace Mosaic
                     if (Ark::Compression::gzipDecompress(Ark::Compression::GzipParams{input.asMutablePointer(), input.getCount(), outBuf.asMutablePointer(), outBuf.getCount(), &outSize}))
                     {
                         outBuf.resize(outSize);
-                        workingStream = makeShared<MemoryStream>(std::move(outBuf));
+                        workingStream = Mosaic::makeShared<MemoryStream>(std::move(outBuf));
                         break;
                     }
                 }
@@ -281,7 +281,7 @@ namespace Mosaic
                 if (Compression::xzDecompress(Compression::XzParams{input.asMutablePointer(), input.getCount(), outBuf.asMutablePointer(), outBuf.getCount(), &outSize}))
                 {
                     outBuf.resize(outSize);
-                    workingStream = makeShared<MemoryStream>(std::move(outBuf));
+                    workingStream = Mosaic::makeShared<MemoryStream>(std::move(outBuf));
                 }
             }
         }
@@ -364,7 +364,7 @@ namespace Mosaic
                 pending.gnuLongName.replaceAll(reinterpret_cast<char const*>(nameData.asPointer()), nameData.getCount());
                 if (!pending.gnuLongName.isEmpty() && pending.gnuLongName.back() == '\0')
                 {
-                    pending.gnuLongName.popLast();
+                    pending.gnuLongName.removeLast();
                 }
                 pending.hasLongName = true;
                 if (dataBlocks > 0)
@@ -529,7 +529,7 @@ namespace Mosaic
                 pending.gnuLongName.replaceAll(reinterpret_cast<char const*>(nameData.asPointer()), nameData.getCount());
                 if (!pending.gnuLongName.isEmpty() && pending.gnuLongName.back() == '\0')
                 {
-                    pending.gnuLongName.popLast();
+                    pending.gnuLongName.removeLast();
                 }
                 pending.hasLongName = true;
                 if (dataBlocks > 0)

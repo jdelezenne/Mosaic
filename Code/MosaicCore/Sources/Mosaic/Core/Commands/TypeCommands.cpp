@@ -53,7 +53,7 @@ namespace Mosaic
                         {
                             String lower = Mosaic::StringUtilities::toLower(displayName);
 
-                            if (lower.findFirstOf(filter) == String::noPosition)
+                            if (lower.findFirstOf(filter) == String::InvalidIndex)
                             {
                                 continue;
                             }

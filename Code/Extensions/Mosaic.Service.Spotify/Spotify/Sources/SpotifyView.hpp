@@ -279,7 +279,7 @@ namespace Mosaic::Spotify
                     break;
             }
             HistoryFrame f{viewMode, searchKind, ctx};
-            history.pushBack(std::move(f));
+            history.append(std::move(f));
         }
 
         bool hasHistory() const

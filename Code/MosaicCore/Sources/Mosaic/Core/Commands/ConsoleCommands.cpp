@@ -73,7 +73,7 @@ namespace Mosaic
                             auto def = settings->getDefinition(key);
                             if (!def.defaultValue.isEmpty())
                             {
-                                defaultJson = nlohmann::json::parse(def.defaultValue.stdString());
+                                defaultJson = nlohmann::json::parse(std::string(def.defaultValue));
                                 hasDefault = true;
                             }
                         }
@@ -317,7 +317,7 @@ namespace Mosaic
                         {
                             try
                             {
-                                nlohmann::json j = nlohmann::json::parse(value.stdString());
+                                nlohmann::json j = nlohmann::json::parse(std::string(value));
                                 if (!j.is_array())
                                 {
                                     return Console::CommandResult::makeError(String("Value for '") + key + "' must be a JSON array");
@@ -532,7 +532,7 @@ namespace Mosaic
                             String lowerId = StringUtilities::toLower(c->id);
                             String lowerTitle = StringUtilities::toLower(c->title);
                             String lowerCat = StringUtilities::toLower(c->category);
-                            if (lowerId.findFirstOf(filter) == String::noPosition && lowerTitle.findFirstOf(filter) == String::noPosition && lowerCat.findFirstOf(filter) == String::noPosition)
+                            if (lowerId.findFirstOf(filter) == String::InvalidIndex && lowerTitle.findFirstOf(filter) == String::InvalidIndex && lowerCat.findFirstOf(filter) == String::InvalidIndex)
                             {
                                 continue;
                             }

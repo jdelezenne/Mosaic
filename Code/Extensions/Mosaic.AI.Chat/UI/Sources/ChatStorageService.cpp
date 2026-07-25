@@ -298,7 +298,7 @@ namespace Mosaic
             }
 
             // Load and parse JSON
-            std::ifstream file(sessionsFilePath.stdString());
+            std::ifstream file{std::string(sessionsFilePath)};
             if (!file.is_open())
             {
                 result.error = "Cannot open storage file";
@@ -639,7 +639,7 @@ namespace Mosaic
     {
         try
         {
-            std::ofstream file(filePath.stdString());
+            std::ofstream file{std::string(filePath)};
             if (!file.is_open())
             {
                 MOSAIC_LOG_ERROR("AI.Chat", "Cannot open file for writing: {}", filePath);

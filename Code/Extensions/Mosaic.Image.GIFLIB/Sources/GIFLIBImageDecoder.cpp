@@ -54,7 +54,7 @@ namespace Mosaic::GIFLIB
             return Data::DecoderError::InvalidData;
         }
 
-        image = makeUnique<Data::Image>();
+        image = Mosaic::makeUnique<Data::Image>();
         frameBuffers.resize(static_cast<usize>(frameCount));
         frameDelays.resize(static_cast<usize>(frameCount));
 
@@ -159,7 +159,7 @@ namespace Mosaic::GIFLIB
             imageFrame.image.colorSpace = Data::ColorSpace::sRGB;
             imageFrame.durationMs = frameDelays[static_cast<usize>(i)];
 
-            image->frames.pushBack(imageFrame);
+            image->frames.append(imageFrame);
         }
 
         DGifCloseFile(gif, &errorCode);

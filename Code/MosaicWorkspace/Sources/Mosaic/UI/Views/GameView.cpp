@@ -610,7 +610,7 @@ namespace Mosaic
                 if (f.name.findLast("MAP!", 0) == 0)
                 {
                     // Only expose the root map entry without scoped lump suffix
-                    if (f.name.findFirst("::") == String::noPosition)
+                    if (f.name.findFirst("::") == String::InvalidIndex)
                     {
                         out.append({f.name, f.fullPath, ContentKind::Map, f.size});
                         continue;
@@ -693,11 +693,11 @@ namespace Mosaic
                     {
                         String name(reinterpret_cast<char const*>(&pnames[ofs]), 8);
                         size_t q = name.findFirstOf('\0');
-                        if (q != String::noPosition)
+                        if (q != String::InvalidIndex)
                             name.resize(q);
                         // trim spaces
                         size_t p = name.find_last_not_of(' ');
-                        if (p != String::noPosition)
+                        if (p != String::InvalidIndex)
                             name.resize(p + 1);
                         else
                             name.removeAll();
@@ -727,11 +727,11 @@ namespace Mosaic
                             String tname(reinterpret_cast<char const*>(&tex[tofs]), 8);
                             size_t q = tname.findFirstOf('\0');
 
-                            if (q != String::noPosition)
+                            if (q != String::InvalidIndex)
                                 tname.resize(q);
                             size_t p = tname.find_last_not_of(' ');
 
-                            if (p != String::noPosition)
+                            if (p != String::InvalidIndex)
                                 tname.resize(p + 1);
                             else
                                 tname.removeAll();
@@ -808,7 +808,7 @@ namespace Mosaic
                 String query = contentSearchText;
                 nameLower = StringUtilities::toLower(nameLower);
                 query = StringUtilities::toLower(query);
-                if (nameLower.findFirstOf(query) == String::noPosition)
+                if (nameLower.findFirstOf(query) == String::InvalidIndex)
                     continue;
             }
             contentViewItems.append(it);
@@ -850,13 +850,13 @@ namespace Mosaic
                   {
                       if (contentSortColumn == ContentSortColumn::Name)
                       {
-                          int cmpLocal = a.name.compare(b.name);
+                          int cmpLocal = static_cast<int>(a.name.compare(b.name));
                           return contentSortAscending ? (cmpLocal < 0) : (cmpLocal > 0);
                       }
                       int akLocal = keyKind(a.kind), bkLocal = keyKind(b.kind);
                       if (akLocal != bkLocal)
                           return contentSortAscending ? (akLocal < bkLocal) : (akLocal > bkLocal);
-                      int cmpLocal = a.name.compare(b.name);
+                      int cmpLocal = static_cast<int>(a.name.compare(b.name));
                       return contentSortAscending ? (cmpLocal < 0) : (cmpLocal > 0);
                   });
     }
@@ -1302,13 +1302,13 @@ namespace Mosaic
                   {
                       if (contentSortColumn == ContentSortColumn::Name)
                       {
-                          int cmpLocal = a.name.compare(b.name);
+                          int cmpLocal = static_cast<int>(a.name.compare(b.name));
                           return contentSortAscending ? (cmpLocal < 0) : (cmpLocal > 0);
                       }
                       int akLocal = keyKind(a.kind), bkLocal = keyKind(b.kind);
                       if (akLocal != bkLocal)
                           return contentSortAscending ? (akLocal < bkLocal) : (akLocal > bkLocal);
-                      int cmpLocal = a.name.compare(b.name);
+                      int cmpLocal = static_cast<int>(a.name.compare(b.name));
                       return contentSortAscending ? (cmpLocal < 0) : (cmpLocal > 0);
                   });
     }

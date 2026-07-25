@@ -1,6 +1,6 @@
 #include "Mosaic/UI/Text/TextEditor.hpp"
 
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/UI/ImGui.hpp"
 
 #include <algorithm>

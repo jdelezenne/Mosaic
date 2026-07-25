@@ -6,15 +6,19 @@
 #endif
 
 #include <iomanip>
+#include <mutex>
 #include <sstream>
 
 namespace Mosaic
 {
     void LogService::log(Logging::Level level, String const& category, String const& message)
     {
-        if (level < minimumLevel)
         {
-            return;
+            std::lock_guard<std::mutex> lock(mutex);
+            if (level < minimumLevel)
+            {
+                return;
+            }
         }
 
         LogEntry entry(level, category, message);
@@ -49,9 +53,12 @@ namespace Mosaic
 #if MOSAIC_ENABLE_SOURCE_LOCATION
     void LogService::log(Logging::Level level, String const& category, String const& message, Logging::SourceLocation const& location)
     {
-        if (level < minimumLevel)
         {
-            return;
+            std::lock_guard<std::mutex> lock(mutex);
+            if (level < minimumLevel)
+            {
+                return;
+            }
         }
 
         LogEntry entry(level, category, message, location);
@@ -86,16 +93,19 @@ namespace Mosaic
 
     void LogService::clearEntries()
     {
+        std::lock_guard<std::mutex> lock(mutex);
         entries.removeAll();
     }
 
     void LogService::addListener(LogListener listener)
     {
+        std::lock_guard<std::mutex> lock(mutex);
         listeners.append(listener);
     }
 
     void LogService::removeAllListeners()
     {
+        std::lock_guard<std::mutex> lock(mutex);
         listeners.removeAll();
     }
 
@@ -141,11 +151,15 @@ namespace Mosaic
 
     void LogService::addEntry(LogEntry const& entry)
     {
-        trimEntries();
-        
-        entries.append(entry);
+        Vector<LogListener> listenersCopy;
 
-        Vector<LogListener> listenersCopy = listeners;
+        {
+            std::lock_guard<std::mutex> lock(mutex);
+            trimEntries();
+            entries.append(entry);
+            listenersCopy = listeners;
+        }
+
         for (auto const& listener : listenersCopy)
         {
             listener(entry);

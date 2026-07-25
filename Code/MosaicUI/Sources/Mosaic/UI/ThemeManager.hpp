@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Mosaic/Core/Singleton.hpp"
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/UI/Common.hpp"
 
 #include <functional>

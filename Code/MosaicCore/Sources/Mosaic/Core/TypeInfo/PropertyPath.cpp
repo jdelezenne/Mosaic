@@ -7,18 +7,18 @@ namespace Mosaic
     static Optional<usize> parseIndex(String const& token)
     {
         auto lb = token.findFirstOf('[');
-        if (lb == String::noPosition)
-            return std::nullopt;
+        if (lb == String::InvalidIndex)
+            return nilOption;
         auto rb = token.findFirstOf(']', lb + 1);
-        if (rb == String::noPosition || rb <= lb + 1)
-            return std::nullopt;
+        if (rb == String::InvalidIndex || rb <= lb + 1)
+            return nilOption;
         String num = token.substring(lb + 1, rb - lb - 1);
         auto v = StringUtilities::tryParseUInt64(num);
         if (v.hasValue())
         {
             return static_cast<usize>(*v);
         }
-        return std::nullopt;
+        return nilOption;
     }
 
     PropertyPath parsePropertyPath(String const& input)
@@ -29,7 +29,7 @@ namespace Mosaic
         // Split root and rest on first '.' or '@'
         usize atPos = trimmed.findFirstOf('@');
         usize dotPos = trimmed.findFirstOf('.');
-        if (atPos != String::noPosition && (dotPos == String::noPosition || atPos < dotPos))
+        if (atPos != String::InvalidIndex && (dotPos == String::InvalidIndex || atPos < dotPos))
         {
             path.rootTypeName = trimmed.substring(0, atPos);
             PropertyPathSegment seg;
@@ -39,7 +39,7 @@ namespace Mosaic
             return path;
         }
 
-        if (dotPos != String::noPosition)
+        if (dotPos != String::InvalidIndex)
         {
             path.rootTypeName = trimmed.substring(0, dotPos);
             String remainder = trimmed.substring(dotPos + 1);

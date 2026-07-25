@@ -1,6 +1,6 @@
 #include "Mosaic/Core/InputUtilities.hpp"
 
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 namespace Mosaic
 {

@@ -90,7 +90,7 @@ namespace Mosaic::Platform::FileSystem
             return false;
         }
 
-        String path = std::filesystem::path(inputPath.stdString()).lexically_normal().string();
+        String path = std::filesystem::path(std::string(inputPath)).lexically_normal().string();
         auto ensureSlash = [](String s) {
             if (!s.isEmpty() && s.back() != '/')
             {
@@ -255,7 +255,7 @@ namespace Mosaic::Platform::FileSystem
             fe.attributes.isHidden = FileUtilities::isHidden(dirPath);
             fe.attributes.isSystem = isSystemPath(fe.path);
             fe.modifiedTime = FileUtilities::lastWriteTime(dirPath);
-            out.pushBack(std::move(fe));
+            out.append(std::move(fe));
         }
         // Files
         for (auto const& filePath : FileUtilities::listFiles(base))
@@ -269,7 +269,7 @@ namespace Mosaic::Platform::FileSystem
             fe.attributes.isSystem = isSystemPath(fe.path);
             fe.size = FileUtilities::fileSize(filePath);
             fe.modifiedTime = FileUtilities::lastWriteTime(filePath);
-            out.pushBack(std::move(fe));
+            out.append(std::move(fe));
         }
         return out;
     }

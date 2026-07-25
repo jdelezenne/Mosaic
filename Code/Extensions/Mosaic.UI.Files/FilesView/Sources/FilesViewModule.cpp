@@ -196,7 +196,7 @@ namespace Mosaic
             .allowMultipleInstances = true,
             .createView = []()
             {
-                return makeUnique<FilesView>();
+                return Mosaic::makeUnique<FilesView>();
             },
         };
         providerService.registerProvider<UI::ViewProvider>(this, viewInfo);
@@ -952,7 +952,7 @@ namespace Mosaic
         };
         commands.append(std::move(deleteUiCommand));
 
-        auto provider = makeUnique<CommandProvider>(std::move(commands), std::move(categories));
+        auto provider = Mosaic::makeUnique<CommandProvider>(std::move(commands), std::move(categories));
         providerService.registerProvider(this, std::move(provider));
 
         return true;

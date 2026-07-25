@@ -1,9 +1,8 @@
 #pragma once
 
-#include "Mosaic/Core/Optional.hpp"
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Core/TypeInfo/TypeDescriptor.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 namespace Mosaic
 {

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Platform/SystemService.hpp"
 #include "Mosaic/UI/ImageCache.hpp"
 

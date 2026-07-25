@@ -104,16 +104,16 @@ namespace Mosaic
 
                     if (!v.fileSystem.isEmpty())
                     {
-                        infoTable.emplaceLast("File System", v.fileSystem);
+                        infoTable.appendMake("File System", v.fileSystem);
                     }
 
                     uint64 const total = currentVolumeInfo.totalSize;
                     uint64 const used = currentVolumeInfo.usedSize > 0 ? currentVolumeInfo.usedSize : (total >= currentVolumeInfo.freeSize ? (total - currentVolumeInfo.freeSize) : 0);
                     uint64 const free = currentVolumeInfo.freeSize;
 
-                    infoTable.emplaceLast("Total", FileUtilities::formatFileSize(total));
-                    infoTable.emplaceLast("Used", FileUtilities::formatFileSize(used));
-                    infoTable.emplaceLast("Free", FileUtilities::formatFileSize(free));
+                    infoTable.appendMake("Total", FileUtilities::formatFileSize(total));
+                    infoTable.appendMake("Used", FileUtilities::formatFileSize(used));
+                    infoTable.appendMake("Free", FileUtilities::formatFileSize(free));
                 }
 
                 bool const decodeEnabled = ExtensionSettings::get<bool>("decodeSelectionForDetails");
@@ -276,36 +276,36 @@ namespace Mosaic
                 path = Path(file.path).parentPath().string();
             }
 
-            infoTable.emplaceLast("Path", path);
+            infoTable.appendMake("Path", path);
         }
 
         if (!file.isDirectory())
         {
             String sizeStr = FileUtilities::formatFileSize(file.size) + " (" + FileUtilities::formatBytesWithSeparators(file.size) + " bytes)";
-            infoTable.emplaceLast("Size", sizeStr);
+            infoTable.appendMake("Size", sizeStr);
         }
 
         if (file.modifiedTime.time_since_epoch().count() != 0)
         {
-            infoTable.emplaceLast("Modified", FileUtilities::formatDateShort(file.modifiedTime));
+            infoTable.appendMake("Modified", FileUtilities::formatDateShort(file.modifiedTime));
         }
 
         if (file.createdTime.time_since_epoch().count() != 0)
         {
-            infoTable.emplaceLast("Created", FileUtilities::formatDateShort(file.createdTime));
+            infoTable.appendMake("Created", FileUtilities::formatDateShort(file.createdTime));
         }
 
         {
             auto const added = (file.createdTime.time_since_epoch().count() != 0) ? file.createdTime : file.accessedTime;
             if (added.time_since_epoch().count() != 0)
             {
-                infoTable.emplaceLast("Added", FileUtilities::formatDateShort(added));
+                infoTable.appendMake("Added", FileUtilities::formatDateShort(added));
             }
         }
 
         if (!file.extension.isEmpty())
         {
-            infoTable.emplaceLast("Extension", file.extension);
+            infoTable.appendMake("Extension", file.extension);
         }
 
         currentDisplayName = displayName;
@@ -319,7 +319,7 @@ namespace Mosaic
         String const location;
         if (false)
         {
-            currentDisplayName = std::filesystem::path(location.stdString()).filename().string().c_str();
+            currentDisplayName = std::filesystem::path(std::string(location)).filename().string().c_str();
         }
         else if (false)
         {
@@ -371,7 +371,7 @@ namespace Mosaic
                     }
                 }
 
-                metadataRows.emplaceLast(std::move(row));
+                metadataRows.appendMake(std::move(row));
             }
 
             for (auto const& prop : typeDesc->getAllProperties())
@@ -412,7 +412,7 @@ namespace Mosaic
                     }
                 }
 
-                metadataRows.emplaceLast(std::move(row));
+                metadataRows.appendMake(std::move(row));
             }
         }
     }
@@ -645,7 +645,7 @@ namespace Mosaic
                     {
                         String innerType = TypeRegistry::get().getTypeNameFromId(kv.vectorTypeId);
                         usize pos = innerType.findLastOf(':');
-                        if (pos != String::noPosition)
+                        if (pos != String::InvalidIndex)
                             innerType = innerType.substring(pos + 1);
                         typeTip = innerType + "?";
                     }
@@ -1314,7 +1314,7 @@ namespace Mosaic
             {
                 float const t = static_cast<float>(i) / static_cast<float>(segments);
                 float const a = startAngle + t * (endAngle - startAngle);
-                points.emplaceLast(center.x + std::cos(a) * radius, center.y + std::sin(a) * radius);
+                points.appendMake(center.x + std::cos(a) * radius, center.y + std::sin(a) * radius);
             }
 
             if (!points.isEmpty())
@@ -1483,7 +1483,7 @@ namespace Mosaic
 
             String elemName = registry.getTypeNameFromId(row.vectorTypeId);
             usize pos = elemName.findLastOf(':');
-            if (pos != String::noPosition)
+            if (pos != String::InvalidIndex)
                 elemName = elemName.substring(pos + 1);
 
             if (row.vectorCount == 0)
@@ -1545,7 +1545,7 @@ namespace Mosaic
 
             String elemName = registry.getTypeNameFromId(row.vectorTypeId);
             usize pos = elemName.findLastOf(':');
-            if (pos != String::noPosition)
+            if (pos != String::InvalidIndex)
                 elemName = elemName.substring(pos + 1);
 
             row.displayValue = elemName + "[" + StringUtilities::toString(row.vectorCount) + "]";

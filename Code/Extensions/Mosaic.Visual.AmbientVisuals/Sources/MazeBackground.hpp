@@ -2,6 +2,8 @@
 
 #include "AmbientVisualProvider.hpp"
 
+#include <array>
+
 namespace Mosaic
 {
     struct CachedImage;
@@ -59,7 +61,7 @@ namespace Mosaic
         // Maze data
         static constexpr int MazeWidth = 21;
         static constexpr int MazeHeight = 21;
-        Array<Array<MazeCell, MazeHeight>, MazeWidth> maze;
+        std::array<std::array<MazeCell, MazeHeight>, MazeWidth> maze;
 
         // Camera state
         float cameraX = 0.0f;     // Center of tunnel

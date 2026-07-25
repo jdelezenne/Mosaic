@@ -1,6 +1,6 @@
 #include "CameraService.hpp"
 
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Platform/macOS/CameraService.hpp"
 
 #import <AVFoundation/AVFoundation.h>
@@ -32,7 +32,7 @@
 	if (base != nullptr && width > 0 && height > 0)
 	{
 		size_t const expectedBytes = width * height * 4;
-		Mosaic::Vector<uint8> rgba;
+		Ark::Collections::Array<uint8> rgba;
 		rgba.resize(expectedBytes);
 
 		// Convert BGRA -> RGBA line by line

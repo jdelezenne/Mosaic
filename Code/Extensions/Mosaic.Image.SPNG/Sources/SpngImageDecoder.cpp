@@ -89,7 +89,7 @@ namespace Mosaic
 
         guard.release();
 
-        image = makeUnique<Data::Image>();
+        image = Mosaic::makeUnique<Data::Image>();
 
         Data::ImageFrame imageFrame;
         imageFrame.image.width = static_cast<int>(ihdr.width);
@@ -117,6 +117,6 @@ namespace Mosaic
         fb.stride = img.stride;
         fb.format = img.format;
         fb.data = imagePixels.asPointer();
-        return Result<Data::FrameBuffer, Data::DecoderError>::success(fb);
+        return Result<Data::FrameBuffer, Data::DecoderError>(fb);
     }
 }

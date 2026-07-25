@@ -283,7 +283,7 @@ namespace Mosaic::Archive::Zip
         EntryIndex const& entryIndex = iter->second;
         if (entryIndex.isDirectory)
         {
-            return makeShared<MemoryStream>(Vector<uint8>{});
+            return Mosaic::makeShared<MemoryStream>(Vector<uint8>{});
         }
 
         Stream& sourceStream = *source.stream;
@@ -305,14 +305,14 @@ namespace Mosaic::Archive::Zip
 
         if (entryIndex.compressionMethod == static_cast<uint16>(CompressionMethod::Store))
         {
-            return makeShared<SubStream>(source.stream, dataOffset, static_cast<int64>(entryIndex.uncompressedSize));
+            return Mosaic::makeShared<SubStream>(source.stream, dataOffset, static_cast<int64>(entryIndex.uncompressedSize));
         }
 
         if (entryIndex.compressionMethod == static_cast<uint16>(CompressionMethod::Deflate))
         {
-            auto subStream = makeShared<SubStream>(source.stream, dataOffset, static_cast<int64>(entryIndex.compressedSize));
+            auto subStream = Mosaic::makeShared<SubStream>(source.stream, dataOffset, static_cast<int64>(entryIndex.compressedSize));
 
-            return makeShared<DeflateDecompressStream>(
+            return Mosaic::makeShared<DeflateDecompressStream>(
                 subStream,
                 0,
                 static_cast<int64>(entryIndex.compressedSize),
@@ -377,7 +377,7 @@ namespace Mosaic::Archive::Zip
                     bytes.resize(prev + n);
                 }
             }
-            auto mem = makeShared<MemoryStream>(std::move(bytes));
+            auto mem = Mosaic::makeShared<MemoryStream>(std::move(bytes));
             Data::DataSource dataSource;
             dataSource.stream = std::move(mem);
             return dataSource;

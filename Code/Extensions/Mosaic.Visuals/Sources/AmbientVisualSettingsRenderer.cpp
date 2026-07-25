@@ -271,7 +271,7 @@ namespace Mosaic::UI
         // Support both fully qualified (e.g., "Mosaic::MatrixRainProvider") and simple names ("MatrixRainProvider")
         String simpleEffectTypeName = effectTypeName;
         usize doubleColonPos = simpleEffectTypeName.findLast("::");
-        if (doubleColonPos != String::noPosition && doubleColonPos + 2 < simpleEffectTypeName.getCount())
+        if (doubleColonPos != String::InvalidIndex && doubleColonPos + 2 < simpleEffectTypeName.getCount())
         {
             simpleEffectTypeName = simpleEffectTypeName.substring(doubleColonPos + 2);
         }

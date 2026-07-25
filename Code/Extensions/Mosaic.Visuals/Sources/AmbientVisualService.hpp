@@ -3,9 +3,9 @@
 #include "AmbientVisualTypes.hpp"
 
 #include "Mosaic/Core/CallbackManager.hpp"
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Core/TypeInfo/TypeId.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Extensions/Extension.hpp"
 #include "Mosaic/Providers/Provider.hpp"
 #include "Mosaic/UI/Common.hpp"

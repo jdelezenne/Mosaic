@@ -204,7 +204,7 @@ namespace Mosaic
                         glBindTexture(GL_TEXTURE_2D, 0);
                         snap.textureId = tex;
                     }
-                    snapshots.emplaceLast(std::move(snap));
+                    snapshots.appendMake(std::move(snap));
                     selectedSnapshot = static_cast<int>(snapshots.getCount()) - 1;
                     scrollSnapshotsToEnd = true;
 
@@ -914,7 +914,7 @@ namespace Mosaic
                         }
                         applyEffectToSnapshot(snap);
                         applyEffectToSnapshot(snap);
-                        snapshots.emplaceLast(std::move(snap));
+                        snapshots.appendMake(std::move(snap));
                         selectedSnapshot = static_cast<int>(snapshots.getCount()) - 1;
                         scrollSnapshotsToEnd = true;
 

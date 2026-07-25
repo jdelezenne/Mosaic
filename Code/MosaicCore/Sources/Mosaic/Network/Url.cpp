@@ -9,75 +9,75 @@ namespace Mosaic::Network
     Optional<Url> UrlUtilities::parse(String const& url)
     {
         Url out;
-        auto schemeSep = url.firstIndexOf(':');
-        if (!schemeSep.hasValue())
+        auto schemeSep = url.findFirst(':');
+        if (schemeSep == String::InvalidIndex)
         {
-            return std::nullopt;
+            return nilOption;
         }
-        out.scheme = url.substring(0, *schemeSep);
+        out.scheme = url.substring(0, schemeSep);
         // authority
-        usize pos = static_cast<usize>(*schemeSep) + 1;
+        usize pos = static_cast<usize>(schemeSep) + 1;
         bool hasAuthority = url.substring(pos).startsWith("//");
         if (hasAuthority)
         {
             pos += 2;
             usize authEnd = url.getCount();
-            auto qPos = url.firstIndexOf('?', pos);
-            if (qPos.hasValue())
+            auto qPos = url.findFirst('?', pos);
+            if (qPos != String::InvalidIndex)
             {
-                authEnd = std::min<usize>(authEnd, *qPos);
+                authEnd = std::min<usize>(authEnd, qPos);
             }
-            auto fPos = url.firstIndexOf('#', pos);
-            if (fPos.hasValue())
+            auto fPos = url.findFirst('#', pos);
+            if (fPos != String::InvalidIndex)
             {
-                authEnd = std::min<usize>(authEnd, *fPos);
+                authEnd = std::min<usize>(authEnd, fPos);
             }
-            auto pPos = url.firstIndexOf('/', pos);
-            if (pPos.hasValue())
+            auto pPos = url.findFirst('/', pos);
+            if (pPos != String::InvalidIndex)
             {
-                authEnd = std::min<usize>(authEnd, *pPos);
+                authEnd = std::min<usize>(authEnd, pPos);
             }
 
             String authority = url.substring(pos, authEnd - pos);
-            auto atPos = authority.firstIndexOf('@');
-            String hostport = atPos.hasValue() ? authority.substring(*atPos + 1) : authority;
-            if (atPos.hasValue())
+            auto atPos = authority.findFirst('@');
+            String hostport = atPos != String::InvalidIndex ? String(authority.substring(atPos + 1)) : String(authority);
+            if (atPos != String::InvalidIndex)
             {
-                out.userinfo = authority.substring(0, *atPos);
+                out.userinfo = authority.substring(0, atPos);
             }
 
             if (hostport.startsWith('['))
             {
-                auto rb = hostport.firstIndexOf(']');
-                if (!rb.hasValue())
+                auto rb = hostport.findFirst(']');
+                if (rb == String::InvalidIndex)
                 {
-                    return std::nullopt;
+                    return nilOption;
                 }
-                out.host = hostport.substring(1, *rb - 1);
-                if (*rb + 1 < hostport.getCount() && hostport[*rb + 1] == ':')
+                out.host = hostport.substring(1, rb - 1);
+                if (rb + 1 < hostport.getCount() && hostport[rb + 1] == ':')
                 {
-                    String portStr = hostport.substring(*rb + 2);
+                    String portStr = hostport.substring(rb + 2);
                     auto portOpt = StringUtilities::tryParseInt32(portStr);
 
                     if (!portOpt.hasValue())
                     {
-                        return std::nullopt;
+                        return nilOption;
                     }
                     out.port = *portOpt;
                 }
             }
             else
             {
-                auto colon = hostport.firstIndexOf(':');
-                if (colon.hasValue())
+                auto colon = hostport.findFirst(':');
+                if (colon != String::InvalidIndex)
                 {
-                    out.host = hostport.substring(0, *colon);
-                    String portStr = hostport.substring(*colon + 1);
+                    out.host = hostport.substring(0, colon);
+                    String portStr = hostport.substring(colon + 1);
                     auto portOpt = StringUtilities::tryParseInt32(portStr);
 
                     if (!portOpt.hasValue())
                     {
-                        return std::nullopt;
+                        return nilOption;
                     }
                     out.port = *portOpt;
                 }
@@ -90,15 +90,15 @@ namespace Mosaic::Network
         }
         // path
         usize pathEnd = url.getCount();
-        auto qPos2 = url.firstIndexOf('?', pos);
-        if (qPos2.hasValue())
+        auto qPos2 = url.findFirst('?', pos);
+        if (qPos2 != String::InvalidIndex)
         {
-            pathEnd = std::min<usize>(pathEnd, *qPos2);
+            pathEnd = std::min<usize>(pathEnd, qPos2);
         }
-        auto fPos2 = url.firstIndexOf('#', pos);
-        if (fPos2.hasValue())
+        auto fPos2 = url.findFirst('#', pos);
+        if (fPos2 != String::InvalidIndex)
         {
-            pathEnd = std::min<usize>(pathEnd, *fPos2);
+            pathEnd = std::min<usize>(pathEnd, fPos2);
         }
         out.path = url.substring(pos, pathEnd - pos);
         pos = pathEnd;
@@ -107,10 +107,10 @@ namespace Mosaic::Network
         {
             usize qStart = pos + 1;
             usize qEnd = url.getCount();
-            auto fPos3 = url.firstIndexOf('#', qStart);
-            if (fPos3.hasValue())
+            auto fPos3 = url.findFirst('#', qStart);
+            if (fPos3 != String::InvalidIndex)
             {
-                qEnd = *fPos3;
+                qEnd = fPos3;
             }
             out.query = url.substring(qStart, qEnd - qStart);
             pos = qEnd;
@@ -122,11 +122,11 @@ namespace Mosaic::Network
         }
         if (out.scheme.isEmpty())
         {
-            return std::nullopt;
+            return nilOption;
         }
         if ((out.scheme == "http" || out.scheme == "https") && out.host.isEmpty())
         {
-            return std::nullopt;
+            return nilOption;
         }
         return out;
     }

@@ -21,7 +21,7 @@
 namespace
 {
     // App-lifetime memory of last selected settings category (not persisted to disk)
-    static Mosaic::String s_lastSettingsCategoryId;
+    static Ark::String s_lastSettingsCategoryId;
 }
 
 namespace Mosaic::UI
@@ -33,7 +33,7 @@ namespace Mosaic::UI
             return rawCategoryId;
         }
 
-        if (rawCategoryId.findFirstOf('.') != String::noPosition)
+        if (rawCategoryId.findFirstOf('.') != String::InvalidIndex)
         {
             return rawCategoryId;
         }
@@ -62,7 +62,7 @@ namespace Mosaic::UI
             }
             
             size_t const dotPos = selectedCategory.findFirstOf('.');
-            if (dotPos != String::noPosition)
+            if (dotPos != String::InvalidIndex)
             {
                 return selectedCategory.substring(0, dotPos);
             }
@@ -81,12 +81,12 @@ namespace Mosaic::UI
                 String const prefix = extensionName + ".";
                 if (selectedCategory.startsWith(prefix))
                 {
-                    return selectedCategory.substring(extensionName.stdString().length() + 1);
+                    return selectedCategory.substring(std::string(extensionName).length() + 1);
                 }
             }
             
             size_t const dotPos = selectedCategory.findFirstOf('.');
-            if (dotPos != String::noPosition)
+            if (dotPos != String::InvalidIndex)
             {
                 return selectedCategory.substring(dotPos + 1);
             }
@@ -150,7 +150,7 @@ namespace Mosaic::UI
         if (isExtensionCategorySelected())
         {
             size_t const dotPos = selectedCategory.findLastOf('.');
-            if (dotPos != String::noPosition)
+            if (dotPos != String::InvalidIndex)
             {
                 String const selectedExtension = selectedCategory.substring(0, dotPos);
                 if (selectedExtension == extensionName)
@@ -511,7 +511,7 @@ namespace Mosaic::UI
             {
                 renderKeybindingSettings();
             }
-            else if (!selectedCategory.isEmpty() && selectedCategory.findFirstOf('_') != String::noPosition)
+            else if (!selectedCategory.isEmpty() && selectedCategory.findFirstOf('_') != String::InvalidIndex)
             {
                 // Handle kit merged category (format: "KitName_CategoryName")
                 if (!renderMergedKitSettings(selectedCategory))
@@ -557,14 +557,14 @@ namespace Mosaic::UI
         selectedCategory = categoryId;
 
         // Handle tree expansion for different category types
-        if (categoryId.findFirstOf('.') != String::noPosition)
+        if (categoryId.findFirstOf('.') != String::InvalidIndex)
         {
             // Extension category like "Mosaic.UI.Log.display"
             size_t dotPos = categoryId.findLastOf('.');
             String extensionName = categoryId.substring(0, dotPos);
             expandedExtensions.insert(extensionName);
         }
-        else if (categoryId.findFirstOf('_') != String::noPosition)
+        else if (categoryId.findFirstOf('_') != String::InvalidIndex)
         {
             // Kit merged category like "KitName_categoryName"
             size_t underscorePos = categoryId.findFirstOf('_');
@@ -926,7 +926,7 @@ namespace Mosaic::UI
         else
         {
             // Extension settings: use extension ID as stable key
-            return (std::filesystem::path(extensionName.stdString()) / settingId.stdString()).string();
+            return (std::filesystem::path(std::string(extensionName)) / std::string(settingId)).string();
         }
     }
 
@@ -1140,9 +1140,9 @@ namespace Mosaic::UI
                     for (size_t i = 0; i < setting.enumValues.getCount(); ++i)
                     {
                         if (hasLabels)
-                            displayItems.emplaceLast(setting.enumLabels[i]);
+                            displayItems.appendMake(setting.enumLabels[i]);
                         else
-                            displayItems.emplaceLast(setting.enumValues[i]);
+                            displayItems.appendMake(setting.enumValues[i]);
                     }
 
                     if (ImGui::combo(setting.name, &currentIndex, displayItems, static_cast<int>(displayItems.getCount())))
@@ -1360,7 +1360,7 @@ namespace Mosaic::UI
         textLower = StringUtilities::toLower(textLower);
         searchLower = StringUtilities::toLower(searchLower);
 
-        return textLower.findFirst(searchLower) != String::noPosition;
+        return textLower.findFirst(searchLower) != String::InvalidIndex;
     }
 
     bool SettingsView::categoryMatchesSearch(String const& categoryId) const
@@ -2454,7 +2454,7 @@ void SettingsView::renderKitMergedMode(String const& kitName, Vector<std::pair<S
             // Add all settings from this category
             for (auto const& setting : category.settings)
             {
-                merged.settings.emplaceLast(extensionName, setting);
+                merged.settings.appendMake(extensionName, setting);
             }
         }
     }
@@ -2656,7 +2656,7 @@ bool SettingsView::renderMergedKitSettings(String const& mergedCategoryId)
 {
     // Parse kit name and category name from mergedCategoryId (format: "KitName_CategoryName")
     size_t underscorePos = mergedCategoryId.findFirstOf('_');
-    if (underscorePos == String::noPosition)
+    if (underscorePos == String::InvalidIndex)
     {
         return false;
     }

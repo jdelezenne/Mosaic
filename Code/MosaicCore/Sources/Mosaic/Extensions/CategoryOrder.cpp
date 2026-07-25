@@ -25,7 +25,7 @@ namespace Mosaic
         auto it = s_coreOrders.find(categoryId);
         if (it == s_coreOrders.end())
         {
-            return std::nullopt;  // Not a core category
+            return nilOption;  // Not a core category
         }
 
         return it->second;
@@ -44,7 +44,7 @@ namespace Mosaic
         {
             if (pair.second == categoryId)
             {
-                dependents.pushBack(pair.first);
+                dependents.append(pair.first);
             }
         }
 
@@ -63,11 +63,11 @@ namespace Mosaic
         {
             if (isExtensionCategory(categoryId))
             {
-                extensionCategories.pushBack(categoryId);
+                extensionCategories.append(categoryId);
             }
             else
             {
-                coreCategories.pushBack(categoryId);
+                coreCategories.append(categoryId);
             }
         }
 
@@ -142,7 +142,7 @@ namespace Mosaic
                 // Only add edge if both categories are in our list
                 if (inDegree.find(dependency) != inDegree.end())
                 {
-                    graph[dependency].pushBack(category);
+                    graph[dependency].append(category);
                     inDegree[category]++;
                 }
             }
@@ -157,7 +157,7 @@ namespace Mosaic
         {
             if (pair.second == 0)
             {
-                queue.pushBack(pair.first);
+                queue.append(pair.first);
             }
         }
 
@@ -168,7 +168,7 @@ namespace Mosaic
         {
             String current = queue.front();
             queue.removeAt(queue.cbegin());
-            result.pushBack(current);
+            result.append(current);
 
             // Process all categories that depend on current
             Vector<String> newlyAvailable;
@@ -178,7 +178,7 @@ namespace Mosaic
                 inDegree[dependent]--;
                 if (inDegree[dependent] == 0)
                 {
-                    newlyAvailable.pushBack(dependent);
+                    newlyAvailable.append(dependent);
                 }
             }
 
@@ -198,7 +198,7 @@ namespace Mosaic
             {
                 if (processed.find(category) == processed.end())
                 {
-                    remaining.pushBack(category);
+                    remaining.append(category);
                 }
             }
 

@@ -58,7 +58,7 @@ namespace Mosaic
 
     json::json_pointer SettingsService::toPointer(String const& path)
     {
-        return json::json_pointer(sanitizePath(path).stdString());
+        return json::json_pointer(std::string(sanitizePath(path)));
     }
 
     json* SettingsService::find(json::json_pointer const& pointerPath)
@@ -89,7 +89,7 @@ namespace Mosaic
             return false;
         }
 
-        std::ifstream in(target.stdString());
+        std::ifstream in{std::string(target)};
         if (!in.is_open())
         {
             root = json::object();
@@ -176,7 +176,7 @@ namespace Mosaic
         // Ensure directory exists
         FileUtilities::ensureParentDirectory(Mosaic::Path(target));
 
-        std::ofstream out(target.stdString());
+        std::ofstream out{std::string(target)};
         if (!out.is_open())
         {
             return false;
@@ -239,21 +239,21 @@ namespace Mosaic
     void SettingsService::removeRecursive(String const& pointerStr)
     {
         // Find the last '/' to separate parent from key
-        auto const lastSlash = pointerStr.lastIndexOf('/');
-        if (lastSlash.hasValue() && lastSlash.getValue() > 0)
+        auto const lastSlash = pointerStr.findLast('/');
+        if (lastSlash != String::InvalidIndex && lastSlash > 0)
         {
             // Split into parent path and key
-            String parentPath = pointerStr.substring(0, lastSlash.getValue());
-            String key = pointerStr.substring(lastSlash.getValue() + 1);
+            String parentPath = pointerStr.substring(0, lastSlash);
+            String key = pointerStr.substring(lastSlash + 1);
 
             // Navigate to parent object and erase the key
-            json::json_pointer parentPointer(parentPath.stdString());
+            json::json_pointer parentPointer{std::string(parentPath)};
             if (root.contains(parentPointer))
             {
                 json& parentObj = root.at(parentPointer);
                 if (parentObj.is_object())
                 {
-                    parentObj.erase(key.stdString());
+                    parentObj.erase(std::string(key));
 
                     // If parent object is now empty, recursively remove it too
                     if (parentObj.empty())
@@ -269,7 +269,7 @@ namespace Mosaic
             String key = pointerStr.substring(1);  // Remove leading '/'
             if (root.is_object())
             {
-                root.erase(key.stdString());
+                root.erase(std::string(key));
             }
         }
     }

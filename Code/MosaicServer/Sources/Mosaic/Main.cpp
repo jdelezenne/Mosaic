@@ -2,7 +2,7 @@
 #include "Mosaic/Core/FileLogTarget.hpp"
 #include "Mosaic/Core/Logging.hpp"
 #include "Mosaic/Core/Pointers.hpp"
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Platform/SystemService.hpp"
 #include "Mosaic/Server/ServerConfig.hpp"
 #include "Mosaic/Server/ServerCore.hpp"
@@ -221,7 +221,7 @@ bool resetServerData(String const& configPath)
         return false;
     }
 
-    Path dataPath(dataRoot.stdString());
+    Path dataPath{std::string(dataRoot)};
     if (isPathRootDirectory(dataPath))
     {
         std::cerr << "Refusing to delete root directory: " << dataRoot << "\n";

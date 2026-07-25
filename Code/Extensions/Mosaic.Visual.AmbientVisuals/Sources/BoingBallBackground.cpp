@@ -533,13 +533,13 @@ namespace Mosaic
                 // Horizontal lines
                 float h0[3] = {-GridSize * GridSpacing, 0.0f, pos};
                 float h1[3] = {GridSize * GridSpacing, 0.0f, pos};
-                gridVertices.append(std::begin(h0), std::end(h0));
-                gridVertices.append(std::begin(h1), std::end(h1));
+                gridVertices.append(Ark::Collections::Slice<float>(h0, 3));
+                gridVertices.append(Ark::Collections::Slice<float>(h1, 3));
                 // Vertical lines
                 float v0[3] = {pos, 0.0f, -GridSize * GridSpacing};
                 float v1[3] = {pos, 0.0f, GridSize * GridSpacing};
-                gridVertices.append(std::begin(v0), std::end(v0));
-                gridVertices.append(std::begin(v1), std::end(v1));
+                gridVertices.append(Ark::Collections::Slice<float>(v0, 3));
+                gridVertices.append(Ark::Collections::Slice<float>(v1, 3));
             }
             gridVertexCount = gridVertices.getCount() / 3;
 
@@ -561,7 +561,7 @@ namespace Mosaic
             // Center vertex
             {
                 float c[3] = {0.0f, 0.01f, 0.0f};
-                shadowVertices.append(std::begin(c), std::end(c));
+                shadowVertices.append(Ark::Collections::Slice<float>(c, 3));
             }
 
             // Circle vertices
@@ -571,7 +571,7 @@ namespace Mosaic
                 float x = shadowRadius * std::cos(angle);
                 float z = shadowRadius * std::sin(angle);
                 float p[3] = {x, 0.01f, z};
-                shadowVertices.append(std::begin(p), std::end(p));
+                shadowVertices.append(Ark::Collections::Slice<float>(p, 3));
             }
 
             glBindVertexArray(shadowVao);

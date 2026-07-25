@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Network/HttpClient.hpp"
 #include "Mosaic/UI/DropdownSearchBox.hpp"
 #include "Mosaic/UI/ToolView.hpp"

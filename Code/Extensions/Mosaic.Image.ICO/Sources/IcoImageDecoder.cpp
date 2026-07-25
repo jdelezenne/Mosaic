@@ -4,7 +4,7 @@
 #include "IcoImageDetector.hpp"
 
 #include "Mosaic/Builtins/Data/Image.hpp"
-#include "Ark/Core/ByteOrder.hpp"
+#include "Ark/Collections/ByteOrder.hpp"
 
 #include <algorithm>
 
@@ -110,7 +110,8 @@ namespace Mosaic
             entries.append(d);
         }
 
-        uint16 const entriesType = Ark::ByteSwap::loadUInt16LE(&file[2]);
+        Ark::Collections::Slice<uint8 const> const fileBytes(file.asPointer(), file.getCount());
+        uint16 const entriesType = Ark::ByteSwap::loadUInt16LE(fileBytes.subslice(2));
         bool const isCursor = (entriesType == 2);
 
         Vector<Data::ImageBuffer> parsedImages;
@@ -137,7 +138,9 @@ namespace Mosaic
                 continue;
             }
 
-            uint32 const headerSize = Ark::ByteSwap::loadUInt32LE(entryData + 0);
+            Ark::Collections::Slice<uint8 const> const entryBytes(entryData, entrySize);
+
+            uint32 const headerSize = Ark::ByteSwap::loadUInt32LE(entryBytes.subslice(0));
 
             constexpr uint32 coreHeaderSize = 12u;
             constexpr uint32 infoHeaderSize = 40u;
@@ -167,12 +170,12 @@ namespace Mosaic
 
             if (headerSize == coreHeaderSize)
             {
-                uint16 w = Ark::ByteSwap::loadUInt16LE(entryData + 4);
-                uint16 h = Ark::ByteSwap::loadUInt16LE(entryData + 6);
+                uint16 w = Ark::ByteSwap::loadUInt16LE(entryBytes.subslice(4));
+                uint16 h = Ark::ByteSwap::loadUInt16LE(entryBytes.subslice(6));
                 biWidth = static_cast<int32>(w);
                 biHeight = static_cast<int32>(h);
-                biPlanes = Ark::ByteSwap::loadUInt16LE(entryData + 8);
-                biBitCount = Ark::ByteSwap::loadUInt16LE(entryData + 10);
+                biPlanes = Ark::ByteSwap::loadUInt16LE(entryBytes.subslice(8));
+                biBitCount = Ark::ByteSwap::loadUInt16LE(entryBytes.subslice(10));
                 biCompression = compressionRgb;
                 biImageSize = 0;
                 biColorsUsed = 0;
@@ -184,23 +187,23 @@ namespace Mosaic
                 headerSize == infoHeaderV4Size ||
                 headerSize == infoHeaderV5Size)
             {
-                biWidth = static_cast<int32>(Ark::ByteSwap::loadUInt32LE(entryData + 4));
-                biHeight = static_cast<int32>(Ark::ByteSwap::loadUInt32LE(entryData + 8));
-                biPlanes = Ark::ByteSwap::loadUInt16LE(entryData + 12);
-                biBitCount = Ark::ByteSwap::loadUInt16LE(entryData + 14);
-                biCompression = Ark::ByteSwap::loadUInt32LE(entryData + 16);
-                biImageSize = Ark::ByteSwap::loadUInt32LE(entryData + 20);
-                biColorsUsed = Ark::ByteSwap::loadUInt32LE(entryData + 32);
+                biWidth = static_cast<int32>(Ark::ByteSwap::loadUInt32LE(entryBytes.subslice(4)));
+                biHeight = static_cast<int32>(Ark::ByteSwap::loadUInt32LE(entryBytes.subslice(8)));
+                biPlanes = Ark::ByteSwap::loadUInt16LE(entryBytes.subslice(12));
+                biBitCount = Ark::ByteSwap::loadUInt16LE(entryBytes.subslice(14));
+                biCompression = Ark::ByteSwap::loadUInt32LE(entryBytes.subslice(16));
+                biImageSize = Ark::ByteSwap::loadUInt32LE(entryBytes.subslice(20));
+                biColorsUsed = Ark::ByteSwap::loadUInt32LE(entryBytes.subslice(32));
 
                 if (headerSize >= 52u)
                 {
-                    redMask = Ark::ByteSwap::loadUInt32LE(entryData + 40);
-                    greenMask = Ark::ByteSwap::loadUInt32LE(entryData + 44);
-                    blueMask = Ark::ByteSwap::loadUInt32LE(entryData + 48);
+                    redMask = Ark::ByteSwap::loadUInt32LE(entryBytes.subslice(40));
+                    greenMask = Ark::ByteSwap::loadUInt32LE(entryBytes.subslice(44));
+                    blueMask = Ark::ByteSwap::loadUInt32LE(entryBytes.subslice(48));
 
                     if (headerSize >= 56u)
                     {
-                        alphaMask = Ark::ByteSwap::loadUInt32LE(entryData + 52);
+                        alphaMask = Ark::ByteSwap::loadUInt32LE(entryBytes.subslice(52));
                     }
                 }
             }
@@ -236,13 +239,13 @@ namespace Mosaic
                 paletteOffset += masksSize;
                 if (biBitCount == 32)
                 {
-                    redMask = Ark::ByteSwap::loadUInt32LE(entryData + 40);
-                    greenMask = Ark::ByteSwap::loadUInt32LE(entryData + 44);
-                    blueMask = Ark::ByteSwap::loadUInt32LE(entryData + 48);
+                    redMask = Ark::ByteSwap::loadUInt32LE(entryBytes.subslice(40));
+                    greenMask = Ark::ByteSwap::loadUInt32LE(entryBytes.subslice(44));
+                    blueMask = Ark::ByteSwap::loadUInt32LE(entryBytes.subslice(48));
 
                     if (headerSizeU + 16u <= entrySize)
                     {
-                        alphaMask = Ark::ByteSwap::loadUInt32LE(entryData + 52);
+                        alphaMask = Ark::ByteSwap::loadUInt32LE(entryBytes.subslice(52));
                     }
                 }
             }
@@ -263,7 +266,7 @@ namespace Mosaic
 
             bool const bottomUp = true;
 
-            Mosaic::Bmp::BmpDibResult dib = Mosaic::Bmp::decodeBmpDib(entryData, entrySize, Mosaic::Optional<uint32>{colorHeight});
+            Mosaic::Bmp::BmpDibResult dib = Mosaic::Bmp::decodeBmpDib(entryData, entrySize, Ark::Option<uint32>{colorHeight});
             if (dib.success)
             {
                 Data::ImageBuffer out = std::move(dib.image);
@@ -377,7 +380,7 @@ namespace Mosaic
 
                 if (isCursor)
                 {
-                    hotspots.emplaceLast(entry.hotspotX, entry.hotspotY);
+                    hotspots.appendMake(entry.hotspotX, entry.hotspotY);
                 }
                 continue;
             }
@@ -391,7 +394,7 @@ namespace Mosaic
             return Data::DecoderError::InvalidData;
         }
 
-        image = makeUnique<Data::Image>();
+        image = Mosaic::makeUnique<Data::Image>();
         image->frames.reserve(parsedImages.getCount());
 
         for (usize i = 0; i < parsedImages.getCount(); ++i)
@@ -404,7 +407,7 @@ namespace Mosaic
                 Data::Hotspot hs;
                 hs.x = hotspots[i].first;
                 hs.y = hotspots[i].second;
-                imageFrame.hotspot = Mosaic::Optional<Data::Hotspot>{hs};
+                imageFrame.hotspot = Ark::Option<Data::Hotspot>{hs};
             }
 
             image->frames.append(std::move(imageFrame));

@@ -466,7 +466,7 @@ namespace Mosaic
                     ch.userId = item.value("broadcaster_id", "");
                     ch.displayName = item.value("broadcaster_name", "");
                     ch.login = item.value("broadcaster_login", "");
-                    result.emplaceLast(std::move(ch));
+                    result.appendMake(std::move(ch));
                 }
             }
         }
@@ -577,7 +577,7 @@ namespace Mosaic
                     tg.id = g.value("id", "");
                     tg.name = g.value("name", "");
                     tg.boxArtUrl = g.value("box_art_url", "");
-                    result.emplaceLast(std::move(tg));
+                    result.appendMake(std::move(tg));
                 }
             }
         }
@@ -681,17 +681,17 @@ namespace Mosaic
                     {
                         for (auto const& t : s["tags"])
                         {
-                            ts.tags.emplaceLast(t.get<String>());
+                            ts.tags.appendMake(t.get<String>());
                         }
                     }
                     else if (s.contains("tag_ids") && s["tag_ids"].is_array())
                     {
                         for (auto const& tid : s["tag_ids"])
                         {
-                            tagIdsToResolve.emplaceLast(tid.get<String>());
+                            tagIdsToResolve.appendMake(tid.get<String>());
                         }
                     }
-                    result.emplaceLast(std::move(ts));
+                    result.appendMake(std::move(ts));
                 }
 
                 // Resolve tag_ids to names if needed
@@ -864,13 +864,13 @@ namespace Mosaic
             resp = tryWith(clientId, "Bearer");
         }
 
-        if (resp.statusCode == 400 && resp.body.findFirst("Client-ID") != String::noPosition)
+        if (resp.statusCode == 400 && resp.body.findFirst("Client-ID") != String::InvalidIndex)
         {
             MOSAIC_LOG_WARNING("Twitch", "GQL 400 invalid Client-ID; retrying with no auth");
             resp = tryWith(clientId, "");
         }
 
-        if ((resp.statusCode == 400 && resp.body.findFirst("Client-ID") != String::noPosition) || resp.statusCode == 401)
+        if ((resp.statusCode == 400 && resp.body.findFirst("Client-ID") != String::InvalidIndex) || resp.statusCode == 401)
         {
             MOSAIC_LOG_WARNING("Twitch", "Retrying with fallback web Client-Id and no auth");
             resp = tryWith(fallbackCid, "");

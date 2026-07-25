@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Services/NotificationService.hpp"
 #include "Mosaic/UI/Common.hpp"
 #include "Mosaic/Core/Deque.hpp"

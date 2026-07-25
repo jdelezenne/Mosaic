@@ -91,7 +91,7 @@ namespace Mosaic::Console
         content.resize(static_cast<usize>(length));
         if (length > 0)
         {
-            stream.read(content.asMutablePointer(), content.getCount());
+            stream.read(content.asPointer(), content.getCount());
         }
 
         StringReader reader(content);
@@ -385,7 +385,7 @@ namespace Mosaic::Console
                             if (!filter.isEmpty())
                             {
                                 String lower = Mosaic::StringUtilities::toLower(p);
-                                if (lower.findFirstOf(filter) == String::noPosition)
+                                if (lower.findFirstOf(filter) == String::InvalidIndex)
                                 {
                                     continue;
                                 }
@@ -482,7 +482,7 @@ namespace Mosaic::Console
             if (!filter.isEmpty())
             {
                 String lower = Mosaic::StringUtilities::toLower(name);
-                if (lower.findFirstOf(filter) == String::noPosition)
+                if (lower.findFirstOf(filter) == String::InvalidIndex)
                 {
                     continue;
                 }
@@ -531,7 +531,7 @@ namespace Mosaic::Console
         {
             try
             {
-                if (value.findFirstOf('.') != String::noPosition || value.findFirstOf('e') != String::noPosition || value.findFirstOf('E') != String::noPosition)
+                if (value.findFirstOf('.') != String::InvalidIndex || value.findFirstOf('e') != String::InvalidIndex || value.findFirstOf('E') != String::InvalidIndex)
                 {
                     auto parsed = StringUtilities::tryParseFloat(value);
 
@@ -623,7 +623,7 @@ namespace Mosaic::Console
         int count = 0;
         for (auto const& k : keys)
         {
-            if (!filter.isEmpty() && Mosaic::StringUtilities::toLower(k).findFirstOf(filter) == String::noPosition)
+            if (!filter.isEmpty() && Mosaic::StringUtilities::toLower(k).findFirstOf(filter) == String::InvalidIndex)
                 continue;
             count++;
             out.append("  ");
@@ -768,7 +768,7 @@ namespace Mosaic::Console
                 String lowerId = Mosaic::StringUtilities::toLower(c->id);
                 String lowerTitle = Mosaic::StringUtilities::toLower(c->title);
                 String lowerCat = Mosaic::StringUtilities::toLower(c->category);
-                if (lowerId.findFirstOf(filter) == String::noPosition && lowerTitle.findFirstOf(filter) == String::noPosition && lowerCat.findFirstOf(filter) == String::noPosition)
+                if (lowerId.findFirstOf(filter) == String::InvalidIndex && lowerTitle.findFirstOf(filter) == String::InvalidIndex && lowerCat.findFirstOf(filter) == String::InvalidIndex)
                     continue;
             }
             out.append("  ");
@@ -893,7 +893,7 @@ namespace Mosaic::Console
         }
 
         String suffix = defaultNo ? "[y/N] " : "[Y/n] ";
-        std::cout << prompt.stdString() << " " << suffix.stdString();
+        std::cout << std::string(prompt) << " " << std::string(suffix);
         std::cout.flush();
 
         String line;
@@ -1141,7 +1141,7 @@ namespace Mosaic::Console
                 String value;
                 usize equalPos = token.findFirstOf('=');
 
-                if (equalPos != String::noPosition)
+                if (equalPos != String::InvalidIndex)
                 {
                     name = token.substring(2, equalPos - 2);
                     value = token.substring(equalPos + 1);
@@ -1396,7 +1396,7 @@ namespace Mosaic::Console
     {
         String trimmed = Mosaic::StringUtilities::trim(input);
         size_t spacePos = trimmed.findFirstOf(' ');
-        if (spacePos == String::noPosition)
+        if (spacePos == String::InvalidIndex)
         {
             return {trimmed, ""};
         }
@@ -1425,7 +1425,7 @@ namespace Mosaic::Console
         }
 
         size_t spacePos = trimmed.findFirstOf(' ');
-        String firstWord = (spacePos != String::noPosition) ? trimmed.substring(0, spacePos) : trimmed;
+        String firstWord = (spacePos != String::InvalidIndex) ? String(trimmed.substring(0, spacePos)) : String(trimmed);
 
         if (firstWord.isEmpty() || ((std::isalpha(static_cast<unsigned char>(firstWord[0])) == 0) && firstWord[0] != '_'))
         {
@@ -1513,7 +1513,7 @@ namespace Mosaic::Console
                 {
                     size_t closePos = arg.findFirstOf('}', 2);
 
-                    if (closePos != String::noPosition)
+                    if (closePos != String::InvalidIndex)
                     {
                         varName = arg.substring(2, closePos - 2);
                     }
@@ -1536,7 +1536,7 @@ namespace Mosaic::Console
                 String expandedArg = arg;
                 size_t pos = 0;
 
-                while ((pos = expandedArg.findFirstOf('$', pos)) != String::noPosition)
+                while ((pos = expandedArg.findFirstOf('$', pos)) != String::InvalidIndex)
                 {
                     String varName;
                     size_t startPos = pos + 1;
@@ -1545,7 +1545,7 @@ namespace Mosaic::Console
                     if ((startPos < expandedArg.getCount()) && (expandedArg[startPos] == '{'))
                     {
                         size_t closePos = expandedArg.findFirstOf('}', startPos + 1);
-                        if (closePos != String::noPosition)
+                        if (closePos != String::InvalidIndex)
                         {
                             varName = expandedArg.substring(startPos + 1, closePos - startPos - 1);
                             endPos = closePos + 1;

@@ -43,13 +43,9 @@ elseif(APPLE)
 endif()
 
 set(sources
-    Sources/Mosaic/Core/String.cpp
-    Sources/Mosaic/Core/String.hpp
-    Sources/Mosaic/Core/StringView.hpp
-    Sources/Mosaic/Core/Vector.hpp
+    Sources/Mosaic/Core/Foundation.hpp
     Sources/Mosaic/Core/Deque.hpp
     Sources/Mosaic/Core/Queue.hpp
-    Sources/Mosaic/Core/Result.hpp
     Sources/Mosaic/Core/HashSet.hpp
     Sources/Mosaic/Core/HashMap.hpp
 
@@ -284,6 +280,8 @@ target_link_libraries(
     PUBLIC
         ${platform_libraries}
         Ark::Core
+        Ark::Memory
+        Ark::Collections
         Ark::Strings
         Ark::System
         Ark::Compression

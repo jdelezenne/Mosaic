@@ -141,7 +141,7 @@ namespace Mosaic::Server
                     if (pathSeg[j] == '%' && j + 2 < pathSeg.getCount())
                     {
                         int value = 0;
-                        std::istringstream hexStream(pathSeg.substring(j + 1, 2).stdString());
+                        std::istringstream hexStream{std::string(pathSeg.substring(j + 1, 2))};
                         if (hexStream >> std::hex >> value)
                         {
                             decoded += static_cast<char>(value);
@@ -225,7 +225,7 @@ namespace Mosaic::Server
         // Start worker threads
         for (int i = 0; i < threadCount; ++i)
         {
-            workerThreads.emplaceLast(
+            workerThreads.appendMake(
                 [this]()
                 {
                     workerLoop();
@@ -392,7 +392,7 @@ namespace Mosaic::Server
         HttpRequest request;
         request.remoteAddr = remoteAddr;
 
-        std::istringstream stream(requestData.stdString());
+        std::istringstream stream{std::string(requestData)};
         std::string line;
 
         // Parse request line
@@ -458,7 +458,7 @@ namespace Mosaic::Server
             {
                 if (!line.isEmpty() && line.back() == '\r')
                 {
-                    line.popLast(); // Remove \r
+                    line.removeLast(); // Remove \r
                 }
 
                 if (line.isEmpty())
@@ -477,7 +477,7 @@ namespace Mosaic::Server
         }
 
         // Parse request line and headers
-        std::istringstream stream(headerData.stdString());
+        std::istringstream stream{std::string(headerData)};
         std::string firstLine;
 
         if (std::getline(stream, firstLine))
@@ -629,7 +629,7 @@ namespace Mosaic::Server
         for (const auto& line : headerLines)
         {
             size_t colonPos = line.findFirstOf(':');
-            if (colonPos != String::noPosition)
+            if (colonPos != String::InvalidIndex)
             {
                 String name = line.substring(0, colonPos);
                 String value = line.substring(colonPos + 1);
@@ -648,13 +648,13 @@ namespace Mosaic::Server
     {
         SortedMap<String, String> parameters;
 
-        std::istringstream stream(query.stdString());
+        std::istringstream stream{std::string(query)};
         std::string pair;
 
         while (std::getline(stream, pair, '&'))
         {
             size_t eqPos = pair.find_first_of('=');
-            if (eqPos != String::noPosition)
+            if (eqPos != String::InvalidIndex)
             {
                 String key = urlDecode(pair.substr(0, eqPos));
                 String value = urlDecode(pair.substr(eqPos + 1));
@@ -675,7 +675,7 @@ namespace Mosaic::Server
             if (encoded[i] == '%' && i + 2 < encoded.getCount())
             {
                 int value;
-                std::istringstream hexStream(encoded.substring(i + 1, 2).stdString());
+                std::istringstream hexStream{std::string(encoded.substring(i + 1, 2))};
                 if (hexStream >> std::hex >> value)
                 {
                     decoded += static_cast<char>(value);

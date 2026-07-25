@@ -137,7 +137,7 @@ namespace Mosaic::Server
             acc.append(buf, n);
             // Process complete lines terminated by CRLF
             size_t pos;
-            while ((pos = acc.findFirst("\r\n")) != String::noPosition)
+            while ((pos = acc.findFirst("\r\n")) != String::InvalidIndex)
             {
                 String line = acc.substring(0, pos + 2);  // includes CRLF
                 acc.removeRange(0, pos + 2);

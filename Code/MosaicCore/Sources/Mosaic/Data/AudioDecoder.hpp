@@ -2,7 +2,7 @@
 
 #include "Mosaic/Builtins/Data/Audio.hpp"
 #include "Mosaic/Core/Pointers.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Data/Decoder.hpp"
 
 namespace Mosaic::Data

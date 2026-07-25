@@ -289,7 +289,7 @@ namespace Mosaic
                 {
                     String n = Mosaic::StringUtilities::toLower(processes[i].name);
 
-                    if (n.findFirst(q) == String::noPosition)
+                    if (n.findFirst(q) == String::InvalidIndex)
                     {
                         continue;
                     }

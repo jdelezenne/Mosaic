@@ -12,7 +12,7 @@ namespace Mosaic::UI::Layout
     inline StringView getLabelText(StringView label)
     {
         usize position = label.findFirst("##");
-        if (position != StringView::noPosition)
+        if (position != StringView::InvalidIndex)
         {
             return label.substring(0, position);
         }

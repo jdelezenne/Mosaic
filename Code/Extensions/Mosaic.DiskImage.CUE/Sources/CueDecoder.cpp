@@ -59,7 +59,7 @@ namespace Mosaic
             String directory;
             {
                 size_t slash = cueOrImagePath.findLastOf('/');
-                if (slash != String::noPosition)
+                if (slash != String::InvalidIndex)
                 {
                     directory = cueOrImagePath.substring(0, slash + 1);
                 }
@@ -74,14 +74,14 @@ namespace Mosaic
             while (pos < text.getCount())
             {
                 size_t lineEnd = text.findFirstOf('\n', pos);
-                if (lineEnd == String::noPosition)
+                if (lineEnd == String::InvalidIndex)
                     lineEnd = text.getCount();
                 String line = text.substring(pos, lineEnd - pos);
                 pos = lineEnd + 1;
                 // Trim CR
                 if (!line.isEmpty() && line.back() == '\r')
                 {
-                    line.popLast();
+                    line.removeLast();
                 }
                 // FILE "name" BINARY
                 if (line.findLast("FILE", 0) == 0)
@@ -89,7 +89,7 @@ namespace Mosaic
                     size_t q1 = line.findFirstOf('"');
                     size_t q2 = line.findFirstOf('"', q1 + 1);
 
-                    if (q1 != String::noPosition && q2 != String::noPosition && q2 > q1)
+                    if (q1 != String::InvalidIndex && q2 != String::InvalidIndex && q2 > q1)
                     {
                         currentFile = directory + line.substring(q1 + 1, q2 - q1 - 1);
                         currentLba = 0;
@@ -100,7 +100,7 @@ namespace Mosaic
                 {
                     ++trackNumber;
 
-                    if (line.findFirst("MODE1/2048") != String::noPosition)
+                    if (line.findFirst("MODE1/2048") != String::InvalidIndex)
                     {
                         resolvedImagePath = currentFile.isEmpty() ? cueOrImagePath : currentFile;
                         dataSectorSize = 2048;

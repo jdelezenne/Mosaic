@@ -81,7 +81,7 @@ namespace Mosaic
         }
 
         // Add new entry
-        history.emplaceLast(viewId);
+        history.appendMake(viewId);
         currentIndex = history.getCount() - 1;
         hasValidHistory = true;
     }

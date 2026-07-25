@@ -2,8 +2,7 @@
 
 #include "Mosaic/Core/LogTarget.hpp"
 #include "Mosaic/Core/Singleton.hpp"
-#include "Mosaic/Core/String.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 #include <format>
 #include <mutex>

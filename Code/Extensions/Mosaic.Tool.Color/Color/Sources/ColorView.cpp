@@ -7,7 +7,7 @@
 #include "Mosaic/UI/ImageUtilities.hpp"
 #include "Mosaic/UI/ToolBarLayout.hpp"
 
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 namespace Mosaic
 {

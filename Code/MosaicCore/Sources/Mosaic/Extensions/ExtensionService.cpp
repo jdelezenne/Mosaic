@@ -1052,7 +1052,7 @@ namespace Mosaic
             return makeError<std::monostate>(LoadExtensionError::Failed);
         }
 
-        return Result<std::monostate, LoadExtensionError>::success(std::monostate{});
+        return Result<std::monostate, LoadExtensionError>(std::monostate{});
     }
 
     void ExtensionService::loadDeclaredStaticModules()
@@ -1081,7 +1081,7 @@ namespace Mosaic
             return false;
         }
 
-        std::ifstream file(manifestPath.stdString());
+        std::ifstream file{std::string(manifestPath)};
         if (!file.is_open())
         {
             return false;
@@ -2696,7 +2696,7 @@ namespace Mosaic
 
         try
         {
-            std::ifstream file(moduleManifest.stdString());
+            std::ifstream file{std::string(moduleManifest)};
             if (!file.is_open())
             {
                 return true; // Default to include if we can't read
@@ -2789,7 +2789,7 @@ namespace Mosaic
 
             // Create filtered manifest JSON
             nlohmann::json filteredJson;
-            std::ifstream srcFile(srcManifest.stdString());
+            std::ifstream srcFile{std::string(srcManifest)};
             srcFile >> filteredJson;
 
             // Update modules array with filtered list
@@ -2802,7 +2802,7 @@ namespace Mosaic
             filteredJson["modules"] = modulesArray;
 
             // Write filtered manifest
-            std::ofstream destFile(destManifest.stdString());
+            std::ofstream destFile{std::string(destManifest)};
             destFile << filteredJson.dump(4);
             destFile.close();
 
@@ -3644,7 +3644,7 @@ namespace Mosaic
         }
 
         MOSAIC_LOG_DEBUG("Extensions", "Type {} is not registered by any module", typeId.value);
-        return std::nullopt;
+        return nilOption;
     }
 
     void ExtensionService::registerTypeForModule(TypeId typeId, String const& moduleName)
@@ -3819,7 +3819,7 @@ namespace Mosaic
 
             // First try: fuzzy match by module short name (strip common prefixes like 'lib')
             String moduleName = mod.info.name;
-            if (moduleName.firstIndex("lib") == 0)
+            if (moduleName.findFirst("lib") == 0)
             {
                 moduleName = moduleName.substring(3);
             }

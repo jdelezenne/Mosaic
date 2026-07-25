@@ -108,7 +108,7 @@ namespace Mosaic
                 {
                     for (auto const& ext : exts)
                     {
-                        filters.emplaceLast(typeName, ext);
+                        filters.appendMake(typeName, ext);
                     }
                 }
 
@@ -584,7 +584,7 @@ namespace Mosaic
                     {
                         if (*selectedIndex < 0)
                         {
-                            return std::nullopt;
+                            return nilOption;
                         }
                         return makeOptional<String>("ok");
                     }});
@@ -638,7 +638,7 @@ namespace Mosaic
                         String const sourceDir = sourceDirPath.string();
 
                         Vector<std::pair<String, String>> filters;
-                        filters.emplaceLast(StringUtilities::toUpper(selectedFormat) + " File", selectedFormat);
+                        filters.appendMake(StringUtilities::toUpper(selectedFormat) + " File", selectedFormat);
 
                         Path const fullPath = sourceDirPath / Path(defaultOutputName);
                         String outputPath = systemService->showSaveFileDialog("Save Converted File", fullPath.string(), filters);

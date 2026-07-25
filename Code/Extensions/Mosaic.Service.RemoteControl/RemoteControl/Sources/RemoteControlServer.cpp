@@ -130,7 +130,7 @@ namespace Mosaic
         if (!xfwd.isEmpty())
         {
             auto comma = xfwd.findFirstOf(',');
-            if (comma != String::noPosition)
+            if (comma != String::InvalidIndex)
             {
                 return xfwd.substring(0, comma);
             }
@@ -293,7 +293,7 @@ namespace Mosaic
         String id;
         Vector<String> args;
         {
-            std::string body = request.body.stdString();
+            std::string body = std::string(request.body);
             auto idKey = body.find("\"id\"");
             if (idKey != std::string::npos)
             {

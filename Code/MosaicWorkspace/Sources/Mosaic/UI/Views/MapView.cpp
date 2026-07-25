@@ -23,7 +23,7 @@ namespace Mosaic
     bool MapView::splitArchivePath(String const& path, String& outArchive, String& outEntry)
     {
         auto sep = path.findFirst("!/");
-        if (sep == String::noPosition)
+        if (sep == String::InvalidIndex)
             return false;
         outArchive = path.substring(0, sep);
         outEntry = path.substring(sep + 2);
@@ -67,7 +67,7 @@ namespace Mosaic
         // Expect entry of the form MAP!<NAME>::VERTEXES or ::LINEDEFS etc.
         auto dbl = entry.findFirst("::");
         String mapRoot = entry;
-        if (dbl != String::noPosition)
+        if (dbl != String::InvalidIndex)
         {
             mapRoot = entry.substring(0, dbl);
         }
@@ -127,11 +127,11 @@ namespace Mosaic
                     String t(reinterpret_cast<char const*>(&sd[off]), 8);
                     size_t z = t.findFirstOf('\0');
 
-                    if (z != String::noPosition)
+                    if (z != String::InvalidIndex)
                         t.resize(z);
                     size_t p = t.find_last_not_of(' ');
 
-                    if (p != String::noPosition)
+                    if (p != String::InvalidIndex)
                         t.resize(p + 1);
                     else
                         t.removeAll();
@@ -163,11 +163,11 @@ namespace Mosaic
                     String t(reinterpret_cast<char const*>(&sc[off]), 8);
                     size_t z = t.findFirstOf('\0');
 
-                    if (z != String::noPosition)
+                    if (z != String::InvalidIndex)
                         t.resize(z);
                     size_t p = t.find_last_not_of(' ');
 
-                    if (p != String::noPosition)
+                    if (p != String::InvalidIndex)
                         t.resize(p + 1);
                     else
                         t.removeAll();
@@ -1572,10 +1572,10 @@ namespace Mosaic
                 // Name is 8 bytes
                 String tname(reinterpret_cast<char const*>(&lump[ofs]), 8);
                 size_t z = tname.findFirstOf('\0');
-                if (z != String::noPosition)
+                if (z != String::InvalidIndex)
                     tname.resize(z);
                 size_t p = tname.find_last_not_of(' ');
-                if (p != String::noPosition)
+                if (p != String::InvalidIndex)
                     tname.resize(p + 1);
                 String upperName = toUpperCopy(tname);
                 if (upperName != key)
@@ -1601,11 +1601,11 @@ namespace Mosaic
                             String pname(reinterpret_cast<char const*>(&pnames[4 + pi * 8]), 8);
                             size_t z2 = pname.findFirstOf('\0');
 
-                            if (z2 != String::noPosition)
+                            if (z2 != String::InvalidIndex)
                                 pname.resize(z2);
                             size_t p2 = pname.find_last_not_of(' ');
 
-                            if (p2 != String::noPosition)
+                            if (p2 != String::InvalidIndex)
                                 pname.resize(p2 + 1);
                             patchNames.append(toUpperCopy(pname));
                         }

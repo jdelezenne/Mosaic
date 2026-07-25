@@ -66,7 +66,7 @@ namespace Mosaic
                         char const* c = PyBytes_AsString(bytes);
                         if (c != nullptr)
                         {
-                            argsVec.emplaceLast(c);
+                            argsVec.appendMake(c);
                         }
                         Py_DECREF(bytes);
                     }
@@ -188,7 +188,7 @@ namespace Mosaic
         {
             if (cmd != nullptr)
             {
-                result.emplaceLast(cmd->id);
+                result.appendMake(cmd->id);
             }
         }
 
@@ -223,7 +223,7 @@ namespace Mosaic
             s.typeId = td->typeId.value;
             s.isEnum = td->isEnum();
             s.isClass = td->isClass();
-            types.emplaceLast(std::move(s));
+            types.appendMake(std::move(s));
         }
 
         return types;
@@ -264,9 +264,8 @@ namespace Mosaic
         // Execute all .py files in the directory (best-effort)
         try
         {
-            for (std::filesystem::directory_iterator iter(directoryPath.stdString()), end; iter != end; ++iter)
+            for (std::filesystem::directory_entry const& entry : std::filesystem::directory_iterator(std::filesystem::path(directoryPath.asPointer())))
             {
-                std::filesystem::directory_entry const& entry = *iter;
                 if (!entry.is_regular_file())
                 {
                     continue;

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Mosaic/Compression/Ppmd.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Storage/Stream.hpp"
 
 #include <memory>

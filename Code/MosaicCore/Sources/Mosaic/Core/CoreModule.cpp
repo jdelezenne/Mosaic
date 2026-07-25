@@ -94,7 +94,7 @@ namespace Mosaic
                 },
                 .create = []()
                 {
-                    return makeUnique<TextEncoder>();
+                    return Mosaic::makeUnique<TextEncoder>();
                 },
             };
 
@@ -208,7 +208,7 @@ namespace Mosaic
                 },
             });
 
-            auto provider = makeUnique<CommandProvider>(std::move(commands));
+            auto provider = Mosaic::makeUnique<CommandProvider>(std::move(commands));
             providerService.registerProvider(this, std::move(provider));
         }
 
@@ -230,7 +230,7 @@ namespace Mosaic
                 if (!appDir.isEmpty())
                 {
                     Path path = Path(appDir) / "session.json";
-                    std::ifstream in(path.string().stdString());
+                    std::ifstream in{std::string(path.string())};
 
                     if (in.is_open())
                     {
@@ -347,7 +347,7 @@ namespace Mosaic
 
                             root["resources"] = resources;
                             FileUtilities::createDirectories(Path(appDir));
-                            std::ofstream out(path.string().stdString(), std::ios::trunc);
+                            std::ofstream out(std::string(path.string()), std::ios::trunc);
                             if (out.is_open())
                             {
                                 out << root.dump(2);
@@ -431,7 +431,7 @@ namespace Mosaic
 
                         root["resources"] = resources;
                         FileUtilities::createDirectories(Path(appDir));
-                        std::ofstream out(path.string().stdString(), std::ios::trunc);
+                        std::ofstream out(std::string(path.string()), std::ios::trunc);
 
                         if (out.is_open())
                         {

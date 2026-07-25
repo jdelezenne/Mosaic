@@ -14,10 +14,10 @@
 
 namespace Mosaic
 {
-    Mosaic::String getAttributeValue(Mosaic::AttributeCollection const& attributes, Mosaic::String const& key)
+    Ark::String getAttributeValue(Mosaic::AttributeCollection const& attributes, Ark::String const& key)
     {
         auto iter = attributes.find(key);
-        return iter != attributes.end() ? iter->second.getValue<Mosaic::String>() : Mosaic::String{};
+        return iter != attributes.end() ? iter->second.getValue<Ark::String>() : Ark::String{};
     }
 
     TypesView::TypesView()
@@ -1490,14 +1490,14 @@ namespace Mosaic
 
         if (name == "bool")
             return "$(symbol-boolean)";
-        if (name == "char" || name == "wchar_t" || name.findFirst("char") != String::noPosition)
+        if (name == "char" || name == "wchar_t" || name.findFirst("char") != String::InvalidIndex)
             return "$(symbol-text)";
         if (name == "String")
             return "$(symbol-string)";
         if (name == "int" || name == "int32_t" || name == "uint32_t" || name == "int64_t" || name == "uint64_t" || name == "float" || name == "double")
             return "$(symbol-numeric)";
         // std::function and other callable wrappers
-        if (name.findFirst("function<") != String::noPosition)
+        if (name.findFirst("function<") != String::InvalidIndex)
             return "$(symbol-function)";
         return "$(symbol-field)";
     }
@@ -1844,24 +1844,24 @@ namespace Mosaic
                         String tooltip = std::format("Attribute: {}", key);
 
                         // Try to detect value type and assign appropriate icon
-                        if (!value.getValue<Mosaic::String>().isEmpty())
+                        if (!value.getValue<Ark::String>().isEmpty())
                         {
                             // Check for boolean values
-                            if (value.getValue<Mosaic::String>() == "true" || value.getValue<Mosaic::String>() == "false")
+                            if (value.getValue<Ark::String>() == "true" || value.getValue<Ark::String>() == "false")
                             {
                                 icon = "$(symbol-boolean)";
                                 tooltip += " (boolean value)";
                             }
 
                             // Check for numeric values (int)
-                            else if (value.getValue<Mosaic::String>().allOf("0123456789-+"))
+                            else if (auto const& s = value.getValue<Ark::String>(); !s.isEmpty() && s.findFirstNotOf("0123456789-+") == String::InvalidIndex)
                             {
                                 icon = "$(symbol-numeric)";
                                 tooltip += " (integer value)";
                             }
 
                             // Check for float values
-                            else if (value.getValue<Mosaic::String>().noneOf("0123456789-+.eE") && value.getValue<Mosaic::String>().findFirstOf('.') != String::noPosition)
+                            else if (auto const& s = value.getValue<Ark::String>(); !s.isEmpty() && s.findFirstNotOf("0123456789-+.eE") == String::InvalidIndex && s.findFirstOf('.') != String::InvalidIndex)
                             {
                                 icon = "$(symbol-operator)";
                                 tooltip += " (floating point value)";
@@ -1881,7 +1881,7 @@ namespace Mosaic
                         }
 
                         ImGui::tableSetColumnIndex(1);
-                        ImGui::text(value.getValue<Mosaic::String>());
+                        ImGui::text(value.getValue<Ark::String>());
                     }
                 }
             }
@@ -2302,7 +2302,7 @@ namespace Mosaic
                         tip += "\nAttributes:";
                         for (auto const& [k, a] : row.attributes)
                         {
-                            String val = a.hasType<Mosaic::String>() ? std::format("\"{}\"", a.getValue<Mosaic::String>()) : a.getValueAsString();
+                            String val = a.hasType<Ark::String>() ? std::format("\"{}\"", a.getValue<Ark::String>()) : a.getValueAsString();
                             tip += std::format("\n  {} = {}", k, val);
                         }
                     }
@@ -2320,7 +2320,7 @@ namespace Mosaic
                         tip += "\nAttributes:";
                         for (auto const& [k, a] : row.attributes)
                         {
-                            String val = a.hasType<Mosaic::String>() ? std::format("\"{}\"", a.getValue<Mosaic::String>()) : a.getValueAsString();
+                            String val = a.hasType<Ark::String>() ? std::format("\"{}\"", a.getValue<Ark::String>()) : a.getValueAsString();
                             tip += std::format("\n  {} = {}", k, val);
                         }
                     }
@@ -2428,24 +2428,24 @@ namespace Mosaic
                       switch (sortColumn)
                       {
                           case SortColumn::Name:
-                              comparison = a.typeName.compare(b.typeName);
+                              comparison = static_cast<int>(a.typeName.compare(b.typeName));
                               break;
                           case SortColumn::Module:
-                              comparison = a.modulePath.compare(b.modulePath);
+                              comparison = static_cast<int>(a.modulePath.compare(b.modulePath));
                               break;
                           case SortColumn::TypeId:
                               comparison = (a.typeId.value < b.typeId.value) ? -1 : (a.typeId.value > b.typeId.value) ? 1
                                                                                                                       : 0;
                               break;
                           case SortColumn::Kind:
-                              comparison = a.kind.compare(b.kind);
+                              comparison = static_cast<int>(a.kind.compare(b.kind));
                               break;
                           case SortColumn::Info:
                           {
                               // Sort by type info (enum, abstract, etc.)
                               String aInfo = a.isEnum ? "Enum" : (a.isAbstract ? "Abstract" : "Class");
                               String bInfo = b.isEnum ? "Enum" : (b.isAbstract ? "Abstract" : "Class");
-                              comparison = aInfo.compare(bInfo);
+                              comparison = static_cast<int>(aInfo.compare(bInfo));
                           }
                           break;
                           case SortColumn::Size:
@@ -3636,12 +3636,12 @@ namespace Mosaic
             {
                 String enumName = typeRegistry.enumValueToString(valueTypeId, a.getValue<Mosaic::int64>());
                 size_t pos = memberTypeName.findLast("::");
-                String simpleType = (pos == String::noPosition) ? memberTypeName : memberTypeName.substring(pos + 2);
+                String simpleType = (pos == String::InvalidIndex) ? memberTypeName : String(memberTypeName.substring(pos + 2));
                 val = enumName.isEmpty() ? a.getValueAsString() : std::format("{}::{}", simpleType, enumName);
             }
-            else if (k == "Default" && a.hasType<Mosaic::String>())
+            else if (k == "Default" && a.hasType<Ark::String>())
             {
-                val = std::format("\"{}\"", a.getValue<Mosaic::String>());
+                val = std::format("\"{}\"", a.getValue<Ark::String>());
             }
             else
             {
@@ -3662,7 +3662,7 @@ namespace Mosaic
                 if (!enumName.isEmpty())
                 {
                     size_t pos = memberTypeName.findLast("::");
-                    String simpleType = (pos == String::noPosition) ? memberTypeName : memberTypeName.substring(pos + 2);
+                    String simpleType = (pos == String::InvalidIndex) ? memberTypeName : String(memberTypeName.substring(pos + 2));
                     defVal = std::format("{}::{}", simpleType, enumName);
                 }
                 else
@@ -3683,11 +3683,11 @@ namespace Mosaic
                         {
                             String lower = StringUtilities::toLower(memberTypeName);
 
-                            if (lower.findFirst("bool") != String::noPosition)
+                            if (lower.findFirst("bool") != String::InvalidIndex)
                             {
                                 defVal = "false";
                             }
-                            else if (lower.findFirst("string") != String::noPosition)
+                            else if (lower.findFirst("string") != String::InvalidIndex)
                             {
                                 defVal = "\"\"";
                             }

@@ -456,7 +456,7 @@ namespace Mosaic::Data
         }
         for (auto const& field : typeDescriptor->fields)
         {
-            auto it = j.find(field.name.stdString());
+            auto it = j.find(std::string(field.name));
             if (it == j.end())
             {
                 continue;
@@ -722,7 +722,7 @@ namespace Mosaic::Data
                 void const* fieldValue = field.getRawPtr(instance);
                 if (fieldTypeDesc != nullptr)
                 {
-                    bool isOptional = fieldTypeDesc->name.contains("Optional<") || fieldTypeDesc->qualifiedName.contains("Mosaic::Optional<") || fieldTypeDesc->qualifiedName.contains("std::optional<");
+                    bool isOptional = fieldTypeDesc->name.contains("Optional<") || fieldTypeDesc->qualifiedName.contains("Ark::Option<") || fieldTypeDesc->qualifiedName.contains("std::optional<");
 
                     if (fieldTypeDesc->isVector() && isOptional)
                     {
@@ -840,7 +840,7 @@ namespace Mosaic::Data
                 void const* propertyValue = property.getter ? property.getter(instance) : nullptr;
                 if (propertyTypeDesc != nullptr)
                 {
-                    bool isOptional = propertyTypeDesc->name.contains("Optional<") || propertyTypeDesc->qualifiedName.contains("Mosaic::Optional<") || propertyTypeDesc->qualifiedName.contains("std::optional<");
+                    bool isOptional = propertyTypeDesc->name.contains("Optional<") || propertyTypeDesc->qualifiedName.contains("Ark::Option<") || propertyTypeDesc->qualifiedName.contains("std::optional<");
 
                     if (propertyTypeDesc->isVector() && isOptional)
                     {
@@ -1018,7 +1018,7 @@ namespace Mosaic::Data
             }
 
             bool isOptional = fieldTypeDesc->name.contains("Optional<") ||
-                              fieldTypeDesc->qualifiedName.contains("Mosaic::Optional<") ||
+                              fieldTypeDesc->qualifiedName.contains("Ark::Option<") ||
                               fieldTypeDesc->qualifiedName.contains("std::optional<");
 
             if (isOptional && fieldTypeDesc->isVector() && fieldTypeDesc->getVectorSize(value) == 0)

@@ -3,14 +3,14 @@
 #include "Mosaic/Core/Deque.hpp"
 #include "Mosaic/Core/Function.hpp"
 #include "Mosaic/Core/HashMap.hpp"
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Core/TypeInfo/AttributeDescriptor.hpp"
 #include "Mosaic/Core/TypeInfo/FieldDescriptor.hpp"
 #include "Mosaic/Core/TypeInfo/PropertyDescriptor.hpp"
 #include "Mosaic/Core/TypeInfo/TypeId.hpp"
 #include "Mosaic/Core/TypeInfo/TypeTraits.hpp"
 #include "Mosaic/Core/Types.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 #include <atomic>
 
@@ -140,7 +140,7 @@ namespace Mosaic
         void addField(FieldDescriptor field)
         {
             String const& fieldName = field.name;
-            fields.emplaceLast(std::move(field));
+            fields.appendMake(std::move(field));
             fieldsByName[fieldName] = &fields.back();
         }
 
@@ -148,7 +148,7 @@ namespace Mosaic
         void addProperty(PropertyDescriptor property)
         {
             String const& propertyName = property.name;
-            properties.emplaceLast(std::move(property));
+            properties.appendMake(std::move(property));
             propertiesByName[propertyName] = &properties.back();
         }
 

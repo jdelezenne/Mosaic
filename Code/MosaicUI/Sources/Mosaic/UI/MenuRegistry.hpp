@@ -1,9 +1,9 @@
 #pragma once
 
 #include "Mosaic/Commands/CommandArguments.hpp"
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Core/TypeInfo/TypeInfo.hpp"  // IWYU pragma: keep
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 #include <functional>
 

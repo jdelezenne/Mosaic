@@ -30,7 +30,7 @@ namespace Mosaic
             return Data::DecoderError::InvalidData;
         }
 
-        image = makeUnique<Data::Image>();
+        image = Mosaic::makeUnique<Data::Image>();
 
         Data::ImageFrame frame;
         frame.image.width = width;

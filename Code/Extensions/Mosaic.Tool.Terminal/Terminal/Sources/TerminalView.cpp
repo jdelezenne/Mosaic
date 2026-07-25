@@ -168,7 +168,7 @@ namespace Mosaic
         processAnsiSequences(processedText);
 
         // Split multi-line text
-        std::istringstream stream(processedText.stdString());
+        std::istringstream stream{std::string(processedText)};
         std::string sline;
 
         while (std::getline(stream, sline))
@@ -185,14 +185,14 @@ namespace Mosaic
                 // Skip lines that look like shell prompts (contain @ and end with $ or %)
                 (trimmed.getCount() < 100 && trimmed.getCount() > 5 &&
                  (trimmed.back() == '$' || trimmed.back() == '%') &&
-                 trimmed.firstIndexOf('@').hasValue()) ||
+                 trimmed.findFirst('@') != String::InvalidIndex) ||
                 // Skip single character lines that might be echo artifacts
                 (trimmed.getCount() == 1 && std::isalnum(trimmed[0])))
             {
                 continue;
             }
 
-            outputLines.pushBack({line, false, isError});
+            outputLines.append({line, false, isError});
         }
 
         limitOutputLines();
@@ -201,7 +201,7 @@ namespace Mosaic
 
     void TerminalView::addInputLine(String const& text)
     {
-        outputLines.pushBack({text, true, false});
+        outputLines.append({text, true, false});
         limitOutputLines();
         scrollToBottom = true;
     }
@@ -217,8 +217,8 @@ namespace Mosaic
 
             // If after processing ANSI sequences we have very little or no content,
             // and the original data had clear-screen sequences, clear our output
-            if (data.firstIndex("\x1b[2J").hasValue() ||               // Clear entire screen
-                data.firstIndex("\x1b[H").hasValue() ||                // Move cursor to home
+            if (data.findFirst("\x1b[2J") != String::InvalidIndex ||               // Clear entire screen
+                data.findFirst("\x1b[H") != String::InvalidIndex ||                // Move cursor to home
                 (data.getCount() > 5 && processedData.getCount() < 3)) // Mostly escape sequences
             {
                 // This looks like a clear screen command, so clear our output buffer
@@ -251,7 +251,7 @@ namespace Mosaic
             return;
         }
 
-        commandHistory.pushBack(command);
+        commandHistory.append(command);
 
         // Limit history size
         while (commandHistory.getCount() > maxHistorySize)
@@ -482,20 +482,20 @@ namespace Mosaic
             // CSI sequences: ESC [ followed by parameters and final character
             // Covers most terminal control sequences including bracketed paste mode
             std::regex csiRegex(R"(\x1b\[[0-9;?=]*[A-Za-z])");
-            text = std::regex_replace(text.stdString(), csiRegex, "").c_str();
+            text = std::regex_replace(std::string(text), csiRegex, "").c_str();
 
             // OSC sequences: ESC ] followed by text terminated by BEL or ST
             std::regex oscRegex(R"(\x1b\].*?(\x07|\x1b\\))");
-            text = std::regex_replace(text.stdString(), oscRegex, "").c_str();
+            text = std::regex_replace(std::string(text), oscRegex, "").c_str();
 
             // Simple escape sequences: ESC followed by single character
             std::regex simpleEscRegex(R"(\x1b[A-Za-z])");
-            text = std::regex_replace(text.stdString(), simpleEscRegex, "").c_str();
+            text = std::regex_replace(std::string(text), simpleEscRegex, "").c_str();
 
             // Only remove specific unwanted control characters, preserve \n and \r
             // Remove: NUL, BEL, BS, VT, FF, SO, SI, DLE, DC1-4, NAK, SYN, ETB, CAN, EM, SUB, ESC, FS, GS, RS, US, DEL
             std::regex controlRegex(R"([\x00\x07\x08\x0b\x0c\x0e-\x1f\x7f])");
-            text = std::regex_replace(text.stdString(), controlRegex, "").c_str();
+            text = std::regex_replace(std::string(text), controlRegex, "").c_str();
         }
         catch (...)
         {
@@ -503,10 +503,10 @@ namespace Mosaic
             size_t pos = 0;
             while (true)
             {
-                auto found = text.firstIndexOf('\x1b', pos);
-                if (!found.hasValue())
+                auto found = text.findFirst('\x1b', pos);
+                if (found == String::InvalidIndex)
                     break;
-                size_t end = found.getValue() + 1;
+                size_t end = found + 1;
                 if (end < text.getCount() && text[end] == '[')
                 {
                     // Find end of CSI sequence
@@ -527,7 +527,7 @@ namespace Mosaic
                     // Simple escape sequence
                     end++;
                 }
-                text.removeRange(found.getValue(), end - found.getValue());
+                text.removeRange(found, end - found);
             }
         }
     }

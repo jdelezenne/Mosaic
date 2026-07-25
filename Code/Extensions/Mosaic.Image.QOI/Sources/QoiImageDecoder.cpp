@@ -64,7 +64,7 @@ namespace Mosaic::Qoi
 
 		QOI_FREE(pixels);
 
-		image = makeUnique<Data::Image>();
+		image = Mosaic::makeUnique<Data::Image>();
 
 		Data::ImageFrame imageFrame;
 		imageFrame.image.width = static_cast<int>(desc.width);
@@ -75,7 +75,7 @@ namespace Mosaic::Qoi
 		imageFrame.image.stride = static_cast<int>(desc.width * desc.channels);
 		imageFrame.image.colorSpace = (desc.colorspace == QOI_SRGB) ? Data::ColorSpace::sRGB : Data::ColorSpace::Unknown;
 
-		image->frames.pushBack(imageFrame);
+		image->frames.append(imageFrame);
 
 		return makeSuccess<Data::DecoderError>();
 	}

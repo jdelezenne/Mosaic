@@ -297,7 +297,7 @@ namespace Mosaic
             expr.register_symbol_table(symbols);
 
             exprtk::parser<double> parser;
-            bool const ok = e.compileOk && parser.compile(e.expression.stdString(), expr);
+            bool const ok = e.compileOk && parser.compile(std::string(e.expression), expr);
 
             for (int i = 0; i < n; ++i)
             {
@@ -335,7 +335,7 @@ void Mosaic::PlotView::validateExpression(PlotEntry& e)
     expr.register_symbol_table(symbols);
 
     exprtk::parser<double> parser;
-    if (!parser.compile(e.expression.stdString(), expr))
+    if (!parser.compile(std::string(e.expression), expr))
     {
         e.compileOk = false;
         if (parser.error_count() > 0)
@@ -355,7 +355,7 @@ void Mosaic::PlotView::addEntry()
 {
     PlotEntry e;
     e.color = makeColorForIndex(static_cast<int>(entries.getCount()));
-    entries.emplaceLast(std::move(e));
+    entries.appendMake(std::move(e));
 }
 
 void Mosaic::PlotView::removeEntry(size_t index)

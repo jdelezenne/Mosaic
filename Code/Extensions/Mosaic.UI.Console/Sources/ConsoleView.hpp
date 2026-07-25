@@ -2,7 +2,7 @@
 
 #include "Mosaic/Services/ConsoleService.hpp"
 
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/UI/ToolView.hpp"
 
 #include <deque>

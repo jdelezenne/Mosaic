@@ -42,7 +42,7 @@ namespace Mosaic::Palettes
             return Data::DecoderError::InvalidData;
         }
 
-        palette = makeUnique<Data::Palette>();
+        palette = Mosaic::makeUnique<Data::Palette>();
         palette->format = Data::PaletteFormat::RGB8;
         palette->colorSpace = Data::ColorSpace::sRGB;
 
@@ -60,7 +60,7 @@ namespace Mosaic::Palettes
                 continue;
             }
 
-            std::istringstream lineStream(line.stdString());
+            std::istringstream lineStream{std::string(line)};
             int r;
             int g;
             int b;

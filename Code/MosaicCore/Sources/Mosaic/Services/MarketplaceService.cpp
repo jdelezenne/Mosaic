@@ -240,7 +240,7 @@ namespace Mosaic
             logError("getExtension", e.what());
         }
 
-        return std::nullopt;
+        return nilOption;
     }
 
     Vector<String> MarketplaceService::getCategories()
@@ -537,7 +537,7 @@ namespace Mosaic
                         String marketplaceManifestPath = extractPath + "/marketplace.json";
                         if (FileUtilities::exists(Path(marketplaceManifestPath)))
                         {
-                            std::ifstream mktFile(marketplaceManifestPath.stdString());
+                            std::ifstream mktFile{std::string(marketplaceManifestPath)};
                             String mktContent((std::istreambuf_iterator<char>(mktFile)), std::istreambuf_iterator<char>());
                             auto mktJson = json::parse(mktContent);
 
@@ -743,7 +743,7 @@ namespace Mosaic
             }
             else
             {
-                return std::nullopt;
+                return nilOption;
             }
 
             for (const auto& item : dataArray)
@@ -767,7 +767,7 @@ namespace Mosaic
                 String relativeIconPath = item.value("icon", "");
                 if (!relativeIconPath.isEmpty())
                 {
-                    if (auto index = relativeIconPath.firstIndex("/"); index.hasValue() && index.getValue() == 0)
+                    if (auto index = relativeIconPath.findFirst("/"); index != String::InvalidIndex && index == 0)
                     {
                         // Already a proper API path like "/api/v1/images/ext/icon.png"
                         ext.iconUrl = relativeIconPath;
@@ -813,7 +813,7 @@ namespace Mosaic
                     for (const auto& relativeImagePath : item["images"])
                     {
                         String imagePath = relativeImagePath.get<String>();
-                        if (auto index = imagePath.firstIndex("/"); index == 0)
+                        if (auto index = imagePath.findFirst("/"); index == 0)
                         {
                             // Already a proper API path like "/api/v1/images/ext/file.png"
                             ext.images.append(imagePath);
@@ -834,7 +834,7 @@ namespace Mosaic
         catch (const std::exception& e)
         {
             logError("parseExtensionsResponse", e.what());
-            return std::nullopt;
+            return nilOption;
         }
     }
 
@@ -866,7 +866,7 @@ namespace Mosaic
             String relativeIconPath = data.value("icon", "");
             if (!relativeIconPath.isEmpty())
             {
-                if (auto index = relativeIconPath.firstIndex("/"); index == 0)
+                if (auto index = relativeIconPath.findFirst("/"); index == 0)
                 {
                     // Already a proper API path like "/api/v1/images/ext/icon.png"
                     ext.iconUrl = relativeIconPath;
@@ -914,7 +914,7 @@ namespace Mosaic
                 {
                     String imagePath = relativeImagePath.get<String>();
 
-                    if (auto index = imagePath.firstIndex("/"); index == 0)
+                    if (auto index = imagePath.findFirst("/"); index == 0)
                     {
                         // Already a proper API path like "/api/v1/images/ext/file.png"
                         ext.images.append(imagePath);
@@ -932,7 +932,7 @@ namespace Mosaic
         catch (const std::exception& e)
         {
             logError("parseExtensionResponse", e.what());
-            return std::nullopt;
+            return nilOption;
         }
     }
 
@@ -958,7 +958,7 @@ namespace Mosaic
         catch (const std::exception& e)
         {
             logError("parseCategoriesResponse", e.what());
-            return std::nullopt;
+            return nilOption;
         }
     }
 
@@ -998,7 +998,7 @@ namespace Mosaic
         catch (const std::exception& e)
         {
             logError("parseStatsResponse", e.what());
-            return std::nullopt;
+            return nilOption;
         }
     }
 
@@ -1221,7 +1221,7 @@ namespace Mosaic
             {
                 try
                 {
-                    std::ifstream mktFile(marketplaceManifestPath.stdString());
+                    std::ifstream mktFile{std::string(marketplaceManifestPath)};
                     String mktContent((std::istreambuf_iterator<char>(mktFile)), std::istreambuf_iterator<char>());
                     auto mktJson = json::parse(mktContent);
 
@@ -1247,7 +1247,7 @@ namespace Mosaic
 
                 try
                 {
-                    std::ifstream manifestFile(manifestPath.stdString());
+                    std::ifstream manifestFile{std::string(manifestPath)};
                     String manifestContent((std::istreambuf_iterator<char>(manifestFile)), std::istreambuf_iterator<char>());
                     auto extJson = json::parse(manifestContent);
 
@@ -1373,8 +1373,8 @@ namespace Mosaic
         }
 
         // Extract filename from imagePath (e.g., "images/ext123/icon.png" -> "icon.png")
-        auto lastSlash = imagePath.lastIndexOf('/');
-        String filename = (lastSlash.hasValue()) ? imagePath.substring(lastSlash.getValue() + 1) : imagePath;
+        auto lastSlash = imagePath.findLast('/');
+        String filename = (lastSlash != String::InvalidIndex) ? String(imagePath.substring(lastSlash + 1)) : String(imagePath);
 
         // Check if already cached
         if (hasImageInCache(extensionId, filename))
@@ -1420,7 +1420,7 @@ namespace Mosaic
                     if (response.isSuccess() && response.statusCode == 200 && !response.body.isEmpty())
                     {
                         // Write image to file
-                        std::ofstream file(localPath.stdString(), std::ios::binary);
+                        std::ofstream file(std::string(localPath), std::ios::binary);
                         if (file.is_open())
                         {
                             file.write(response.body.asPointer(), response.body.getCount());
@@ -1538,7 +1538,7 @@ namespace Mosaic
             HashSet<String> affected;
             Deque<String> queue;
             affected.insert(id);
-            queue.pushBack(id);
+            queue.append(id);
             while (!queue.isEmpty())
             {
                 String current = queue.front();
@@ -1553,7 +1553,7 @@ namespace Mosaic
 
                     if (affected.insert(dep).second)
                     {
-                        queue.pushBack(dep);
+                        queue.append(dep);
                     }
                 }
             }
@@ -1589,7 +1589,7 @@ namespace Mosaic
             {
                 if (kv.second == 0)
                 {
-                    q.pushBack(kv.first);
+                    q.append(kv.first);
                 }
             }
             Vector<String> topo;
@@ -1610,7 +1610,7 @@ namespace Mosaic
 
                             if (idit->second == 0)
                             {
-                                q.pushBack(v);
+                                q.append(v);
                             }
                         }
                     }
@@ -1715,7 +1715,7 @@ namespace Mosaic
                     HashSet<String> affected;
                     Deque<String> queue;
                     affected.insert(id);
-                    queue.pushBack(id);
+                    queue.append(id);
 
                     while (!queue.isEmpty())
                     {
@@ -1733,7 +1733,7 @@ namespace Mosaic
 
                             if (affected.insert(dep).second)
                             {
-                                queue.pushBack(dep);
+                                queue.append(dep);
                             }
                         }
                     }
@@ -1774,7 +1774,7 @@ namespace Mosaic
                     {
                         if (kv.second == 0)
                         {
-                            q.pushBack(kv.first);
+                            q.append(kv.first);
                         }
                     }
 
@@ -1795,7 +1795,7 @@ namespace Mosaic
                                     idit->second -= 1;
                                     if (idit->second == 0)
                                     {
-                                        q.pushBack(v);
+                                        q.append(v);
                                     }
                                 }
                             }

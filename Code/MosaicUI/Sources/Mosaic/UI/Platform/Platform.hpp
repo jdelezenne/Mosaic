@@ -3,7 +3,7 @@
 #include "Mosaic/Core/Platform/Platform.hpp"
 #include "Mosaic/UI/Common.hpp"
 
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 namespace Mosaic::UI::Platform
 {

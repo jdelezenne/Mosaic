@@ -113,7 +113,7 @@ namespace Mosaic
             e.compressedSize = 0;
             e.mode = static_cast<uint32>(archive_entry_perm(entry));
             e.modifiedTime = std::chrono::system_clock::from_time_t(archive_entry_mtime(entry));
-            entries.emplaceLast(std::move(e));
+            entries.appendMake(std::move(e));
             archive_read_data_skip(archive.handle);
         }
         return entries;

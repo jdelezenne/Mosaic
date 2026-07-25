@@ -53,7 +53,7 @@ namespace Mosaic::Bmp
             return Data::DecoderError::InvalidData;
         }
 
-        image = makeUnique<Data::Image>();
+        image = Mosaic::makeUnique<Data::Image>();
         Data::ImageFrame meta;
         meta.image = dib.image;
         image->frames.append(meta);
@@ -75,6 +75,6 @@ namespace Mosaic::Bmp
         fb.stride = img.stride;
         fb.format = img.format;
         fb.data = imageBuffer.asPointer();
-        return Result<Data::FrameBuffer, Data::DecoderError>::success(fb);
+        return Result<Data::FrameBuffer, Data::DecoderError>(fb);
     }
 }

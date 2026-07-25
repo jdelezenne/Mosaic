@@ -3,6 +3,8 @@ mosaic_register_external_library("Ark" "Modular C++23 foundation library")
 set(ARK_OPTION_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(ARK_OPTION_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(ARK_OPTION_INSTALL OFF CACHE BOOL "" FORCE)
+# Hosted Mosaic needs Ark STL bridges (string_view, iterator tags) while keeping generic backends.
+set(ARK_OPTION_STL_COMPATIBILITY ON CACHE BOOL "" FORCE)
 
 FetchContent_Declare(
     Ark

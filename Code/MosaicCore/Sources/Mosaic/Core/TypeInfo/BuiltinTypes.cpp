@@ -1,4 +1,4 @@
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Core/TypeInfo/TypeInfo.hpp"
 #include "Mosaic/Core/Types.hpp"
 
@@ -28,7 +28,7 @@ namespace Mosaic
     MOSAIC_REGISTER_TYPE_PRIMITIVE(double)
     MOSAIC_REGISTER_TYPE_PRIMITIVE(wchar_t)
 
-    MOSAIC_REGISTER_TYPE_PRIMITIVE(Mosaic::String)
+    MOSAIC_REGISTER_TYPE_PRIMITIVE(Ark::String)
     MOSAIC_REGISTER_TYPE_PRIMITIVE(std::chrono::system_clock::time_point)
 
     namespace

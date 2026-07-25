@@ -199,11 +199,11 @@ namespace Mosaic
                     // Validation again
                     if (smartName.isEmpty())
                     {
-                        return std::nullopt;
+                        return nilOption;
                     }
                     if (collectionsService != nullptr && collectionsService->nameExists(smartName))
                     {
-                        return std::nullopt;
+                        return nilOption;
                     }
                     return makeOptional<String>("ok");
                 }});
@@ -342,7 +342,7 @@ namespace Mosaic
                                 while (start < data.getCount())
                                 {
                                     size_t pos = data.findFirstOf('\n', start);
-                                    String line = data.substring(start, pos == String::noPosition ? String::noPosition : pos - start);
+                                    String line = data.substring(start, pos == String::InvalidIndex ? String::InvalidIndex : pos - start);
                                     if (!line.isEmpty())
                                     {
                                         if (!line.isEmpty() && line.back() == '\0')
@@ -351,7 +351,7 @@ namespace Mosaic
                                         }
                                         paths.append(std::move(line));
                                     }
-                                    if (pos == String::noPosition)
+                                    if (pos == String::InvalidIndex)
                                     {
                                         break;
                                     }
@@ -360,7 +360,7 @@ namespace Mosaic
                                 allAreFiles = !paths.isEmpty();
                                 for (auto const& p : paths)
                                 {
-                                    if (!std::filesystem::is_regular_file(p.stdString()))
+                                    if (!std::filesystem::is_regular_file(std::string(p)))
                                     {
                                         allAreFiles = false;
                                         break;
@@ -388,7 +388,7 @@ namespace Mosaic
                                 while (start < data.getCount())
                                 {
                                     size_t pos = data.findFirstOf('\n', start);
-                                    String line = data.substring(start, pos == String::noPosition ? String::noPosition : pos - start);
+                                    String line = data.substring(start, pos == String::InvalidIndex ? String::InvalidIndex : pos - start);
                                     if (!line.isEmpty())
                                     {
                                         if (!line.isEmpty() && line.back() == '\0')
@@ -397,7 +397,7 @@ namespace Mosaic
                                         }
                                         paths.append(std::move(line));
                                     }
-                                    if (pos == String::noPosition)
+                                    if (pos == String::InvalidIndex)
                                     {
                                         break;
                                     }
@@ -520,7 +520,7 @@ namespace Mosaic
                                             {
                                                 for (auto const& kw : entry.keywords)
                                                 {
-                                                    if (kw.findFirst(search) != String::noPosition)
+                                                    if (kw.findFirst(search) != String::InvalidIndex)
                                                     {
                                                         return true;
                                                     }
@@ -535,7 +535,7 @@ namespace Mosaic
                                         String const& e = all[idx];
                                         if (!search.isEmpty())
                                         {
-                                            if (e.findFirst(search) == String::noPosition && !matchesKeyword(e))
+                                            if (e.findFirst(search) == String::InvalidIndex && !matchesKeyword(e))
                                             {
                                                 continue;
                                             }
@@ -572,7 +572,7 @@ namespace Mosaic
                                                               {
                                                                   if (chosenEmoji.isEmpty())
                                                                   {
-                                                                      return std::nullopt;
+                                                                      return nilOption;
                                                                   }
                                                                   return makeOptional<String>(chosenEmoji);
                                                               }});
@@ -646,11 +646,11 @@ namespace Mosaic
                                                                   {
                                                                       if (smartName.isEmpty())
                                                                       {
-                                                                          return std::nullopt;
+                                                                          return nilOption;
                                                                       }
                                                                       if (collectionsService != nullptr && smartName != editingSmartId && collectionsService->nameExists(smartName))
                                                                       {
-                                                                          return std::nullopt;
+                                                                          return nilOption;
                                                                       }
                                                                       return makeOptional<String>("ok");
                                                                   }});

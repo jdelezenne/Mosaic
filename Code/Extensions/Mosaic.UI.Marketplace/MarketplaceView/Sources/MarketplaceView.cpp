@@ -359,7 +359,7 @@ namespace Mosaic
                         }
                         String lowerA = a;
                         std::transform(lowerA.begin(), lowerA.end(), lowerA.begin(), ::tolower);
-                        if (lowerA.findFirst(lowerQ) != String::noPosition)
+                        if (lowerA.findFirst(lowerQ) != String::InvalidIndex)
                         {
                             out.append(a);
                         }
@@ -1330,7 +1330,7 @@ namespace Mosaic
             if (marketplaceService)
             {
                 size_t lastSlash = imagePath.findLastOf('/');
-                String filename = (lastSlash != String::noPosition) ? imagePath.substring(lastSlash + 1) : imagePath;
+                String filename = (lastSlash != String::InvalidIndex) ? String(imagePath.substring(lastSlash + 1)) : String(imagePath);
 
                 if (marketplaceService->hasImageInCache(extension.id, filename))
                 {
@@ -1447,7 +1447,7 @@ namespace Mosaic
         {
             // Extract filename for cache lookup
             size_t lastSlash = selectedImagePath.findLastOf('/');
-            String filename = (lastSlash != String::noPosition) ? selectedImagePath.substring(lastSlash + 1) : selectedImagePath;
+            String filename = (lastSlash != String::InvalidIndex) ? String(selectedImagePath.substring(lastSlash + 1)) : String(selectedImagePath);
 
             if (marketplaceService->hasImageInCache(extension.id, filename))
             {
@@ -1744,7 +1744,7 @@ namespace Mosaic
         if (marketplaceService)
         {
             size_t lastSlash = extension.iconUrl.findLastOf('/');
-            String filename = (lastSlash != String::noPosition) ? extension.iconUrl.substring(lastSlash + 1) : extension.iconUrl;
+            String filename = (lastSlash != String::InvalidIndex) ? String(extension.iconUrl.substring(lastSlash + 1)) : String(extension.iconUrl);
 
             if (marketplaceService->hasImageInCache(extension.id, filename))
             {
@@ -2244,9 +2244,9 @@ namespace Mosaic
         std::transform(desc.begin(), desc.end(), desc.begin(), ::tolower);
         std::transform(author.begin(), author.end(), author.begin(), ::tolower);
 
-        return name.findFirst(searchLower) != String::noPosition ||
-               desc.findFirst(searchLower) != String::noPosition ||
-               author.findFirst(searchLower) != String::noPosition;
+        return name.findFirst(searchLower) != String::InvalidIndex ||
+               desc.findFirst(searchLower) != String::InvalidIndex ||
+               author.findFirst(searchLower) != String::InvalidIndex;
     }
 
     void MarketplaceView::sortExtensions(Vector<size_t>& indices) const
@@ -3286,7 +3286,7 @@ namespace Mosaic
                 return false;
             }
 
-            std::ifstream mktFile(marketplaceManifest.stdString());
+            std::ifstream mktFile{std::string(marketplaceManifest)};
             if (!mktFile.is_open())
             {
                 errorMsg = "Cannot read marketplace.json file";
@@ -3529,7 +3529,7 @@ namespace Mosaic
 
         try
         {
-            std::ifstream file(marketplaceManifestPath.stdString());
+            std::ifstream file{std::string(marketplaceManifestPath)};
             if (!file.is_open())
             {
                 MOSAIC_LOG_ERROR("MarketplaceView", "Cannot read marketplace.json from: {}", marketplaceManifestPath);
@@ -3850,15 +3850,15 @@ namespace Mosaic
         catch (const std::exception& e)
         {
             // JSON parsing failed, try to extract meaningful info from raw response
-            if (response.findFirst("JSON") != String::noPosition && response.findFirst("parse") != String::noPosition)
+            if (response.findFirst("JSON") != String::InvalidIndex && response.findFirst("parse") != String::InvalidIndex)
             {
                 return "📝 JSON Format Error\n\nYour marketplace.json file contains invalid JSON syntax.\n\n🔧 Solution:\n• Check for missing or extra commas\n• Validate your JSON structure\n• Ensure all strings are properly quoted";
             }
-            else if (response.findFirst("missing") != String::noPosition && response.findFirst("name") != String::noPosition)
+            else if (response.findFirst("missing") != String::InvalidIndex && response.findFirst("name") != String::InvalidIndex)
             {
                 return "📋 Missing Required Field\n\nYour marketplace.json is missing the required 'name' field.\n\n🔧 Solution:\n• Add a 'name' field to your marketplace.json\n• Example: {\"name\": \"com.example.myextension\", \"title\": \"My Extension\"}";
             }
-            else if (response.findFirst("validation") != String::noPosition && response.findFirst("failed") != String::noPosition)
+            else if (response.findFirst("validation") != String::InvalidIndex && response.findFirst("failed") != String::InvalidIndex)
             {
                 return "⚠️ Package Validation Failed\n\nThe server couldn't validate your extension package.\n\n🔧 Solutions:\n• Check that your .mosaicpkg file is a valid ZIP\n• Ensure extension.json and marketplace.json are present\n• Verify all required fields are included";
             }
@@ -3880,7 +3880,7 @@ namespace Mosaic
 
         // Split the error message into lines
         Vector<String> lines;
-        std::stringstream ss(errorMessage.stdString());
+        std::stringstream ss{std::string(errorMessage)};
         std::string line;
 
         while (std::getline(ss, line))
@@ -3901,11 +3901,11 @@ namespace Mosaic
         result.header = lines[0];
 
         // If header doesn't start with an emoji, add ❌
-        if (result.header.isEmpty() || (result.header.findFirst("🚨") == String::noPosition &&
-                                        result.header.findFirst("📝") == String::noPosition &&
-                                        result.header.findFirst("📋") == String::noPosition &&
-                                        result.header.findFirst("⚠️") == String::noPosition &&
-                                        result.header.findFirst("❌") == String::noPosition))
+        if (result.header.isEmpty() || (result.header.findFirst("🚨") == String::InvalidIndex &&
+                                        result.header.findFirst("📝") == String::InvalidIndex &&
+                                        result.header.findFirst("📋") == String::InvalidIndex &&
+                                        result.header.findFirst("⚠️") == String::InvalidIndex &&
+                                        result.header.findFirst("❌") == String::InvalidIndex))
         {
             result.header = "❌ " + result.header;
         }
@@ -3917,22 +3917,22 @@ namespace Mosaic
 
             // Skip empty lines and section headers
             if (currentLine.isEmpty() ||
-                currentLine.findFirst("🔧") != String::noPosition ||
-                currentLine.findFirst("Solution") != String::noPosition)
+                currentLine.findFirst("🔧") != String::InvalidIndex ||
+                currentLine.findFirst("Solution") != String::InvalidIndex)
             {
                 continue;
             }
 
             // Add bullet-pointed errors and general error lines
-            if (currentLine.findFirst("•") != String::noPosition ||
-                currentLine.findFirst("error") != String::noPosition ||
-                currentLine.findFirst("Error") != String::noPosition ||
-                currentLine.findFirst("failed") != String::noPosition ||
-                currentLine.findFirst("Failed") != String::noPosition ||
-                currentLine.findFirst("missing") != String::noPosition ||
-                currentLine.findFirst("Missing") != String::noPosition ||
-                currentLine.findFirst("invalid") != String::noPosition ||
-                currentLine.findFirst("Invalid") != String::noPosition ||
+            if (currentLine.findFirst("•") != String::InvalidIndex ||
+                currentLine.findFirst("error") != String::InvalidIndex ||
+                currentLine.findFirst("Error") != String::InvalidIndex ||
+                currentLine.findFirst("failed") != String::InvalidIndex ||
+                currentLine.findFirst("Failed") != String::InvalidIndex ||
+                currentLine.findFirst("missing") != String::InvalidIndex ||
+                currentLine.findFirst("Missing") != String::InvalidIndex ||
+                currentLine.findFirst("invalid") != String::InvalidIndex ||
+                currentLine.findFirst("Invalid") != String::InvalidIndex ||
                 i <= 5) // Include first few lines as potential errors
             {
                 result.errors.append(currentLine);
@@ -4342,7 +4342,7 @@ namespace Mosaic
             }
 
             // Write to file with proper formatting
-            std::ofstream file(filePath.stdString());
+            std::ofstream file{std::string(filePath)};
             if (!file.is_open())
             {
                 MOSAIC_LOG_ERROR("MarketplaceView", "Failed to create marketplace.json file at: {}", filePath);
@@ -4375,7 +4375,7 @@ namespace Mosaic
         if (text.isEmpty())
             return result;
 
-        std::stringstream ss(text.stdString());
+        std::stringstream ss{std::string(text)};
         std::string item;
 
         while (std::getline(ss, item, ','))
@@ -4408,7 +4408,7 @@ namespace Mosaic
                 return;
             }
 
-            std::ifstream file(extensionJsonPath.stdString());
+            std::ifstream file{std::string(extensionJsonPath)};
             if (!file.is_open())
             {
                 MOSAIC_LOG_ERROR("MarketplaceView", "Cannot read extension.json from: {}", extensionJsonPath);

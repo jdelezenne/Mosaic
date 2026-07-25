@@ -1,5 +1,5 @@
 #include "Mosaic/Core/TimeUtilities.hpp"
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Core/StringUtilities.hpp"
 
 #include <chrono>
@@ -49,8 +49,8 @@ namespace Mosaic::TimeUtilities
         long long sec = 0;
         long long nsec = 0;
         size_t const dot = value.findFirstOf('.');
-        String const secStr = (dot == String::noPosition) ? value : value.substring(0, dot);
-        String fracStr = (dot == String::noPosition) ? String() : value.substring(dot + 1);
+        String const secStr = (dot == String::InvalidIndex) ? String(value) : String(value.substring(0, dot));
+        String fracStr = (dot == String::InvalidIndex) ? String() : String(value.substring(dot + 1));
         bool neg = false;
         if (!secStr.isEmpty() && secStr[0] == '-')
         {

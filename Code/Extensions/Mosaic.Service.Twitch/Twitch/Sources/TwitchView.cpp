@@ -319,7 +319,7 @@ namespace Mosaic
         Vector<TwitchService::FollowedChannel> offline;
         for (auto const& ch : channels)
         {
-            bool matches = query.isEmpty() || ch.displayName.findFirst(query) != String::noPosition || ch.login.findFirst(query) != String::noPosition;
+            bool matches = query.isEmpty() || ch.displayName.findFirst(query) != String::InvalidIndex || ch.login.findFirst(query) != String::InvalidIndex;
             if (!matches)
             {
                 continue;
@@ -642,12 +642,12 @@ namespace Mosaic
         String url = urlTemplate;
         // Twitch returns templated URLs like ...{width}x{height}
         auto posW = url.findFirst("{width}");
-        if (posW != String::noPosition)
+        if (posW != String::InvalidIndex)
         {
             url.replaceAll(posW, std::strlen("{width}"), StringUtilities::toString(width));
         }
         auto posH = url.findFirst("{height}");
-        if (posH != String::noPosition)
+        if (posH != String::InvalidIndex)
         {
             url.replaceAll(posH, std::strlen("{height}"), StringUtilities::toString(height));
         }
@@ -687,7 +687,7 @@ namespace Mosaic
             }
             boxArtInFlight.insert(url);
         }
-        downloadFutures.emplaceLast(std::async(
+        downloadFutures.appendMake(std::async(
             std::launch::async, [this, url, filePath]()
             {
                 Network::HttpClient client("");
@@ -699,7 +699,7 @@ namespace Mosaic
                     return;
                 }
                 FileUtilities::ensureParentDirectory(Mosaic::Path(filePath));
-                std::ofstream out(filePath.stdString(), std::ios::binary);
+                std::ofstream out(std::string(filePath), std::ios::binary);
                 if (!out.is_open())
                 {
                     std::lock_guard<std::mutex> lock(boxArtMutex);
@@ -750,7 +750,7 @@ namespace Mosaic
         }
         {
             String dest = avatarFilePath;
-            downloadFutures.emplaceLast(std::async(
+            downloadFutures.appendMake(std::async(
                 std::launch::async, [this, url, dest]()
                 {
                     Network::HttpClient client("");
@@ -763,7 +763,7 @@ namespace Mosaic
                         return;
                     }
                     FileUtilities::ensureParentDirectory(Mosaic::Path(dest));
-                    std::ofstream out(dest.stdString(), std::ios::binary);
+                    std::ofstream out(std::string(dest), std::ios::binary);
 
                     if (!out.is_open())
                     {

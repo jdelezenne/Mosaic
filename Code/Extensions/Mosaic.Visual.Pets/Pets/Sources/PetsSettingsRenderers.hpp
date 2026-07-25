@@ -1,7 +1,6 @@
 #pragma once
 
-#include "Mosaic/Core/String.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Extensions/ExtensionService.hpp"
 #include "Mosaic/Services/SettingsService.hpp"
 #include "Mosaic/UI/ImGui.hpp"
@@ -98,14 +97,14 @@ namespace Mosaic
                     String filename = Path(filePath).filename();
                     size_t fpsPos = filename.findLast("_8fps.gif");
 
-                    if (fpsPos == String::noPosition)
+                    if (fpsPos == String::InvalidIndex)
                     {
                         continue;
                     }
 
                     size_t us = filename.findLastOf('_', fpsPos - 1);
 
-                    if (us == String::noPosition)
+                    if (us == String::InvalidIndex)
                     {
                         continue;
                     }
@@ -146,7 +145,7 @@ namespace Mosaic
             if ((mask & (1 << i)) != 0)
             {
                 ++selectedCount;
-                selectedNames.emplaceLast(toDisplayName(petIds[(size_t)i]));
+                selectedNames.appendMake(toDisplayName(petIds[(size_t)i]));
             }
         }
 

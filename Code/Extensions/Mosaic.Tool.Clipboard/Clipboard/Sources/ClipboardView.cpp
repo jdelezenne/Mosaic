@@ -182,8 +182,8 @@ namespace Mosaic
                 // App filter with icons in the dropdown
                 appOptions.removeAll();
                 appOptionIds.removeAll();
-                appOptions.emplaceLast("All");
-                appOptionIds.emplaceLast("");
+                appOptions.appendMake("All");
+                appOptionIds.appendMake("");
                 {
                     HashSet<String> seen;
                     auto snapshotForApps = service->getHistorySnapshot();

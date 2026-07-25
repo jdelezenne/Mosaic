@@ -6,7 +6,7 @@
 #include "Mosaic/Providers/Provider.hpp"
 #include "Mosaic/Services/ServiceContainer.hpp"
 
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 #include <utility>
 

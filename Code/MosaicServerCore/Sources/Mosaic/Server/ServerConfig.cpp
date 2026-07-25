@@ -22,7 +22,7 @@ namespace Mosaic::Server
 
         try
         {
-            std::ifstream file(configPath.stdString());
+            std::ifstream file{std::string(configPath)};
             if (!file.is_open())
             {
                 MOSAIC_LOG_ERROR("ServerConfig", "Failed to open configuration file: {}", configPath);
@@ -61,7 +61,7 @@ namespace Mosaic::Server
         {
             String jsonContent = toJsonString();
 
-            std::ofstream file(configPath.stdString());
+            std::ofstream file{std::string(configPath)};
             if (!file.is_open())
             {
                 MOSAIC_LOG_ERROR("ServerConfig", "Failed to open file for writing: {}", configPath);
@@ -505,7 +505,8 @@ namespace Mosaic::Server
         std::regex durationRegex(R"((\d+)([smhd])?)");
         std::smatch matches;
 
-        if (std::regex_match(duration.stdString(), matches, durationRegex))
+        std::string const durationText(duration.asPointer(), duration.getLength());
+        if (std::regex_match(durationText, matches, durationRegex))
         {
             int value = StringUtilities::tryParseInt32(matches[1].str()).getValueOr(0);
             String unit = matches[2].str();
@@ -536,7 +537,8 @@ namespace Mosaic::Server
         std::regex sizeRegex(R"((\d+)\s*([KMGT]?B?))");
         std::smatch matches;
 
-        if (std::regex_match(size.stdString(), matches, sizeRegex))
+        std::string const sizeText(size.asPointer(), size.getLength());
+        if (std::regex_match(sizeText, matches, sizeRegex))
         {
             auto parsed = StringUtilities::tryParseUInt64(matches[1].str());
             size_t value = static_cast<size_t>(parsed.getValueOr(0ULL));

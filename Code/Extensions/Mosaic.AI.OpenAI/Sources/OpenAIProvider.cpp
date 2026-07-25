@@ -55,7 +55,7 @@ namespace Mosaic
 
         static Vector<unsigned char> readFileBytes(String const& path)
         {
-            std::ifstream file(path.stdString(), std::ios::binary);
+            std::ifstream file(std::string(path), std::ios::binary);
             if (!file)
                 return {};
             Vector<unsigned char> bytes((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
@@ -65,7 +65,7 @@ namespace Mosaic
         static String detectMimeType(String const& path)
         {
             auto dot = path.findLastOf('.');
-            String ext = (dot != String::noPosition) ? path.substring(dot + 1) : String();
+            String ext = (dot != String::InvalidIndex) ? String(path.substring(dot + 1)) : String();
 
             for (auto& c : ext)
                 c = (char)tolower(c);
@@ -197,7 +197,7 @@ namespace Mosaic
         {
             // endpoint like https://api.openai.com/v1/responses → return https://api.openai.com
             auto pos = endpoint.findFirst("/v1/");
-            if (pos != String::noPosition)
+            if (pos != String::InvalidIndex)
                 return endpoint.substring(0, pos);
             return endpoint;
         }
@@ -214,44 +214,44 @@ namespace Mosaic
                 capabilities |= LlmCapability::Text;
 
                 // Vision capabilities for newer models
-                if (lowerModelId.findFirst("gpt-4o") != String::noPosition ||
-                    lowerModelId.findFirst("gpt-4-turbo") != String::noPosition ||
-                    lowerModelId.findFirst("gpt-4-vision") != String::noPosition)
+                if (lowerModelId.findFirst("gpt-4o") != String::InvalidIndex ||
+                    lowerModelId.findFirst("gpt-4-turbo") != String::InvalidIndex ||
+                    lowerModelId.findFirst("gpt-4-vision") != String::InvalidIndex)
                 {
                     capabilities |= LlmCapability::Vision;
                 }
 
                 // Function calling for most GPT models
-                if (lowerModelId.findFirst("gpt-3.5-turbo") != String::noPosition ||
-                    lowerModelId.findFirst("gpt-4") != String::noPosition)
+                if (lowerModelId.findFirst("gpt-3.5-turbo") != String::InvalidIndex ||
+                    lowerModelId.findFirst("gpt-4") != String::InvalidIndex)
                 {
                     capabilities |= LlmCapability::FunctionCalling;
                 }
             }
             // DALL-E models - image generation
-            else if (lowerModelId.findFirst("dall-e") != String::noPosition ||
-                     lowerModelId.findFirst("gpt-image") != String::noPosition)
+            else if (lowerModelId.findFirst("dall-e") != String::InvalidIndex ||
+                     lowerModelId.findFirst("gpt-image") != String::InvalidIndex)
             {
                 capabilities |= LlmCapability::ImageGeneration;
             }
             // TTS models - text to speech
-            else if (lowerModelId.findFirst("tts") != String::noPosition)
+            else if (lowerModelId.findFirst("tts") != String::InvalidIndex)
             {
                 capabilities |= LlmCapability::TextToSpeech;
             }
             // Whisper models - speech to text
-            else if (lowerModelId.findFirst("whisper") != String::noPosition)
+            else if (lowerModelId.findFirst("whisper") != String::InvalidIndex)
             {
                 capabilities |= LlmCapability::SpeechToText;
             }
             // Embedding models
-            else if (lowerModelId.findFirst("embedding") != String::noPosition ||
-                     lowerModelId.findFirst("text-embedding") != String::noPosition)
+            else if (lowerModelId.findFirst("embedding") != String::InvalidIndex ||
+                     lowerModelId.findFirst("text-embedding") != String::InvalidIndex)
             {
                 capabilities |= LlmCapability::Embedding;
             }
             // Moderation models
-            else if (lowerModelId.findFirst("moderation") != String::noPosition)
+            else if (lowerModelId.findFirst("moderation") != String::InvalidIndex)
             {
                 capabilities |= LlmCapability::Moderation;
             }
@@ -263,7 +263,7 @@ namespace Mosaic
         {
             String base = getBaseUrlFromEndpoint(endpoint);
             if (!base.isEmpty() && base.back() == '/')
-                base.popLast();
+                base.removeLast();
             return base + "/v1/images/generations";
         }
     }
@@ -803,7 +803,7 @@ namespace Mosaic
             buffer->streamBuffer.append(ptr, totalSize);
 
             size_t pos = 0;
-            while ((pos = buffer->streamBuffer.findFirstOf('\n')) != String::noPosition)
+            while ((pos = buffer->streamBuffer.findFirstOf('\n')) != String::InvalidIndex)
             {
                 String line = buffer->streamBuffer.substring(0, pos);
                 buffer->streamBuffer.removeRange(0, pos + 1);
@@ -854,7 +854,7 @@ namespace Mosaic
                             if (out.content.isEmpty() && json.contains("delta") && json["delta"].is_object())
                             {
                                 auto const& d = json["delta"];
-                                if (d.contains("type") && d["type"].is_string() && d["type"].get<String>().findFirst("output_text.delta") != String::noPosition)
+                                if (d.contains("type") && d["type"].is_string() && d["type"].get<String>().findFirst("output_text.delta") != String::InvalidIndex)
                                 {
                                     if (d.contains("text") && d["text"].is_string())
                                     {
@@ -930,7 +930,7 @@ namespace Mosaic
     {
         String baseUrl = config.endpoint;
         auto pos = baseUrl.findFirst("/v1/responses");
-        if (pos != String::noPosition)
+        if (pos != String::InvalidIndex)
         {
             return baseUrl.substring(0, pos) + "/v1/models";
         }

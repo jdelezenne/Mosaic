@@ -38,7 +38,7 @@ namespace Mosaic::Network
             rec.exchange = host;
             // strip trailing dot
             if (!rec.exchange.isEmpty() && rec.exchange.back() == '.')
-                rec.exchange.popLast();
+                rec.exchange.removeLast();
             out.append(rec);
         }
         std::sort(out.begin(), out.end(), [](MxRecord const& a, MxRecord const& b)

@@ -89,7 +89,7 @@ namespace Mosaic
             {
                 if (v.is_string())
                 {
-                    values.emplaceLast(v.get<String>());
+                    values.appendMake(v.get<String>());
                 }
                 else
                 {

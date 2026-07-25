@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Core/TypeInfo/AttributeDescriptor.hpp"
 #include "Mosaic/Core/TypeInfo/TypeId.hpp"
 

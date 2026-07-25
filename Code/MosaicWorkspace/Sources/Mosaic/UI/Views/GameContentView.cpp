@@ -59,7 +59,7 @@ namespace Mosaic
         for (auto const& e : all)
         {
             // In raw WAD view, suppress synthetic sub-lumps like PLAYPAL!n, COLORMAP!n
-            if (e.name.findFirstOf('!') != String::noPosition)
+            if (e.name.findFirstOf('!') != String::InvalidIndex)
             {
                 continue;
             }
@@ -298,7 +298,7 @@ namespace Mosaic
             auto trim = [](String s)
             {
                 size_t p = s.find_last_not_of(' ');
-                if (p == String::noPosition)
+                if (p == String::InvalidIndex)
                     return String();
                 return s.substring(0, p + 1);
             };
@@ -338,7 +338,7 @@ namespace Mosaic
         {
             String s(p, 8);
             size_t q = s.find_last_not_of(' ');
-            return q == String::noPosition ? String() : s.substring(0, q + 1);
+            return q == String::InvalidIndex ? String() : String(s.substring(0, q + 1));
         };
 
         for (size_t off = 0; off + 30 <= data.getCount(); off += 30)

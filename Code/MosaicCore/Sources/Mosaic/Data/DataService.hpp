@@ -1,10 +1,10 @@
 #pragma once
 
-#include "Mosaic/Core/Optional.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Core/Pointers.hpp"
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Core/TypeInfo/AttributeDescriptor.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Data/DataErrors.hpp"
 #include "Mosaic/Data/DataHandle.hpp"
 #include "Mosaic/Data/DataSource.hpp"
@@ -273,7 +273,7 @@ namespace Mosaic::Data
         bool closeStream(StreamId id);
         SharedPtr<Stream> getStream(StreamId id) const;
 
-        Optional<DecoderId> openDecoder(StreamId streamId, Optional<String> const& requestedDecoderId = std::nullopt);
+        Optional<DecoderId> openDecoder(StreamId streamId, Optional<String> const& requestedDecoderId = nilOption);
         SharedPtr<Decoder> getDecoder(DecoderId id) const;
         bool closeDecoder(DecoderId id);
 

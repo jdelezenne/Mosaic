@@ -23,7 +23,7 @@ namespace Mosaic::Palettes
 
         BinaryReader reader(*stream, Ark::ByteOrder::LittleEndian);
 
-        palette = makeUnique<Data::Palette>();
+        palette = Mosaic::makeUnique<Data::Palette>();
         palette->format = Data::PaletteFormat::RGB8;
         palette->colorSpace = Data::ColorSpace::sRGB;
 

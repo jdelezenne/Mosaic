@@ -61,14 +61,14 @@ namespace Mosaic::Palettes
         }
 
         int colorCount = 0;
-        std::istringstream countStream(line.stdString());
+        std::istringstream countStream{std::string(line)};
         if (!(countStream >> colorCount) || colorCount <= 0 || colorCount > 256)
         {
             MOSAIC_LOG_ERROR("PaletteDecoder", "Invalid color count");
             return Data::DecoderError::InvalidData;
         }
 
-        palette = makeUnique<Data::Palette>();
+        palette = Mosaic::makeUnique<Data::Palette>();
         palette->format = Data::PaletteFormat::RGB8;
         palette->colorSpace = Data::ColorSpace::sRGB;
 
@@ -82,7 +82,7 @@ namespace Mosaic::Palettes
                 break;
             }
 
-            std::istringstream lineStream(line.stdString());
+            std::istringstream lineStream{std::string(line)};
             int r;
             int g;
             int b;

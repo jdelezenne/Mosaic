@@ -1,11 +1,11 @@
 #pragma once
 
 #include "Mosaic/Core/HashMap.hpp"
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Core/TypeInfo/TypeDescriptor.hpp"
 #include "Mosaic/Core/TypeInfo/TypeId.hpp"
 #include "Mosaic/Core/TypeInfo/TypeName.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 #include <functional>
 #include <mutex>
@@ -267,7 +267,7 @@ namespace Mosaic
         Optional<T> enumStringToValue(String const& name) const
         {
             auto value = enumStringToValue(getTypeId<T>(), name);
-            return value ? Optional<T>(static_cast<T>(*value)) : std::nullopt;
+            return value ? Optional<T>(static_cast<T>(*value)) : nilOption;
         }
 
         /// @brief Module registration support for DLL load/unload
@@ -428,8 +428,8 @@ namespace Mosaic
                 return &(*vec)[index];
             };
 
-            // Recompose display names using element descriptor aliases when available (only for Mosaic::Vector)
-            if (descriptor->qualifiedName.contains("Mosaic::Vector<"))
+            // Recompose display names using element descriptor aliases when available (only for Ark::Collections::Array)
+            if (descriptor->qualifiedName.contains("Ark::Collections::Array<"))
             {
                 String elementName;
                 String elementQualified;
@@ -446,7 +446,7 @@ namespace Mosaic
                 }
 
                 descriptor->name = String("Vector<") + elementName + ">";
-                descriptor->qualifiedName = String("Mosaic::Vector<") + elementQualified + ">";
+                descriptor->qualifiedName = String("Ark::Collections::Array<") + elementQualified + ">";
             }
         }
         // Detect Optional-like containers that expose value_type, hasValue(), and getValue()
@@ -482,7 +482,7 @@ namespace Mosaic
             };
 
             // Recompose display names for Optional
-            if (descriptor->qualifiedName.contains("Mosaic::Optional<") || descriptor->qualifiedName.contains("std::optional<") || descriptor->qualifiedName.contains("Optional<"))
+            if (descriptor->qualifiedName.contains("Ark::Option<") || descriptor->qualifiedName.contains("std::optional<") || descriptor->qualifiedName.contains("Optional<"))
             {
                 String elementName;
                 String elementQualified;
@@ -499,7 +499,7 @@ namespace Mosaic
                 }
 
                 descriptor->name = String("Optional<") + elementName + ">";
-                descriptor->qualifiedName = String("Mosaic::Optional<") + elementQualified + ">";
+                descriptor->qualifiedName = String("Ark::Option<") + elementQualified + ">";
             }
         }
 

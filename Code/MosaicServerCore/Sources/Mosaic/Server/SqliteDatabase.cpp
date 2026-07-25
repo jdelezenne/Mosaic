@@ -202,7 +202,7 @@ namespace Mosaic::Server
 
                 // Extract filename from path for asset_name
                 size_t lastSlash = image.findLastOf('/');
-                String assetName = (lastSlash != String::noPosition) ? image.substring(lastSlash + 1) : image;
+                String assetName = (lastSlash != String::InvalidIndex) ? String(image.substring(lastSlash + 1)) : String(image);
                 bindString(assetStmt.get(), 4, assetName);
                 executeStatement(assetStmt.get());
             }
@@ -237,7 +237,7 @@ namespace Mosaic::Server
         const String sql = "SELECT * FROM extensions WHERE id = ?";
         auto stmt = prepareStatement(sql);
         if (!stmt)
-            return std::nullopt;
+            return nilOption;
 
         bindString(stmt.get(), 1, id);
 
@@ -251,7 +251,7 @@ namespace Mosaic::Server
             return extension;
         }
 
-        return std::nullopt;
+        return nilOption;
     }
 
     Vector<DatabaseExtension> SqliteDatabase::getExtensions(const ExtensionFilter& filter)
@@ -709,12 +709,12 @@ namespace Mosaic::Server
     Optional<UserAccount> SqliteDatabase::getUserByEmail(String const& email)
     {
         if (!db || email.isEmpty())
-            return std::nullopt;
+            return nilOption;
         std::lock_guard<std::mutex> lock(dbMutex);
         const char* sql = "SELECT id, username, name, email, password_hash, password_needs_reset, verified, verify_token, created_at, is_admin FROM users WHERE email = ?";
         auto stmt = prepareStatement(sql);
         if (!stmt)
-            return std::nullopt;
+            return nilOption;
         sqlite3_bind_text(stmt.get(), 1, email.asPointer(), -1, SQLITE_STATIC);
         if (sqlite3_step(stmt.get()) == SQLITE_ROW)
         {
@@ -731,18 +731,18 @@ namespace Mosaic::Server
             u.isAdmin = getInt(stmt.get(), 9) != 0;
             return u;
         }
-        return std::nullopt;
+        return nilOption;
     }
 
     Optional<UserAccount> SqliteDatabase::getUserByUsername(String const& username)
     {
         if (!db || username.isEmpty())
-            return std::nullopt;
+            return nilOption;
         std::lock_guard<std::mutex> lock(dbMutex);
         const char* sql = "SELECT id, username, name, email, password_hash, password_needs_reset, verified, verify_token, created_at, is_admin FROM users WHERE username = ? LIMIT 1";
         auto stmt = prepareStatement(sql);
         if (!stmt)
-            return std::nullopt;
+            return nilOption;
         sqlite3_bind_text(stmt.get(), 1, username.asPointer(), -1, SQLITE_STATIC);
         if (sqlite3_step(stmt.get()) == SQLITE_ROW)
         {
@@ -759,7 +759,7 @@ namespace Mosaic::Server
             u.isAdmin = getInt(stmt.get(), 9) != 0;
             return u;
         }
-        return std::nullopt;
+        return nilOption;
     }
 
     bool SqliteDatabase::updateVerifyTokenByEmail(String const& email, String const& token)
@@ -818,7 +818,7 @@ namespace Mosaic::Server
     Optional<UserAccount> SqliteDatabase::getUserByVerifyToken(String const& token)
     {
         if (!db || token.isEmpty())
-            return std::nullopt;
+            return nilOption;
 
         std::lock_guard<std::mutex> lock(dbMutex);
         const char* sql = R"(
@@ -828,7 +828,7 @@ namespace Mosaic::Server
 
         auto stmt = prepareStatement(sql);
         if (!stmt)
-            return std::nullopt;
+            return nilOption;
 
         sqlite3_bind_text(stmt.get(), 1, token.asPointer(), -1, SQLITE_STATIC);
         if (sqlite3_step(stmt.get()) == SQLITE_ROW)
@@ -846,7 +846,7 @@ namespace Mosaic::Server
             user.isAdmin = getInt(stmt.get(), 9) != 0;
             return user;
         }
-        return std::nullopt;
+        return nilOption;
     }
 
     Vector<UserAccount> SqliteDatabase::getUsers()

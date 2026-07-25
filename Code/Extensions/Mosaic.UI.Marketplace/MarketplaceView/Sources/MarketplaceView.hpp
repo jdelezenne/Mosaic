@@ -1,8 +1,7 @@
 #pragma once
 
 #include "Mosaic/Core/CallbackManager.hpp"
-#include "Mosaic/Core/String.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Services/MarketplaceService.hpp"
 #include "Mosaic/UI/ImageCache.hpp"
 #include "Mosaic/UI/ImageUtilities.hpp"

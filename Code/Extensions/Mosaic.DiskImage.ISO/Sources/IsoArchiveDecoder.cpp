@@ -281,7 +281,7 @@ namespace Mosaic
                     name.replaceAll(reinterpret_cast<char const*>(&buffer[nameStart]), nameLen);
                     size_t semi = name.findFirstOf(';');
 
-                    if (semi != String::noPosition)
+                    if (semi != String::InvalidIndex)
                     {
                         name.resize(semi);
                     }
@@ -347,14 +347,14 @@ namespace Mosaic
                 {
                     size_t j = s.findFirstOf('/', i);
 
-                    if (j == String::noPosition)
+                    if (j == String::InvalidIndex)
                     {
                         j = s.getCount();
                     }
 
                     if (j > i)
                     {
-                        parts.emplaceLast(s.substring(i, j - i));
+                        parts.appendMake(s.substring(i, j - i));
                     }
 
                     i = j + 1;
@@ -426,7 +426,7 @@ namespace Mosaic
                         name.replaceAll(reinterpret_cast<char const*>(&buf[nameStart]), nameLen);
                         size_t semi = name.findFirstOf(';');
 
-                        if (semi != String::noPosition)
+                        if (semi != String::InvalidIndex)
                         {
                             name.resize(semi);
                         }

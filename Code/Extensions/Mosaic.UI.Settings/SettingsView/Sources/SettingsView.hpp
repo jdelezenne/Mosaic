@@ -116,7 +116,7 @@ namespace Mosaic::UI
 
         bool isExtensionCategorySelected() const
         {
-            return selectedCategory.findFirstOf('.') != String::noPosition;
+            return selectedCategory.findFirstOf('.') != String::InvalidIndex;
         }
 
         // Helper functions for conversion from old system
@@ -130,7 +130,7 @@ namespace Mosaic::UI
                 return selectedCategory == categoryId;
             }
 
-            if (categoryId.findFirstOf('.') != String::noPosition)
+            if (categoryId.findFirstOf('.') != String::InvalidIndex)
             {
                 return selectedCategory == categoryId;
             }

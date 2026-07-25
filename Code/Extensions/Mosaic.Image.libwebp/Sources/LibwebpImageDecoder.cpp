@@ -48,7 +48,7 @@ namespace Mosaic::libwebp
             return Data::DecoderError::InvalidData;
         }
 
-        image = makeUnique<Data::Image>();
+        image = Mosaic::makeUnique<Data::Image>();
         frameBuffers.resize(static_cast<usize>(frameCount));
 
         WebPIterator iter;
@@ -134,7 +134,7 @@ namespace Mosaic::libwebp
             imageFrame.image.colorSpace = Data::ColorSpace::sRGB;
             imageFrame.durationMs = duration;
 
-            image->frames.pushBack(imageFrame);
+            image->frames.append(imageFrame);
             ++frameIndex;
         }
         while (WebPDemuxNextFrame(&iter));

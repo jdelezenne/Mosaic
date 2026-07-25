@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Core/TypeInfo/TypeId.hpp"
 
 #include <algorithm>
@@ -60,7 +60,7 @@ namespace Mosaic
         {
             // Find the last top-level scope resolution '::' while ignoring any that
             // appear inside template argument lists (between '<' and '>').
-            size_t lastTopLevelScope = StringView::noPosition;
+            size_t lastTopLevelScope = StringView::InvalidIndex;
             int depth = 0;
 
             for (size_t i = 0; i + 1 < qualifiedName.getCount(); ++i)
@@ -87,7 +87,7 @@ namespace Mosaic
                 }
             }
 
-            if (lastTopLevelScope != StringView::noPosition)
+            if (lastTopLevelScope != StringView::InvalidIndex)
             {
                 return qualifiedName.substring(lastTopLevelScope + 2);
             }
@@ -272,7 +272,7 @@ namespace Mosaic
             }
 
             size_t pos = 0;
-            while ((pos = str.findFirst(from, pos)) != String::noPosition)
+            while ((pos = str.findFirst(from, pos)) != String::InvalidIndex)
             {
                 str.replaceAll(pos, from.getCount(), to);
                 pos += to.getCount();
@@ -293,14 +293,14 @@ namespace Mosaic
         {
             String key = "basic_string<";
             size_t pos = s.findFirst(key);
-            if (pos == String::noPosition)
+            if (pos == String::InvalidIndex)
             {
                 return;
             }
 
             // Find the beginning of the std:: qualifier before basic_string
             size_t stdPos = s.findLast("std::", pos);
-            if (stdPos == String::noPosition)
+            if (stdPos == String::InvalidIndex)
             {
                 return;
             }
@@ -325,15 +325,15 @@ namespace Mosaic
 
             StringView parameters(&s[start], i - start);
             String replacement = "String";
-            if (parameters.findFirst("wchar_t") != StringView::noPosition)
+            if (parameters.findFirst("wchar_t") != StringView::InvalidIndex)
             {
                 replacement = "std::wstring";
             }
-            else if (parameters.findFirst("char16_t") != StringView::noPosition)
+            else if (parameters.findFirst("char16_t") != StringView::InvalidIndex)
             {
                 replacement = "std::u16string";
             }
-            else if (parameters.findFirst("char32_t") != StringView::noPosition)
+            else if (parameters.findFirst("char32_t") != StringView::InvalidIndex)
             {
                 replacement = "std::u32string";
             }
@@ -347,7 +347,7 @@ namespace Mosaic
         {
             String key = "std::chrono::time_point<";
             size_t pos = s.findFirst(key);
-            if (pos == String::noPosition)
+            if (pos == String::InvalidIndex)
             {
                 return;
             }
@@ -372,7 +372,7 @@ namespace Mosaic
             // Extract template args and get first arg (Clock)
             StringView parameters(&s[start], i - start);
             size_t comma = parameters.findFirstOf(',');
-            String clockType = String(parameters.substring(0, comma == StringView::noPosition ? parameters.getCount() : comma));
+            String clockType = String(parameters.substring(0, comma == StringView::InvalidIndex ? parameters.getCount() : comma));
 
             // Normalize any vendorized std in clock type
             replaceAll(clockType, "std::__1::", "std::");
@@ -388,7 +388,7 @@ namespace Mosaic
         auto simplifyTemplatesGeneric = [&]()
         {
             size_t pos = 0;
-            while ((pos = s.findFirstOf('<', pos)) != String::noPosition)
+            while ((pos = s.findFirstOf('<', pos)) != String::InvalidIndex)
             {
                 // Backtrack to find the start of the template name (includes namespace ::)
                 size_t baseStart = pos;
@@ -488,7 +488,7 @@ namespace Mosaic
                         // Trim trailing space
                         while (!rebuilt.isEmpty() && rebuilt.back() == ' ')
                         {
-                            rebuilt.popLast();
+                            rebuilt.removeLast();
                         }
 
                         rebuilt += ", ";
@@ -507,7 +507,7 @@ namespace Mosaic
                 // Trim trailing space before closing '>'
                 while (!rebuilt.isEmpty() && rebuilt.back() == ' ')
                 {
-                    rebuilt.popLast();
+                    rebuilt.removeLast();
                 }
 
                 rebuilt += ">";

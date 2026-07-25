@@ -1,7 +1,7 @@
 #include "WarpTunnelBackground.hpp"
 
 #include "Mosaic/Core/Color.hpp"
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Extensions/ExtensionSettings.hpp"
 #include "Mosaic/Graphics/GraphicsUtilities.hpp"
 #include "Mosaic/UI/ColorConversion.hpp"

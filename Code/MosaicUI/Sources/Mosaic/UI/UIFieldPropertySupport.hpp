@@ -22,8 +22,8 @@ namespace Mosaic
     {
         // Parse "key:mods" format
         size_t colon = str.findFirstOf(':');
-        if (colon == String::noPosition)
-            return std::nullopt;
+        if (colon == String::InvalidIndex)
+            return nilOption;
 
         try
         {
@@ -36,7 +36,7 @@ namespace Mosaic
         }
         catch (...)
         {
-            return std::nullopt;
+            return nilOption;
         }
     }
 

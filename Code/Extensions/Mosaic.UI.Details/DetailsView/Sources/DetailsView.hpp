@@ -4,7 +4,7 @@
 #include "Mosaic/Core/Pointers.hpp"
 #include "Mosaic/Core/StringUtilities.hpp"
 #include "Mosaic/Core/TypeInfo/TypeRegistry.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Data/Decoder.hpp"
 #include "Mosaic/Extensions/ExtensionService.hpp"
 #include "Mosaic/Extensions/ExtensionSettings.hpp"

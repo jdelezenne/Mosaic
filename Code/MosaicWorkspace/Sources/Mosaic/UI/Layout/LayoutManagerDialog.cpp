@@ -43,7 +43,7 @@ namespace Mosaic::UI
                         .action = [this]() -> Optional<String>
                         {
                             isOpen = false;
-                            return std::nullopt;
+                            return nilOption;
                         }});
 
         auto thenable = windowService->showCustomDialog(

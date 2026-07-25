@@ -1,8 +1,7 @@
 #pragma once
 
 #include "Mosaic/Core/HashMap.hpp"
-#include "Mosaic/Core/String.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 #include <functional>
 #include <optional>
@@ -19,7 +18,7 @@ namespace Mosaic
         static void setCoreOrder(Vector<String> const& coreOrder);
 
         /// Get the order position of a core category (0 = first, 1 = second, etc.)
-        /// Returns std::nullopt for categories not in the core order
+        /// Returns nilOption for categories not in the core order
         static Optional<size_t> getCoreOrder(String const& categoryId);
 
         /// Register that an extension category should appear after another category

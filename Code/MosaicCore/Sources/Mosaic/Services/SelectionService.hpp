@@ -1,9 +1,9 @@
 #pragma once
 
 #include "Mosaic/Core/CallbackManager.hpp"
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Core/TypeInfo/TypeId.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Services/Service.hpp"
 
 #include <mutex>
@@ -154,7 +154,7 @@ namespace Mosaic
 
             if (currentSelection.isEmpty())
             {
-                return std::nullopt;
+                return nilOption;
             }
 
             return currentSelection.front();

@@ -192,7 +192,7 @@ namespace Mosaic::UI
                 String idLower = cmd->id;
                 titleLower = StringUtilities::toLower(titleLower);
                 idLower = StringUtilities::toLower(idLower);
-                if (titleLower.findFirst(searchLower) != String::noPosition || idLower.findFirst(searchLower) != String::noPosition)
+                if (titleLower.findFirst(searchLower) != String::InvalidIndex || idLower.findFirst(searchLower) != String::InvalidIndex)
                 {
                     filteredCommands.append(cmd);
                 }
@@ -310,7 +310,7 @@ namespace Mosaic::UI
 
             for (auto& [source, commands] : groupedCommands)
             {
-                sortedGroups.emplaceLast(std::move(source), std::move(commands));
+                sortedGroups.appendMake(std::move(source), std::move(commands));
             }
             std::sort(sortedGroups.begin(), sortedGroups.end(), [](auto const& a, auto const& b)
                       {

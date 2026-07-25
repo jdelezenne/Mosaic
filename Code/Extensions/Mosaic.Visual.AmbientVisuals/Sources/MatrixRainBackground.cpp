@@ -153,8 +153,8 @@ namespace Mosaic
         while (!column.charAges.isEmpty() &&
                (column.charAges.back() > 4.0f || column.characters.getCount() > static_cast<size_t>(column.trailLength * 3)))
         {
-            column.characters.popLast();
-            column.charAges.popLast();
+            column.characters.removeLast();
+            column.charAges.removeLast();
         }
 
         // Check if column should restart from top

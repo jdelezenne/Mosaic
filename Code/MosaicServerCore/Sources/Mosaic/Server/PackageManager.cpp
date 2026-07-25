@@ -64,7 +64,7 @@ namespace Mosaic::Server
         if (!isValidZipFile(packagePath))
         {
             logError("extractPackage", "Invalid ZIP file: " + packagePath);
-            return std::nullopt;
+            return nilOption;
         }
 
         String workingPath = extractPath;
@@ -87,7 +87,7 @@ namespace Mosaic::Server
                 deleteDirectory(workingPath);
             }
 
-            return std::nullopt;
+            return nilOption;
         }
 
         MOSAIC_LOG_INFO("PackageManager", "ZIP extraction successful, listing contents...");
@@ -119,13 +119,13 @@ namespace Mosaic::Server
                 deleteDirectory(workingPath);
             }
 
-            return std::nullopt;
+            return nilOption;
         }
 
         MOSAIC_LOG_INFO("PackageManager", "Found marketplace.json, attempting to read...");
 
         // Parse marketplace manifest
-        std::ifstream mktFile(marketplaceManifest.stdString());
+        std::ifstream mktFile{std::string(marketplaceManifest)};
         if (!mktFile.is_open())
         {
             logError("extractPackage", "Failed to open marketplace.json for reading: " + marketplaceManifest);
@@ -135,7 +135,7 @@ namespace Mosaic::Server
                 deleteDirectory(workingPath);
             }
 
-            return std::nullopt;
+            return nilOption;
         }
 
         String mktContent((std::istreambuf_iterator<char>(mktFile)), std::istreambuf_iterator<char>());
@@ -150,7 +150,7 @@ namespace Mosaic::Server
                 deleteDirectory(workingPath);
             }
 
-            return std::nullopt;
+            return nilOption;
         }
 
         MOSAIC_LOG_INFO("PackageManager", "Parsing marketplace.json manifest...");
@@ -166,7 +166,7 @@ namespace Mosaic::Server
                 deleteDirectory(workingPath);
             }
 
-            return std::nullopt;
+            return nilOption;
         }
 
         MOSAIC_LOG_INFO("PackageManager", "Successfully parsed marketplace.json for: {}", info.name);
@@ -183,7 +183,7 @@ namespace Mosaic::Server
                 deleteDirectory(workingPath);
             }
 
-            return std::nullopt;
+            return nilOption;
         }
 
         reportProgress(callback, "Processing images and icon", 0.7f);
@@ -303,7 +303,7 @@ namespace Mosaic::Server
             return result;
         }
 
-        std::ifstream file(manifestPath.stdString());
+        std::ifstream file{std::string(manifestPath)};
         if (!file.is_open())
         {
             result.addError("Cannot read extension.json");
@@ -365,7 +365,7 @@ namespace Mosaic::Server
             return result;
         }
 
-        std::ifstream file(manifestPath.stdString());
+        std::ifstream file{std::string(manifestPath)};
         if (!file.is_open())
         {
             result.addError("Cannot read marketplace.json");
@@ -495,7 +495,7 @@ namespace Mosaic::Server
             {
                 try
                 {
-                    std::ifstream mktFile(marketplaceManifestPath.stdString());
+                    std::ifstream mktFile{std::string(marketplaceManifestPath)};
                     String marketplaceContent((std::istreambuf_iterator<char>(mktFile)), std::istreambuf_iterator<char>());
                     PackageInfo marketplaceInfo = parseMarketplaceManifest(marketplaceContent);
 
@@ -545,7 +545,7 @@ namespace Mosaic::Server
             String extensionDir = packagesPath + "/" + extensionId;
             if (FileUtilities::exists(extensionDir))
             {
-                std::filesystem::remove_all(extensionDir.stdString());
+                std::filesystem::remove_all(std::string(extensionDir));
             }
 
             // Remove assets
@@ -591,7 +591,7 @@ namespace Mosaic::Server
             String assetDir = assetsPath + "/" + extensionId;
             if (FileUtilities::exists(assetDir))
             {
-                std::filesystem::remove_all(assetDir.stdString());
+                std::filesystem::remove_all(std::string(assetDir));
             }
 
             return true;
@@ -852,7 +852,7 @@ namespace Mosaic::Server
         MOSAIC_LOG_INFO("PackageManager", "unzip command found, proceeding with extraction");
 
         // Test if source file is readable
-        std::ifstream testFile(zipPath.stdString(), std::ios::binary);
+        std::ifstream testFile(std::string(zipPath), std::ios::binary);
         if (!testFile.is_open())
         {
             MOSAIC_LOG_ERROR("PackageManager", "Cannot read source file: {}", zipPath);
@@ -906,15 +906,15 @@ namespace Mosaic::Server
             MOSAIC_LOG_ERROR("PackageManager", "Command output: {}", output);
 
             // Try to determine the specific error
-            if (output.findFirst("cannot find zipfile directory") != String::noPosition)
+            if (output.findFirst("cannot find zipfile directory") != String::InvalidIndex)
             {
                 MOSAIC_LOG_ERROR("PackageManager", "FILE IS NOT A VALID ZIP ARCHIVE");
             }
-            else if (output.findFirst("bad zipfile offset") != String::noPosition)
+            else if (output.findFirst("bad zipfile offset") != String::InvalidIndex)
             {
                 MOSAIC_LOG_ERROR("PackageManager", "ZIP FILE IS CORRUPTED");
             }
-            else if (output.findFirst("cannot find or open") != String::noPosition)
+            else if (output.findFirst("cannot find or open") != String::InvalidIndex)
             {
                 MOSAIC_LOG_ERROR("PackageManager", "CANNOT ACCESS ZIP FILE - Check file path and permissions");
             }
@@ -1040,7 +1040,7 @@ namespace Mosaic::Server
             }
 
             // Read and parse marketplace manifest first
-            std::ifstream mktFile(marketplaceManifestPath.stdString());
+            std::ifstream mktFile{std::string(marketplaceManifestPath)};
             String marketplaceContent((std::istreambuf_iterator<char>(mktFile)), std::istreambuf_iterator<char>());
             mktFile.close();
 
@@ -1061,7 +1061,7 @@ namespace Mosaic::Server
             }
 
             // Step 2.2: Now read and parse the patched extension manifest
-            std::ifstream extFile(extensionManifestPath.stdString());
+            std::ifstream extFile{std::string(extensionManifestPath)};
             String extensionContent((std::istreambuf_iterator<char>(extFile)), std::istreambuf_iterator<char>());
             extFile.close();
 
@@ -1115,7 +1115,7 @@ namespace Mosaic::Server
                 {
                     // Extract just the filename
                     size_t lastSlash = marketplaceInfo.icon.findLastOf('/');
-                    String iconFilename = (lastSlash != String::noPosition) ? marketplaceInfo.icon.substring(lastSlash + 1) : marketplaceInfo.icon;
+                    String iconFilename = (lastSlash != String::InvalidIndex) ? String(marketplaceInfo.icon.substring(lastSlash + 1)) : String(marketplaceInfo.icon);
 
                     patchedExtension["icon"] = iconFilename;
 
@@ -1146,7 +1146,7 @@ namespace Mosaic::Server
 
             // Write patched extension.json
             String patchedManifestPath = buildPath + "/extension.json";
-            std::ofstream patchedFile(patchedManifestPath.stdString());
+            std::ofstream patchedFile{std::string(patchedManifestPath)};
             patchedFile << patchedExtension.dump(2);
             patchedFile.close();
 
@@ -1166,7 +1166,7 @@ namespace Mosaic::Server
                     // Copy entire module directory
                     try
                     {
-                        std::filesystem::copy(sourceModuleDir.stdString(), targetModuleDir.stdString(), std::filesystem::copy_options::recursive);
+                        std::filesystem::copy(std::string(sourceModuleDir), std::string(targetModuleDir), std::filesystem::copy_options::recursive);
                         filesToPackage.append(targetModuleDir);
                         MOSAIC_LOG_INFO("PackageManager", "Copied module directory: {}", moduleName);
                     }
@@ -1281,7 +1281,7 @@ namespace Mosaic::Server
 
     String PackageManager::fixupJsonContent(String const& jsonContent)
     {
-        std::string fixed = jsonContent.stdString();
+        std::string fixed = std::string(jsonContent);
 
         // Fix 1: Remove trailing commas before closing braces/brackets
         // This handles cases like: "key": "value",} or "item",]
@@ -1460,7 +1460,7 @@ namespace Mosaic::Server
         }
 
         // Read existing extension.json
-        std::ifstream extFile(extensionManifestPath.stdString());
+        std::ifstream extFile{std::string(extensionManifestPath)};
         if (!extFile.is_open())
         {
             logError("patchExtensionManifest", "Cannot read extension.json: " + extensionManifestPath);
@@ -1503,7 +1503,7 @@ namespace Mosaic::Server
                 {
                     // Extract just the filename for the extension.json
                     size_t lastSlash = marketplaceInfo.icon.findLastOf('/');
-                    String iconFilename = (lastSlash != String::noPosition) ? marketplaceInfo.icon.substring(lastSlash + 1) : marketplaceInfo.icon;
+                    String iconFilename = (lastSlash != String::InvalidIndex) ? String(marketplaceInfo.icon.substring(lastSlash + 1)) : String(marketplaceInfo.icon);
                     extensionJson["icon"] = iconFilename;
                 }
                 else
@@ -1514,7 +1514,7 @@ namespace Mosaic::Server
             }
 
             // Write the patched extension.json back to the file
-            std::ofstream outFile(extensionManifestPath.stdString());
+            std::ofstream outFile{std::string(extensionManifestPath)};
             if (!outFile.is_open())
             {
                 logError("patchExtensionManifest", "Cannot write to extension.json: " + extensionManifestPath);
@@ -1617,13 +1617,13 @@ namespace Mosaic::Server
         }
 
         // Should not have consecutive dots
-        if (id.findFirst("..") != String::noPosition)
+        if (id.findFirst("..") != String::InvalidIndex)
         {
             return false;
         }
 
         // Should have at least one dot (reverse domain format)
-        if (id.findFirstOf('.') == String::noPosition)
+        if (id.findFirstOf('.') == String::InvalidIndex)
         {
             return false;
         }
@@ -1709,7 +1709,7 @@ namespace Mosaic::Server
             {
                 // Extract filename from path
                 size_t lastSlash = info.icon.findLastOf('/');
-                String iconFilename = (lastSlash != String::noPosition) ? info.icon.substring(lastSlash + 1) : info.icon;
+                String iconFilename = (lastSlash != String::InvalidIndex) ? String(info.icon.substring(lastSlash + 1)) : String(info.icon);
 
                 String iconTargetPath = imageDir + "/" + iconFilename;
                 MOSAIC_LOG_INFO("PackageManager", "Copying icon: {} -> {}", iconSourcePath, iconTargetPath);
@@ -1754,7 +1754,7 @@ namespace Mosaic::Server
             {
                 // Extract filename from path
                 size_t lastSlash = imagePath.findLastOf('/');
-                String filename = (lastSlash != String::noPosition) ? imagePath.substring(lastSlash + 1) : imagePath;
+                String filename = (lastSlash != String::InvalidIndex) ? String(imagePath.substring(lastSlash + 1)) : String(imagePath);
 
                 String targetPath = imageDir + "/" + filename;
                 MOSAIC_LOG_INFO("PackageManager", "Copying image: {} -> {}", sourcePath, targetPath);

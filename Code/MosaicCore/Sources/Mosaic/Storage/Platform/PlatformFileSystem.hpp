@@ -57,7 +57,7 @@ namespace Mosaic
             while (!stack.isEmpty())
             {
                 String const current = stack.back();
-                stack.popLast();
+                stack.removeLast();
                 for (auto& e : Platform::FileSystem::list(current))
                 {
                     if (progress)

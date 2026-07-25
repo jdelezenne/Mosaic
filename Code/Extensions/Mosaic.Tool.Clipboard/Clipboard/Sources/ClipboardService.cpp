@@ -157,7 +157,7 @@ namespace Mosaic
 
                     for (auto it = history.begin(); it != history.end(); ++it)
                     {
-                        if (it->kind == ClipboardItemKind::Files && it->filePaths.stdVector() == paths.stdVector())
+                        if (it->kind == ClipboardItemKind::Files && it->filePaths == paths)
                         {
                             history.removeAt(it);
                             break;
@@ -398,8 +398,8 @@ namespace Mosaic
                                 auto isEmail = [](String const& s) -> bool
                                 {
                                     size_t at = s.findFirstOf('@');
-                                    size_t dot = s.findFirstOf('.', at == String::noPosition ? 0 : at);
-                                    return at != String::noPosition && dot != String::noPosition && at > 0 && dot > at + 1;
+                                    size_t dot = s.findFirstOf('.', at == String::InvalidIndex ? 0 : at);
+                                    return at != String::InvalidIndex && dot != String::InvalidIndex && at > 0 && dot > at + 1;
                                 };
                                 auto parseColor = [](String const& s, uint32_t& rgbaOut) -> bool
                                 {
@@ -453,7 +453,7 @@ namespace Mosaic
                             if (history.isEmpty() ||
                                 history.front().kind != item.kind ||
                                 (item.kind == ClipboardItemKind::Text && history.front().text != item.text) ||
-                                (item.kind == ClipboardItemKind::Files && history.front().filePaths.stdVector() != item.filePaths.stdVector()))
+                                (item.kind == ClipboardItemKind::Files && history.front().filePaths != item.filePaths))
                             {
                                 history.insert(history.begin(), std::move(item));
                                 if (history.getCount() > maxItems)
@@ -491,7 +491,7 @@ namespace Mosaic
 
     bool ClipboardService::readBinaryFile(String const& path, Vector<uint8>& out) const
     {
-        Mosaic::Vector<uint8> tmp;
+        Ark::Collections::Array<uint8> tmp;
         if (!FileUtilities::readFileToBytes(Path(path), tmp))
         {
             return false;
@@ -520,7 +520,7 @@ namespace Mosaic
             return true;
         try
         {
-            std::ifstream in(jsonPath.stdString());
+            std::ifstream in{std::string(jsonPath)};
             if (!in.is_open())
             {
                 return false;
@@ -599,7 +599,7 @@ namespace Mosaic
 
             for (auto const& filePath : FileUtilities::listFiles(Path(imagesDir)))
             {
-                String rel = String("images/") + String(filePath.filename().stdString());
+                String rel = String("images/") + String(std::string(filePath.filename()));
                 if (!referenced.contains(rel))
                 {
                     FileUtilities::remove(filePath);

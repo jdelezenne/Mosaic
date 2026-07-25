@@ -2,10 +2,9 @@
 
 #include "Mosaic/Builtins/Data/Palette.hpp"
 #include "Mosaic/Core/Assert.hpp"
-#include "Mosaic/Core/Optional.hpp"
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Core/TypeInfo/TypeInfo.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 namespace Mosaic::Data
 {

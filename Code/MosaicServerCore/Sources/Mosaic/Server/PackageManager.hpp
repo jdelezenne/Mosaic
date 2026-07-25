@@ -2,8 +2,7 @@
 
 #include "Mosaic/Core/Common.hpp"
 #include "Mosaic/Core/SortedMap.hpp"
-#include "Mosaic/Core/String.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 #include <functional>
 #include <optional>

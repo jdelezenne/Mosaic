@@ -1190,7 +1190,7 @@ namespace Mosaic::Atlas
 
                                 Network::HttpClient httpClient;
                                 httpClient.setBaseUrl(base);
-                                Mosaic::SortedMap<Mosaic::String, Mosaic::String> params;
+                                Mosaic::SortedMap<Ark::String, Ark::String> params;
                                 params["token"] = verifyToken;
                                 auto vresp = httpClient.getRequest("/api/v1/account/verify/status", params);
 

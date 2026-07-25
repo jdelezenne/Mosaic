@@ -110,7 +110,7 @@ namespace Mosaic
             }
         }
 
-        text = makeUnique<Data::Text>();
+        text = Mosaic::makeUnique<Data::Text>();
         text->encoding = detectEncoding(buffer);
 
         usize startOffset = 0;
@@ -137,7 +137,7 @@ namespace Mosaic
         if (isLargeFile)
         {
             text->length = fileSize;
-            bufferCache = makeUnique<TextBufferCache>(defaultChunkSize, defaultCacheSize);
+            bufferCache = Mosaic::makeUnique<TextBufferCache>(defaultChunkSize, defaultCacheSize);
             buildLineIndex();
         }
         else

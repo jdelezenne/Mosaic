@@ -14,7 +14,7 @@ namespace Mosaic::Png
         bool match = (size == sizeof(signature) && signature[0] == 0x89u && signature[1] == 'P' && signature[2] == 'N' && signature[3] == 'G' && signature[4] == 0x0Du && signature[5] == 0x0Au && signature[6] == 0x1Au && signature[7] == 0x0Au);
         if (!match)
         {
-            return std::nullopt;
+            return nilOption;
         }
 
         return Data::DataType{

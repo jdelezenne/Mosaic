@@ -1,6 +1,6 @@
 #include "WavEncoder.hpp"
 
-#include "Ark/Core/ByteOrder.hpp"
+#include "Ark/Collections/ByteOrder.hpp"
 #include "Mosaic/Storage/Stream.hpp"
 
 #include "Riff.hpp"
@@ -84,9 +84,10 @@ namespace Mosaic::Wav
         uint32 const dataSize = static_cast<uint32>(audio.frameCount * blockAlign);
 
         uint8 riffHeader[12];
-        Ark::ByteSwap::storeUInt32LE(riffHeader + 0, static_cast<uint32>(Riff::FourCc::Riff));
-        Ark::ByteSwap::storeUInt32LE(riffHeader + 4, 4 + 24 + 8 + dataSize);
-        Ark::ByteSwap::storeUInt32LE(riffHeader + 8, static_cast<uint32>(FourCc::Wave));
+        Ark::Collections::Slice<uint8> const riffBytes(riffHeader);
+        Ark::ByteSwap::storeUInt32LE(riffBytes.subslice(0), static_cast<uint32>(Riff::FourCc::Riff));
+        Ark::ByteSwap::storeUInt32LE(riffBytes.subslice(4), 4 + 24 + 8 + dataSize);
+        Ark::ByteSwap::storeUInt32LE(riffBytes.subslice(8), static_cast<uint32>(FourCc::Wave));
 
         if (stream.write(riffHeader, 12) != 12)
         {
@@ -94,14 +95,15 @@ namespace Mosaic::Wav
         }
 
         uint8 fmtChunk[24];
-        Ark::ByteSwap::storeUInt32LE(fmtChunk + 0, static_cast<uint32>(FourCc::Fmt));
-        Ark::ByteSwap::storeUInt32LE(fmtChunk + 4, 16);
-        Ark::ByteSwap::storeUInt16LE(fmtChunk + 8, audioFormat);
-        Ark::ByteSwap::storeUInt16LE(fmtChunk + 10, static_cast<uint16>(audio.channelCount));
-        Ark::ByteSwap::storeUInt32LE(fmtChunk + 12, static_cast<uint32>(audio.sampleRate));
-        Ark::ByteSwap::storeUInt32LE(fmtChunk + 16, static_cast<uint32>(byteRate));
-        Ark::ByteSwap::storeUInt16LE(fmtChunk + 20, static_cast<uint16>(blockAlign));
-        Ark::ByteSwap::storeUInt16LE(fmtChunk + 22, bitsPerSample);
+        Ark::Collections::Slice<uint8> const fmtBytes(fmtChunk);
+        Ark::ByteSwap::storeUInt32LE(fmtBytes.subslice(0), static_cast<uint32>(FourCc::Fmt));
+        Ark::ByteSwap::storeUInt32LE(fmtBytes.subslice(4), 16);
+        Ark::ByteSwap::storeUInt16LE(fmtBytes.subslice(8), audioFormat);
+        Ark::ByteSwap::storeUInt16LE(fmtBytes.subslice(10), static_cast<uint16>(audio.channelCount));
+        Ark::ByteSwap::storeUInt32LE(fmtBytes.subslice(12), static_cast<uint32>(audio.sampleRate));
+        Ark::ByteSwap::storeUInt32LE(fmtBytes.subslice(16), static_cast<uint32>(byteRate));
+        Ark::ByteSwap::storeUInt16LE(fmtBytes.subslice(20), static_cast<uint16>(blockAlign));
+        Ark::ByteSwap::storeUInt16LE(fmtBytes.subslice(22), bitsPerSample);
 
         if (stream.write(fmtChunk, 24) != 24)
         {
@@ -109,8 +111,9 @@ namespace Mosaic::Wav
         }
 
         uint8 dataHeader[8];
-        Ark::ByteSwap::storeUInt32LE(dataHeader + 0, static_cast<uint32>(FourCc::Data));
-        Ark::ByteSwap::storeUInt32LE(dataHeader + 4, dataSize);
+        Ark::Collections::Slice<uint8> const dataBytes(dataHeader);
+        Ark::ByteSwap::storeUInt32LE(dataBytes.subslice(0), static_cast<uint32>(FourCc::Data));
+        Ark::ByteSwap::storeUInt32LE(dataBytes.subslice(4), dataSize);
 
         if (stream.write(dataHeader, 8) != 8)
         {

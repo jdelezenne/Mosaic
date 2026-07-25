@@ -3,7 +3,7 @@
 #include "Mosaic/Storage/Stream.hpp"
 
 #include "Mosaic/Core/Pointers.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 namespace Mosaic
 {

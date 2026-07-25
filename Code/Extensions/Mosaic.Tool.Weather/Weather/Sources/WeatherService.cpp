@@ -643,12 +643,12 @@ namespace Mosaic
 
         if (res != CURLE_OK)
         {
-            throw std::runtime_error((String("CURL request failed: ") + String(curl_easy_strerror(res))).stdString());
+            throw std::runtime_error(std::string((String("CURL request failed: ") + String(curl_easy_strerror(res)))));
         }
 
         if (response.statusCode != 200)
         {
-            throw std::runtime_error((String("HTTP request failed with status: ") + StringUtilities::toString(response.statusCode)).stdString());
+            throw std::runtime_error(std::string((String("HTTP request failed with status: ") + StringUtilities::toString(response.statusCode))));
         }
 
         return response.data;

@@ -20,7 +20,7 @@ namespace Mosaic::Archive::Zip
                 {"zip"}),
             .create = []()
             {
-                return makeShared<ZipDecoder>();
+                return Mosaic::makeShared<ZipDecoder>();
             },
         };
 

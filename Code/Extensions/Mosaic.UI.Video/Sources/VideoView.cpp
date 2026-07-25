@@ -80,7 +80,7 @@ namespace Mosaic
                 uploadFrameTexture(f0.image);
                 // Seed recent frames buffer
                 recentFrames.removeAll();
-                recentFrames.pushBack(f0);
+                recentFrames.append(f0);
             }
         }
         return true;
@@ -349,7 +349,7 @@ namespace Mosaic
         if (decoder->readNextVideoFrame(vf))
         {
             playheadSec = vf.ptsSec;
-            recentFrames.pushBack(vf);
+            recentFrames.append(vf);
             if (recentFrames.getCount() > recentFramesMax)
             {
                 recentFrames.popFront();

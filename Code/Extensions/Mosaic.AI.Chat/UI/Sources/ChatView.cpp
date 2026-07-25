@@ -786,7 +786,7 @@ namespace Mosaic
 
                     for (auto* k : keywords)
                     {
-                        if (id.findFirst(k) != String::noPosition)
+                        if (id.findFirst(k) != String::InvalidIndex)
                         {
                             return true;
                         }
@@ -987,8 +987,8 @@ namespace Mosaic
 
                     for (auto& c : low)
                         c = (char)tolower(c);
-                    bool imageOnly = (low.findFirst("gpt-image") != String::noPosition);
-                    bool vision = (low.findFirst("gpt-5") != String::noPosition) || (low.findFirst("gpt-4o") != String::noPosition) || (low.findFirst("4.1") != String::noPosition) || (low.findFirst("omni") != String::noPosition) || (low.findFirst("o3") != String::noPosition);
+                    bool imageOnly = (low.findFirst("gpt-image") != String::InvalidIndex);
+                    bool vision = (low.findFirst("gpt-5") != String::InvalidIndex) || (low.findFirst("gpt-4o") != String::InvalidIndex) || (low.findFirst("4.1") != String::InvalidIndex) || (low.findFirst("omni") != String::InvalidIndex) || (low.findFirst("o3") != String::InvalidIndex);
 
                     if (imageOnly)
                         comboLabel += " (image)";
@@ -1688,7 +1688,7 @@ namespace Mosaic
                         }
                     }
                 }
-                imageSizes.emplaceLast(ImVec2(iw, ih));
+                imageSizes.appendMake(ImVec2(iw, ih));
                 imageBlockW = std::max(imageBlockW, iw);
                 imageBlockH += ih;
             }

@@ -491,7 +491,7 @@ namespace Mosaic::Spotify
                             if (artist.imageUrl.isEmpty() && artistInfoInFlight.getCount(artist.id) == 0)
                             {
                                 artistInfoInFlight.insert(artist.id);
-                                downloadFutures.emplaceLast(std::async(
+                                downloadFutures.appendMake(std::async(
                                     std::launch::async,
                                     [this, id = artist.id]()
                                     {
@@ -1198,8 +1198,8 @@ namespace Mosaic::Spotify
                               return asc ? (cmp < 0) : (cmp > 0);
                           }
                           // Release Date: compare YYYY prefix if present
-                          String ay = (a.releaseDate.getCount() >= 4) ? a.releaseDate.substring(0, 4) : String();
-                          String by = (b.releaseDate.getCount() >= 4) ? b.releaseDate.substring(0, 4) : String();
+                          String ay = (a.releaseDate.getCount() >= 4) ? String(a.releaseDate.substring(0, 4)) : String();
+                          String by = (b.releaseDate.getCount() >= 4) ? String(b.releaseDate.substring(0, 4)) : String();
                           int ia = ay.isEmpty() ? -1 : StringUtilities::toInt(ay);
                           int ib = by.isEmpty() ? -1 : StringUtilities::toInt(by);
                           if (ia == ib)
@@ -1209,7 +1209,7 @@ namespace Mosaic::Spotify
                           }
                           return asc ? (ia < ib) : (ia > ib);
                       });
-            // Copy back to Mosaic::Vector
+            // Copy back to Ark::Collections::Array
             for (auto const& alb : tmp)
             {
                 viewAlbums.append(alb);
@@ -1776,8 +1776,8 @@ namespace Mosaic::Spotify
                     {
                         // find next ", "
                         String delim = ", ";
-                        auto posOpt = artistsView.firstIndexOf(delim, start);
-                        usize end = posOpt.hasValue() ? posOpt.getValue() : artistsView.getCount();
+                        auto posOpt = artistsView.findFirst(delim, start);
+                        usize end = posOpt != String::InvalidIndex ? posOpt : artistsView.getCount();
                         String part = artistsView.substring(start, end - start);
                         if (idx > 0)
                         {
@@ -1791,7 +1791,7 @@ namespace Mosaic::Spotify
                             navigateToArtistByName(part);
                         }
                         ++idx;
-                        if (!posOpt.hasValue())
+                        if (posOpt == String::InvalidIndex)
                             break;
                         start = end + 2; // skip ", "
                     }
@@ -1821,7 +1821,7 @@ namespace Mosaic::Spotify
                 if (!track.addedAt.isEmpty())
                 {
                     // Show ISO date (YYYY-MM-DD) prefix if present
-                    String disp = track.addedAt.getCount() >= 10 ? track.addedAt.substring(0, 10) : track.addedAt;
+                    String disp = track.addedAt.getCount() >= 10 ? String(track.addedAt.substring(0, 10)) : String(track.addedAt);
                     ImGui::text(disp);
                 }
                 else
@@ -1860,7 +1860,7 @@ namespace Mosaic::Spotify
                 if (scrollMaxY - scrollY < 200.0f)
                 {
                     playlistTracksFetchInFlight = true;
-                    downloadFutures.emplaceLast(std::async(std::launch::async, [this]()
+                    downloadFutures.appendMake(std::async(std::launch::async, [this]()
                                                            {
                                                                if (activePlaylistId == "__liked_songs__")
                                                                {
@@ -1907,7 +1907,7 @@ namespace Mosaic::Spotify
             if (activeAlbum.artists.isEmpty() && !activeTrack.albumId.isEmpty())
             {
                 String fetchId = activeTrack.albumId;
-                downloadFutures.emplaceLast(std::async(
+                downloadFutures.appendMake(std::async(
                     std::launch::async,
                     [this, fetchId]()
                     {
@@ -1942,7 +1942,7 @@ namespace Mosaic::Spotify
                     // Always try to resolve detail; update both caches and active state
                     else
                     {
-                        downloadFutures.emplaceLast(std::async(
+                        downloadFutures.appendMake(std::async(
                             std::launch::async,
                             [this, id = targetAlbumId]()
                             {
@@ -2047,7 +2047,7 @@ namespace Mosaic::Spotify
                     if (ar.imageUrl.isEmpty() && artistInfoInFlight.getCount(ar.id) == 0)
                     {
                         artistInfoInFlight.insert(ar.id);
-                        downloadFutures.emplaceLast(std::async(
+                        downloadFutures.appendMake(std::async(
                             std::launch::async,
                             [this, id = ar.id, useAlbumArtists]()
                             {
@@ -2281,7 +2281,7 @@ namespace Mosaic::Spotify
         }
 
         // Clean up completed download futures to prevent memory accumulation
-        downloadFutures.removeIf(
+        downloadFutures.removeAllIf(
             [](std::future<void> const& future)
             {
                 return future.wait_for(std::chrono::seconds(0)) == std::future_status::ready;
@@ -2486,7 +2486,7 @@ namespace Mosaic::Spotify
                 if (hasHistory())
                 {
                     HistoryFrame f = history.back();
-                    history.popLast();
+                    history.removeLast();
 
                     viewMode = f.viewMode;
                     searchKind = f.searchKind;
@@ -3039,7 +3039,7 @@ namespace Mosaic::Spotify
             return true;
         }
         // Async download
-        downloadFutures.emplaceLast(std::async(
+        downloadFutures.appendMake(std::async(
             std::launch::async,
             [this, url]()
             {
@@ -3050,7 +3050,7 @@ namespace Mosaic::Spotify
                     return;
                 }
                 FileUtilities::ensureParentDirectory(Mosaic::Path(profileAvatarPath));
-                std::ofstream out(profileAvatarPath.stdString(), std::ios::binary);
+                std::ofstream out(std::string(profileAvatarPath), std::ios::binary);
                 if (!out.is_open())
                 {
                     return;
@@ -3097,7 +3097,7 @@ namespace Mosaic::Spotify
             imageInFlight.insert(key);
         }
 
-        downloadFutures.emplaceLast(std::async(
+        downloadFutures.appendMake(std::async(
             std::launch::async,
             [this, url, filePath, key]()
             {
@@ -3112,7 +3112,7 @@ namespace Mosaic::Spotify
                 }
 
                 FileUtilities::ensureParentDirectory(Mosaic::Path(filePath));
-                std::ofstream out(filePath.stdString(), std::ios::binary);
+                std::ofstream out(std::string(filePath), std::ios::binary);
                 if (!out.is_open())
                 {
                     std::lock_guard<std::mutex> lock(imageMutex);
@@ -3711,7 +3711,7 @@ namespace Mosaic::Spotify
                         resetPlaylistScrollPending = true;
                         playlistTracksFetchInFlight = true;
                         fetchedPlaylistTracksForId.removeAll();
-                        downloadFutures.emplaceLast(std::async(std::launch::async, [this]()
+                        downloadFutures.appendMake(std::async(std::launch::async, [this]()
                                                                {
                                                                    activePlaylistTracks = service->getSavedTracks(playlistOffset, playlistPageSize);
                                                                    int total = service->getSavedTracksTotal();
@@ -3735,7 +3735,7 @@ namespace Mosaic::Spotify
                         resetPlaylistScrollPending = true;
                         playlistTracksFetchInFlight = true;
                         fetchedPlaylistTracksForId.removeAll();
-                        downloadFutures.emplaceLast(std::async(std::launch::async, [this]()
+                        downloadFutures.appendMake(std::async(std::launch::async, [this]()
                                                                {
                                                                    activePlaylistTracks = service->getSavedTracks(playlistOffset, playlistPageSize);
                                                                    int total = service->getSavedTracksTotal();
@@ -3780,7 +3780,7 @@ namespace Mosaic::Spotify
                         resetPlaylistScrollPending = true;
                         playlistTracksFetchInFlight = true;
                         fetchedPlaylistTracksForId.removeAll();
-                        downloadFutures.emplaceLast(std::async(std::launch::async, [this, id = p.id]()
+                        downloadFutures.appendMake(std::async(std::launch::async, [this, id = p.id]()
                                                                {
                                                                    Vector<SpotifyService::Track> page = service->getPlaylistTracks(id, playlistOffset, playlistPageSize);
                                                                    activePlaylistTracks = page;
@@ -3818,7 +3818,7 @@ namespace Mosaic::Spotify
                         resetPlaylistScrollPending = true;
                         playlistTracksFetchInFlight = true;
                         fetchedPlaylistTracksForId.removeAll();
-                        downloadFutures.emplaceLast(std::async(std::launch::async, [this, id = p.id]()
+                        downloadFutures.appendMake(std::async(std::launch::async, [this, id = p.id]()
                                                                {
                                                                    Vector<SpotifyService::Track> page = service->getPlaylistTracks(id, playlistOffset, playlistPageSize);
                                                                    activePlaylistTracks = page;
@@ -3980,12 +3980,12 @@ namespace Mosaic::Spotify
         }
 
         savedInFlight.insert(trackId);
-        downloadFutures.emplaceLast(std::async(
+        downloadFutures.appendMake(std::async(
             std::launch::async,
             [this, trackId]()
             {
                 Vector<String> ids;
-                ids.pushBack(trackId);
+                ids.append(trackId);
                 auto response = service->areTracksSaved(ids);
                 bool saved = (!response.isEmpty() && response[0]);
                 {
@@ -4027,7 +4027,7 @@ namespace Mosaic::Spotify
         }
 
         albumArtInFlight.insert(albumId);
-        downloadFutures.emplaceLast(std::async(
+        downloadFutures.appendMake(std::async(
             std::launch::async,
             [this, albumId]()
             {
@@ -4062,7 +4062,7 @@ namespace Mosaic::Spotify
         }
 
         artistInfoInFlight.insert(artistId);
-        downloadFutures.emplaceLast(std::async(
+        downloadFutures.appendMake(std::async(
             std::launch::async,
             [this, artistId]()
             {
@@ -4145,7 +4145,7 @@ namespace Mosaic::Spotify
         activeArtist = {};
 
         artistAlbumsFetchInFlight = true;
-        downloadFutures.emplaceLast(std::async(
+        downloadFutures.appendMake(std::async(
             std::launch::async,
             [this]()
             {
@@ -4229,7 +4229,7 @@ namespace Mosaic::Spotify
         activePlaylistName = playlistName;
         viewMode = ViewMode::Playlist;
         activePlaylistTracks.removeAll();
-        downloadFutures.emplaceLast(
+        downloadFutures.appendMake(
             std::async(std::launch::async, [this, id = playlistId]()
                        {
                            activePlaylistTracks = service->getPlaylistTracks(id, 0, 100);

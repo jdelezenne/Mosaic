@@ -211,7 +211,7 @@ namespace Mosaic
                     if (ImGui::menuItem("Remove from Favorites"))
                     {
                         Vector<String> favorites = ExtensionSettings::get<Vector<String>>("navigation/favorites");
-                        favorites.removeIf([&](String const& s)
+                        favorites.removeAllIf([&](String const& s)
                                            {
                                                return s == item.tooltip;
                                            });
@@ -453,7 +453,7 @@ namespace Mosaic
 
                     NavigationItem const item{
                         .id = buildNavItemId(NavSection::Locations, path),
-                        .iconType = std::nullopt,
+                        .iconType = nilOption,
                         .iconPath = path,
                         .label = String(stem),
                         .tooltip = path,
@@ -524,7 +524,7 @@ namespace Mosaic
 
                         NavigationItem const item{
                             .id = buildNavItemId(NavSection::Recent, path),
-                            .iconType = std::nullopt,
+                            .iconType = nilOption,
                             .iconPath = path,
                             .label = stem,
                             .tooltip = path,
@@ -639,7 +639,7 @@ namespace Mosaic
 
                     NavigationItem const item{
                         .id = buildNavItemId(NavSection::Favorites, path),
-                        .iconType = std::nullopt,
+                        .iconType = nilOption,
                         .iconPath = path,
                         .label = stem,
                         .tooltip = path,
@@ -786,7 +786,7 @@ namespace Mosaic
             target = systemService->resolvePath(target);
         }
 
-        favorites.removeIf([&](String const& s)
+        favorites.removeAllIf([&](String const& s)
                            {
                                return s == target;
                            });

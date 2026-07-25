@@ -2,7 +2,7 @@
 #include "AsepriteFormat.hpp"
 
 #include "Mosaic/Builtins/Data/Image.hpp"
-#include "Ark/Core/ByteOrder.hpp"
+#include "Ark/Collections/ByteOrder.hpp"
 #include "Mosaic/Storage/BinaryReader.hpp"
 #include "Mosaic/Storage/MemoryStream.hpp"
 
@@ -149,7 +149,9 @@ namespace Mosaic::Aseprite
             return false;
         }
 
-        uint16 const length = Ark::ByteSwap::loadUInt16LE(data + offset);
+        Ark::Collections::Slice<uint8 const> const chunk(data, size);
+
+        uint16 const length = Ark::ByteSwap::loadUInt16LE(chunk.subslice(offset));
         offset += 2;
 
         if (offset + length > size)
@@ -169,11 +171,13 @@ namespace Mosaic::Aseprite
             return false;
         }
 
-        uint32 const newPaletteSize = Ark::ByteSwap::loadUInt32LE(data + offset);
+        Ark::Collections::Slice<uint8 const> const chunk(data, size);
+
+        uint32 const newPaletteSize = Ark::ByteSwap::loadUInt32LE(chunk.subslice(offset));
         offset += 4;
-        uint32 const firstColorIndex = Ark::ByteSwap::loadUInt32LE(data + offset);
+        uint32 const firstColorIndex = Ark::ByteSwap::loadUInt32LE(chunk.subslice(offset));
         offset += 4;
-        uint32 const lastColorIndex = Ark::ByteSwap::loadUInt32LE(data + offset);
+        uint32 const lastColorIndex = Ark::ByteSwap::loadUInt32LE(chunk.subslice(offset));
         offset += 4;
         offset += 8;
 
@@ -194,7 +198,7 @@ namespace Mosaic::Aseprite
                 return false;
             }
 
-            uint16 const flags = Ark::ByteSwap::loadUInt16LE(data + offset);
+            uint16 const flags = Ark::ByteSwap::loadUInt16LE(chunk.subslice(offset));
             offset += 2;
 
             uint32 const colorIndex = firstColorIndex + i;
@@ -251,15 +255,17 @@ namespace Mosaic::Aseprite
             return false;
         }
 
-        cel.layerIndex = Ark::ByteSwap::loadUInt16LE(data + offset);
+        Ark::Collections::Slice<uint8 const> const chunk(data, size);
+
+        cel.layerIndex = Ark::ByteSwap::loadUInt16LE(chunk.subslice(offset));
         offset += 2;
-        cel.x = static_cast<int16>(Ark::ByteSwap::loadUInt16LE(data + offset));
+        cel.x = static_cast<int16>(Ark::ByteSwap::loadUInt16LE(chunk.subslice(offset)));
         offset += 2;
-        cel.y = static_cast<int16>(Ark::ByteSwap::loadUInt16LE(data + offset));
+        cel.y = static_cast<int16>(Ark::ByteSwap::loadUInt16LE(chunk.subslice(offset)));
         offset += 2;
         cel.opacity = data[offset];
         offset += 1;
-        cel.celType = Ark::ByteSwap::loadUInt16LE(data + offset);
+        cel.celType = Ark::ByteSwap::loadUInt16LE(chunk.subslice(offset));
         offset += 2;
         offset += 7;
 
@@ -270,9 +276,9 @@ namespace Mosaic::Aseprite
                 return false;
             }
 
-            cel.width = Ark::ByteSwap::loadUInt16LE(data + offset);
+            cel.width = Ark::ByteSwap::loadUInt16LE(chunk.subslice(offset));
             offset += 2;
-            cel.height = Ark::ByteSwap::loadUInt16LE(data + offset);
+            cel.height = Ark::ByteSwap::loadUInt16LE(chunk.subslice(offset));
             offset += 2;
 
             if (cel.width == 0 || cel.height == 0)
@@ -431,7 +437,7 @@ namespace Mosaic::Aseprite
             return Data::DecoderError::UnsupportedFormat;
         }
 
-        image = makeUnique<Data::Image>();
+        image = Mosaic::makeUnique<Data::Image>();
         Data::Palette palette;
 
         if (header.depth == static_cast<uint16>(ColorDepth::Indexed))
@@ -445,6 +451,7 @@ namespace Mosaic::Aseprite
         usize const framePixelBytes = pixelCount * 4;
 
         usize offset = sizeof(AsepriteHeader);
+        Ark::Collections::Slice<uint8 const> const fileBytes(data.asPointer(), data.getCount());
         for (uint16 frameIdx = 0; frameIdx < header.frames && offset < data.getCount(); ++frameIdx)
         {
             if (offset + sizeof(AsepriteFrameHeader) > data.getCount())
@@ -456,16 +463,16 @@ namespace Mosaic::Aseprite
             
             AsepriteFrameHeader frameHeader;
             usize frameHeaderOffset = offset;
-            frameHeader.size = Ark::ByteSwap::loadUInt32LE(data.asPointer() + frameHeaderOffset);
+            frameHeader.size = Ark::ByteSwap::loadUInt32LE(fileBytes.subslice(frameHeaderOffset));
             frameHeaderOffset += 4;
-            frameHeader.magic = Ark::ByteSwap::loadUInt16LE(data.asPointer() + frameHeaderOffset);
+            frameHeader.magic = Ark::ByteSwap::loadUInt16LE(fileBytes.subslice(frameHeaderOffset));
             frameHeaderOffset += 2;
-            frameHeader.oldChunks = Ark::ByteSwap::loadUInt16LE(data.asPointer() + frameHeaderOffset);
+            frameHeader.oldChunks = Ark::ByteSwap::loadUInt16LE(fileBytes.subslice(frameHeaderOffset));
             frameHeaderOffset += 2;
-            frameHeader.duration = Ark::ByteSwap::loadUInt16LE(data.asPointer() + frameHeaderOffset);
+            frameHeader.duration = Ark::ByteSwap::loadUInt16LE(fileBytes.subslice(frameHeaderOffset));
             frameHeaderOffset += 2;
             frameHeaderOffset += 2;
-            frameHeader.chunks = Ark::ByteSwap::loadUInt32LE(data.asPointer() + frameHeaderOffset);
+            frameHeader.chunks = Ark::ByteSwap::loadUInt32LE(fileBytes.subslice(frameHeaderOffset));
 
             if (frameHeader.magic != AseFrameMagic)
             {
@@ -486,8 +493,8 @@ namespace Mosaic::Aseprite
                     break;
                 }
 
-                uint32 const chunkSize = Ark::ByteSwap::loadUInt32LE(data.asPointer() + offset);
-                uint16 const chunkType = Ark::ByteSwap::loadUInt16LE(data.asPointer() + offset + 4);
+                uint32 const chunkSize = Ark::ByteSwap::loadUInt32LE(fileBytes.subslice(offset));
+                uint16 const chunkType = Ark::ByteSwap::loadUInt16LE(fileBytes.subslice(offset + 4));
 
                 if (chunkSize < 6 || offset + chunkSize > data.getCount())
                 {
@@ -569,7 +576,7 @@ namespace Mosaic::Aseprite
         fb.stride = img.stride;
         fb.format = img.format;
         fb.data = imageBuffer.asPointer() + frameOffset;
-        return Result<Data::FrameBuffer, Data::DecoderError>::success(fb);
+        return Result<Data::FrameBuffer, Data::DecoderError>(fb);
     }
 }
 

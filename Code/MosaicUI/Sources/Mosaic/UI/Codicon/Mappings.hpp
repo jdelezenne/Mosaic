@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Mosaic/Core/HashMap.hpp"
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/UI/Codicon/Constants.hpp"
 
 namespace Mosaic::UI::Codicon

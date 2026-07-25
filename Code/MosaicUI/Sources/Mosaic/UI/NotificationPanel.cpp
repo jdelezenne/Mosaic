@@ -2,7 +2,7 @@
 
 #include "Mosaic/Core/Assert.hpp"
 #include "Mosaic/Core/SortedSet.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Platform/SystemService.hpp"
 #include "Mosaic/Services/ServiceContainer.hpp"
 
@@ -1121,7 +1121,7 @@ namespace Mosaic::UI
         toast.duration = durationSeconds;
         toast.isPersistent = persistent;
         toast.dismissible = persistent;
-        toastQueue.pushBack(toast);
+        toastQueue.append(toast);
     }
 
     void NotificationPanel::removeToastByNotificationId(String const& notificationId)

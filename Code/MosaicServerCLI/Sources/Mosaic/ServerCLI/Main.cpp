@@ -1,5 +1,4 @@
-#include "Mosaic/Core/String.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Platform/SystemService.hpp"
 #include "Mosaic/Storage/FileUtilities.hpp"
 
@@ -49,7 +48,7 @@ namespace Mosaic
     {
         while (g_state.history.getCount() > g_state.maxHistory)
         {
-            g_state.history.removeAt(g_state.history.begin());
+            g_state.history.removeAt(0);
         }
     }
 
@@ -57,7 +56,7 @@ namespace Mosaic
     {
         while (g_state.logs.getCount() > g_state.maxLogs)
         {
-            g_state.logs.removeAt(g_state.logs.begin());
+            g_state.logs.removeAt(0);
         }
     }
 
@@ -74,7 +73,7 @@ namespace Mosaic
 
         try
         {
-            std::ofstream ofs(g_state.stateFilePath.stdString());
+            std::ofstream ofs{std::string(g_state.stateFilePath)};
             if (ofs.is_open())
             {
                 ofs << json.dump(2);
@@ -95,7 +94,7 @@ namespace Mosaic
                     cmds.push_back(c);
                 }
 
-                std::ofstream ofs(g_state.commandsFilePath.stdString());
+                std::ofstream ofs{std::string(g_state.commandsFilePath)};
                 if (ofs.is_open())
                 {
                     ofs << cmds.dump(2);
@@ -119,7 +118,7 @@ namespace Mosaic
                     item["text"] = e.text;
                     logs.push_back(item);
                 }
-                std::ofstream ofs(g_state.logsFilePath.stdString());
+                std::ofstream ofs{std::string(g_state.logsFilePath)};
                 if (ofs.is_open())
                 {
                     ofs << logs.dump(2);
@@ -143,7 +142,7 @@ namespace Mosaic
 
         try
         {
-            std::ifstream ifs(g_state.stateFilePath.stdString());
+            std::ifstream ifs{std::string(g_state.stateFilePath)};
             if (!ifs.is_open())
             {
                 return;
@@ -170,7 +169,7 @@ namespace Mosaic
         {
             try
             {
-                std::ifstream ifs(g_state.commandsFilePath.stdString());
+                std::ifstream ifs{std::string(g_state.commandsFilePath)};
                 if (ifs.is_open())
                 {
                     std::stringstream ss;
@@ -194,7 +193,7 @@ namespace Mosaic
         {
             try
             {
-                std::ifstream ifs(g_state.logsFilePath.stdString());
+                std::ifstream ifs{std::string(g_state.logsFilePath)};
                 if (ifs.is_open())
                 {
                     std::stringstream ss;
@@ -235,7 +234,7 @@ namespace Mosaic
 
     Vector<String> split(String const& line)
     {
-        std::string lineStr = line.stdString();
+        std::string lineStr = std::string(line);
         Vector<String> tokens;
         std::istringstream iss(lineStr);
         std::string token;
@@ -292,7 +291,7 @@ namespace Mosaic
         if (sock < 0)
         {
             std::cerr << "Failed to connect to " << host << ":" << port << "\n";
-            return std::nullopt;
+            return nilOption;
         }
 
         std::ostringstream req;
@@ -317,7 +316,7 @@ namespace Mosaic
         {
             std::cerr << "Failed to send request\n";
             close(sock);
-            return std::nullopt;
+            return nilOption;
         }
 
         String response;
@@ -337,14 +336,14 @@ namespace Mosaic
         // Parse response
         HttpResult result;
         usize const statusEnd = response.findFirst("\r\n");
-        if (statusEnd == String::noPosition)
+        if (statusEnd == String::InvalidIndex)
         {
-            return std::nullopt;
+            return nilOption;
         }
 
         String const statusLine = response.substring(0, statusEnd);
         {
-            std::istringstream ss(statusLine.stdString());
+            std::istringstream ss{std::string(statusLine)};
             std::string httpVersion;
             ss >> httpVersion;
             ss >> result.statusCode;
@@ -356,9 +355,9 @@ namespace Mosaic
         }
 
         usize const headerEnd = response.findFirst("\r\n\r\n");
-        if (headerEnd == String::noPosition)
+        if (headerEnd == String::InvalidIndex)
         {
-            return std::nullopt;
+            return nilOption;
         }
 
         result.body = response.substring(headerEnd + 4);
@@ -583,7 +582,7 @@ namespace Mosaic
             {
                 if (cursor > 0 && !buffer.isEmpty())
                 {
-                    buffer.removeAt(buffer.begin() + static_cast<long>(cursor - 1));
+                    buffer.removeAt(cursor - 1);
                     cursor--;
                     redrawPrompt(prompt, buffer, cursor);
                 }
@@ -645,7 +644,7 @@ namespace Mosaic
             }
             else if (isprint(static_cast<unsigned char>(c)))
             {
-                buffer.insert(buffer.begin() + static_cast<long>(cursor), c);
+                buffer.insert(cursor, c);
                 cursor++;
                 redrawPrompt(prompt, buffer, cursor);
             }
@@ -941,7 +940,7 @@ int main(int argc, char* argv[])
             // trim leading spaces
             while (!query.isEmpty() && (query.front() == ' ' || query.front() == '\t'))
             {
-                query.removeAt(query.begin());
+                query.removeAt(0);
             }
 
             auto const path = String("/api/v1/search?q=") + urlEncode(query);

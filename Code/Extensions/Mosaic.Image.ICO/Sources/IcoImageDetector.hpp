@@ -1,5 +1,5 @@
 #include "Mosaic/Builtins/Data/Image.hpp"
-#include "Ark/Core/ByteOrder.hpp"
+#include "Ark/Collections/ByteOrder.hpp"
 #include "Mosaic/Data/DataSource.hpp"
 #include "Mosaic/Data/DataType.hpp"
 
@@ -12,9 +12,10 @@ namespace Mosaic::Ico
             return false;
         }
 
-        uint16 const rsv = Ark::ByteSwap::loadUInt16LE(p + 0);
-        uint16 const typ = Ark::ByteSwap::loadUInt16LE(p + 2);
-        uint16 const cnt = Ark::ByteSwap::loadUInt16LE(p + 4);
+        Ark::Collections::Slice<uint8 const> const bytes(p, n);
+        uint16 const rsv = Ark::ByteSwap::loadUInt16LE(bytes.subslice(0));
+        uint16 const typ = Ark::ByteSwap::loadUInt16LE(bytes.subslice(2));
+        uint16 const cnt = Ark::ByteSwap::loadUInt16LE(bytes.subslice(4));
 
         return (rsv == 0 && (typ == 1 || typ == 2) && cnt > 0);
     }
@@ -34,7 +35,7 @@ namespace Mosaic::Ico
             return nilOption;
         }
 
-        uint16 const type = Ark::ByteSwap::loadUInt16LE(header + 2);
+        uint16 const type = Ark::ByteSwap::loadUInt16LE(Ark::Collections::Slice<uint8 const>(header).subslice(2));
 
         if (type == 1u)
         {

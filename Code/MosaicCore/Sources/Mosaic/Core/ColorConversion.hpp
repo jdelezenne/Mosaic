@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Mosaic/Core/Color.hpp"
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 namespace Mosaic
 {

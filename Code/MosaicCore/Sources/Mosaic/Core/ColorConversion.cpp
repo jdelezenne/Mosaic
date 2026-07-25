@@ -1,6 +1,6 @@
 #include "Mosaic/Core/ColorConversion.hpp"
 #include "Mosaic/Core/ColorNames.hpp"
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Core/StringUtilities.hpp"
 
 #include <algorithm>
@@ -37,7 +37,7 @@ namespace Mosaic
 
         // Check for color name with alpha modifier: "colorname@alpha" or "colorname@percentage%"
         size_t atPos = colorString.findFirstOf('@');
-        if (atPos != String::noPosition && atPos > 0 && atPos < colorString.getCount() - 1)
+        if (atPos != String::InvalidIndex && atPos > 0 && atPos < colorString.getCount() - 1)
         {
             String colorName = colorString.substring(0, atPos);
             String alphaStr = colorString.substring(atPos + 1);

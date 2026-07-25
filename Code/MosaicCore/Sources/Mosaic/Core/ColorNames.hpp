@@ -3,8 +3,7 @@
 #include "Mosaic/Core/Color.hpp"
 #include "Mosaic/Core/Common.hpp"
 #include "Mosaic/Core/HashMap.hpp"
-#include "Mosaic/Core/String.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 
 #include <optional>
 

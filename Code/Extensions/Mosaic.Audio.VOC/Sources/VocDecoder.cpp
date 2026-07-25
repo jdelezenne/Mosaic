@@ -105,14 +105,14 @@ namespace Mosaic::Voc
                 int64 const blockDataOffset = source.stream->getPosition();
                 uint32 const dataBytes = blockSize - sizeof(SoundDataBlock);
                 
-                dataBlocks.append({blockDataOffset, static_cast<int64>(dataBytes)});
+                dataBlocks.appendMake(blockDataOffset, static_cast<int64>(dataBytes));
                 totalSamples += static_cast<int64>(dataBytes);
             }
             else if (blockHdr.type == static_cast<uint8>(BlockType::SoundDataContinuation))
             {
                 int64 const blockDataOffset = source.stream->getPosition();
                 
-                dataBlocks.append({blockDataOffset, static_cast<int64>(blockSize)});
+                dataBlocks.appendMake(blockDataOffset, static_cast<int64>(blockSize));
                 totalSamples += static_cast<int64>(blockSize);
             }
             else if (blockHdr.type == static_cast<uint8>(BlockType::NewSoundData))
@@ -133,7 +133,7 @@ namespace Mosaic::Voc
                 int32 const bytesPerSample = bits / 8;
                 if (bytesPerSample > 0 && channels > 0)
                 {
-                    dataBlocks.append({blockDataOffset, static_cast<int64>(dataBytes)});
+                    dataBlocks.appendMake(blockDataOffset, static_cast<int64>(dataBytes));
                     totalSamples += static_cast<int64>(dataBytes) / static_cast<int64>(bytesPerSample);
                 }
             }

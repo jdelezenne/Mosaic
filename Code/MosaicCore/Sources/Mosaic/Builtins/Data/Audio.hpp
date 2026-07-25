@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Mosaic/Core/HashMap.hpp"
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Core/TypeInfo/TypeInfo.hpp"
 #include "Mosaic/Core/Types.hpp"
 

@@ -684,14 +684,14 @@ namespace Mosaic
         float nz)
     {
         // Triangle 1
-        vertices.insert(vertices.end(), {x1, y1, z1, 0.0f, 0.0f, nx, ny, nz});
-        vertices.insert(vertices.end(), {x2, y2, z2, 1.0f, 0.0f, nx, ny, nz});
-        vertices.insert(vertices.end(), {x3, y3, z3, 1.0f, 1.0f, nx, ny, nz});
+        vertices.append({x1, y1, z1, 0.0f, 0.0f, nx, ny, nz});
+        vertices.append({x2, y2, z2, 1.0f, 0.0f, nx, ny, nz});
+        vertices.append({x3, y3, z3, 1.0f, 1.0f, nx, ny, nz});
 
         // Triangle 2
-        vertices.insert(vertices.end(), {x1, y1, z1, 0.0f, 0.0f, nx, ny, nz});
-        vertices.insert(vertices.end(), {x3, y3, z3, 1.0f, 1.0f, nx, ny, nz});
-        vertices.insert(vertices.end(), {x4, y4, z4, 0.0f, 1.0f, nx, ny, nz});
+        vertices.append({x1, y1, z1, 0.0f, 0.0f, nx, ny, nz});
+        vertices.append({x3, y3, z3, 1.0f, 1.0f, nx, ny, nz});
+        vertices.append({x4, y4, z4, 0.0f, 1.0f, nx, ny, nz});
     }
 
     void MazeBackground::renderMazeGeometry()

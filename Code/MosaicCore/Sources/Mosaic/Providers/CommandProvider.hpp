@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Mosaic/Commands/CommandRegistry.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Providers/Provider.hpp"
 
 namespace Mosaic

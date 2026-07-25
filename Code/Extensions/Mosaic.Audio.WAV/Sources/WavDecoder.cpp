@@ -173,7 +173,7 @@ namespace Mosaic::Wav
                             String val(reinterpret_cast<char const*>(v.asPointer()), reinterpret_cast<char const*>(v.asPointer()) + v.getCount());
                             while (!val.isEmpty() && (val.back() == '\0' || val.back() == '\n' || val.back() == '\r'))
                             {
-                                val.popLast();
+                                val.removeLast();
                             }
                             audio->metadata[key] = val;
                         }

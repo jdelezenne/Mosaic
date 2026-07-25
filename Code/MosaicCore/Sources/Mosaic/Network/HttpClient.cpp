@@ -41,11 +41,11 @@ namespace Mosaic::Network
 
             if (!header.isEmpty())
             {
-                auto colonPos = header.firstIndexOf(':');
-                if (colonPos.hasValue())
+                auto colonPos = header.findFirst(':');
+                if (colonPos != String::InvalidIndex)
                 {
-                    String name = header.substring(0, colonPos.getValue());
-                    String value = header.substring(colonPos.getValue() + 1);
+                    String name = header.substring(0, colonPos);
+                    String value = header.substring(colonPos + 1);
 
                     // Trim whitespace
                     StringUtilities::trim(name);

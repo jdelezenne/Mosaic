@@ -69,7 +69,7 @@ namespace Mosaic::Server
     Optional<DatabaseExtension> MarketplaceService::getExtension(String const& id)
     {
         if (!database)
-            return std::nullopt;
+            return nilOption;
 
         return database->getExtension(id);
     }
@@ -106,7 +106,7 @@ namespace Mosaic::Server
             while (start <= s.getCount())
             {
                 size_t pos = s.findFirstOf('+', start);
-                String token = (pos == String::noPosition) ? s.substring(start) : s.substring(start, pos - start);
+                String token = (pos == String::InvalidIndex) ? String(s.substring(start)) : String(s.substring(start, pos - start));
                 // to lower
                 std::transform(token.begin(), token.end(), token.begin(), [](unsigned char c)
                                {
@@ -114,7 +114,7 @@ namespace Mosaic::Server
                                });
                 if (!token.isEmpty())
                     terms.append(token);
-                if (pos == String::noPosition)
+                if (pos == String::InvalidIndex)
                     break;
                 start = pos + 1;
             }
@@ -127,7 +127,7 @@ namespace Mosaic::Server
 
             for (auto const& t : terms)
             {
-                if (haystackLower.findFirstOf(t) != String::noPosition)
+                if (haystackLower.findFirstOf(t) != String::InvalidIndex)
                     return true;
             }
 
@@ -217,15 +217,15 @@ namespace Mosaic::Server
                 String lowerError = error;
                 std::transform(lowerError.begin(), lowerError.end(), lowerError.begin(), ::tolower);
 
-                if (lowerError.findFirst("zip") != String::noPosition || lowerError.findFirst("extract") != String::noPosition)
+                if (lowerError.findFirst("zip") != String::InvalidIndex || lowerError.findFirst("extract") != String::InvalidIndex)
                     hasZipError = true;
-                if (lowerError.findFirst("extension.json") != String::noPosition)
+                if (lowerError.findFirst("extension.json") != String::InvalidIndex)
                     hasMissingExtensionManifest = true;
-                if (lowerError.findFirst("json") != String::noPosition || lowerError.findFirst("parse") != String::noPosition)
+                if (lowerError.findFirst("json") != String::InvalidIndex || lowerError.findFirst("parse") != String::InvalidIndex)
                     hasJsonParseError = true;
-                if (lowerError.findFirst("marketplace.json") != String::noPosition || lowerError.findFirst("no id found") != String::noPosition)
+                if (lowerError.findFirst("marketplace.json") != String::InvalidIndex || lowerError.findFirst("no id found") != String::InvalidIndex)
                     hasMissingMarketplaceData = true;
-                if (lowerError.findFirst("corrupted") != String::noPosition || lowerError.findFirst("invalid") != String::noPosition)
+                if (lowerError.findFirst("corrupted") != String::InvalidIndex || lowerError.findFirst("invalid") != String::InvalidIndex)
                     hasCorruptedFile = true;
             }
 

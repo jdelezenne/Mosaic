@@ -185,25 +185,25 @@ namespace Mosaic
                         ImGui::text(prefix);
                         ImGui::separator();
                         if (!d.mountPoint.isEmpty())
-                            props.emplaceLast("Mount", d.mountPoint);
+                            props.appendMake("Mount", d.mountPoint);
                         if (!d.filesystem.isEmpty())
-                            props.emplaceLast("Filesystem", d.filesystem);
+                            props.appendMake("Filesystem", d.filesystem);
                         if (d.totalBytes > 0)
                         {
                             char tb[64];
                             StringUtilities::safeFormat(tb, sizeof(tb), "%.2f GB", (double)d.totalBytes / (1024.0 * 1024.0 * 1024.0));
-                            props.emplaceLast("Total", tb);
+                            props.appendMake("Total", tb);
                         }
 
                         if (d.freeBytes > 0)
                         {
                             char fb[64];
                             StringUtilities::safeFormat(fb, sizeof(fb), "%.2f GB", (double)d.freeBytes / (1024.0 * 1024.0 * 1024.0));
-                            props.emplaceLast("Free", fb);
+                            props.appendMake("Free", fb);
                             uint64 used = d.totalBytes > d.freeBytes ? d.totalBytes - d.freeBytes : 0;
                             char ub[64];
                             StringUtilities::safeFormat(ub, sizeof(ub), "%.2f GB", (double)used / (1024.0 * 1024.0 * 1024.0));
-                            props.emplaceLast("Used", ub);
+                            props.appendMake("Used", ub);
                         }
                         renderInspectorLikeTable(prefix.asPointer(), props, [prefix, props]()
                                                  {
@@ -264,16 +264,16 @@ namespace Mosaic
                     {
                         auto const& g = gpus[selGpuRow];
                         if (!g.model.isEmpty())
-                            props.emplaceLast("Model", g.model);
+                            props.appendMake("Model", g.model);
                         if (!g.vendor.isEmpty())
-                            props.emplaceLast("Vendor", g.vendor);
+                            props.appendMake("Vendor", g.vendor);
                         if (!g.driverVersion.isEmpty())
-                            props.emplaceLast("Driver", g.driverVersion);
+                            props.appendMake("Driver", g.driverVersion);
                         if (g.vramBytes > 0)
                         {
                             char v[64];
                             StringUtilities::safeFormat(v, sizeof(v), "%.2f GB", (double)g.vramBytes / (1024.0 * 1024.0 * 1024.0));
-                            props.emplaceLast("VRAM", v);
+                            props.appendMake("VRAM", v);
                         }
                         renderInspectorLikeTable("GPU", props, [props]()
                                                  {
@@ -304,13 +304,13 @@ namespace Mosaic
                             auto m = sys->getMachineInfo();
 
                             if (!m.modelName.isEmpty())
-                                rows.emplaceLast("Model Name", m.modelName);
+                                rows.appendMake("Model Name", m.modelName);
 
                             if (!m.modelIdentifier.isEmpty())
-                                rows.emplaceLast("Model Identifier", m.modelIdentifier);
+                                rows.appendMake("Model Identifier", m.modelIdentifier);
 
                             if (!m.modelNumber.isEmpty())
-                                rows.emplaceLast("Model Number", m.modelNumber);
+                                rows.appendMake("Model Number", m.modelNumber);
                         }
                     }
                     renderInspectorLikeTable(
@@ -323,11 +323,11 @@ namespace Mosaic
                                 Vector<std::pair<String, String>> head;
                                 auto m = sys->getMachineInfo();
                                 if (!m.modelName.isEmpty())
-                                    head.emplaceLast("Model Name", m.modelName);
+                                    head.appendMake("Model Name", m.modelName);
                                 if (!m.modelIdentifier.isEmpty())
-                                    head.emplaceLast("Model Identifier", m.modelIdentifier);
+                                    head.appendMake("Model Identifier", m.modelIdentifier);
                                 if (!m.modelNumber.isEmpty())
-                                    head.emplaceLast("Model Number", m.modelNumber);
+                                    head.appendMake("Model Number", m.modelNumber);
                                 copyRowsWithHeader(label, head);
                             }
                             else
@@ -395,14 +395,14 @@ namespace Mosaic
         if (category == 0 || category == 1)
         {
             CpuInfo const cpu = sys->getCpuInfo();
-            rows.emplaceLast("CPU Model", cpu.model);
+            rows.appendMake("CPU Model", cpu.model);
             if (!cpu.vendor.isEmpty())
-                rows.emplaceLast("Vendor", cpu.vendor);
-            rows.emplaceLast("Cores", StringUtilities::toString(cpu.coreCount));
-            rows.emplaceLast("Threads", StringUtilities::toString(cpu.threadCount));
+                rows.appendMake("Vendor", cpu.vendor);
+            rows.appendMake("Cores", StringUtilities::toString(cpu.coreCount));
+            rows.appendMake("Threads", StringUtilities::toString(cpu.threadCount));
             char buf[64];
             StringUtilities::safeFormat(buf, sizeof(buf), "%.2f GHz", cpu.maxFrequencyGhz);
-            rows.emplaceLast("Max Frequency", buf);
+            rows.appendMake("Max Frequency", buf);
         }
         // Overview and Memory
         if (category == 0 || category == 2)
@@ -414,16 +414,16 @@ namespace Mosaic
             };
             char total[64];
             StringUtilities::safeFormat(total, sizeof(total), "%.2f GB", gb(mem.totalBytes));
-            rows.emplaceLast("Memory Total", total);
+            rows.appendMake("Memory Total", total);
             if (mem.freeBytes > 0)
             {
                 char freeb[64];
                 StringUtilities::safeFormat(freeb, sizeof(freeb), "%.2f GB", gb(mem.freeBytes));
-                rows.emplaceLast("Memory Free", freeb);
+                rows.appendMake("Memory Free", freeb);
                 uint64 used = mem.totalBytes > mem.freeBytes ? mem.totalBytes - mem.freeBytes : 0;
                 char usedb[64];
                 StringUtilities::safeFormat(usedb, sizeof(usedb), "%.2f GB", gb(used));
-                rows.emplaceLast("Memory Used", usedb);
+                rows.appendMake("Memory Used", usedb);
             }
         }
         // Overview and GPU
@@ -433,21 +433,21 @@ namespace Mosaic
             if (gpus.isEmpty())
             {
                 if (category != 0)
-                    rows.emplaceLast("GPUs", "No information");
+                    rows.appendMake("GPUs", "No information");
             }
             for (size_t i = 0; i < gpus.getCount(); ++i)
             {
                 GpuInfo const& g = gpus[i];
                 String idx = StringUtilities::toString(i + 1);
                 if (!g.model.isEmpty())
-                    rows.emplaceLast(String("GPU ").append(idx).append(" Model"), g.model);
+                    rows.appendMake(String("GPU ").append(idx).append(" Model"), g.model);
                 if (!g.vendor.isEmpty())
-                    rows.emplaceLast(String("GPU ").append(idx).append(" Vendor"), g.vendor);
+                    rows.appendMake(String("GPU ").append(idx).append(" Vendor"), g.vendor);
                 if (g.vramBytes > 0)
                 {
                     char vram[64];
                     StringUtilities::safeFormat(vram, sizeof(vram), "%.2f GB", (double)g.vramBytes / (1024.0 * 1024.0 * 1024.0));
-                    rows.emplaceLast(String("GPU ").append(idx).append(" VRAM"), vram);
+                    rows.appendMake(String("GPU ").append(idx).append(" VRAM"), vram);
                 }
             }
         }
@@ -458,7 +458,7 @@ namespace Mosaic
             if (disks.isEmpty())
             {
                 if (category != 0)
-                    rows.emplaceLast("Storage", "No devices");
+                    rows.appendMake("Storage", "No devices");
             }
             uint64 totalAll = 0, freeAll = 0;
 
@@ -469,20 +469,20 @@ namespace Mosaic
                 freeAll += d.freeBytes;
                 String prefix = d.name.isEmpty() ? String("Disk ") + StringUtilities::toString(i + 1) : d.name;
                 if (!d.mountPoint.isEmpty())
-                    rows.emplaceLast(prefix + " Mount", d.mountPoint);
+                    rows.appendMake(prefix + " Mount", d.mountPoint);
                 if (!d.filesystem.isEmpty())
-                    rows.emplaceLast(prefix + " FS", d.filesystem);
+                    rows.appendMake(prefix + " FS", d.filesystem);
                 if (d.totalBytes > 0)
                 {
                     char tb[64];
                     snprintf(tb, sizeof(tb), "%.2f GB", (double)d.totalBytes / (1024.0 * 1024.0 * 1024.0));
-                    rows.emplaceLast(prefix + " Total", tb);
+                    rows.appendMake(prefix + " Total", tb);
                 }
                 if (d.freeBytes > 0)
                 {
                     char fb[64];
                     snprintf(fb, sizeof(fb), "%.2f GB", (double)d.freeBytes / (1024.0 * 1024.0 * 1024.0));
-                    rows.emplaceLast(prefix + " Free", fb);
+                    rows.appendMake(prefix + " Free", fb);
                 }
             }
 
@@ -491,8 +491,8 @@ namespace Mosaic
                 char tt[64], ff[64];
                 snprintf(tt, sizeof(tt), "%.2f GB", (double)totalAll / (1024.0 * 1024.0 * 1024.0));
                 snprintf(ff, sizeof(ff), "%.2f GB", (double)freeAll / (1024.0 * 1024.0 * 1024.0));
-                rows.emplaceLast("Storage Total", tt);
-                rows.emplaceLast("Storage Free", ff);
+                rows.appendMake("Storage Total", tt);
+                rows.appendMake("Storage Free", ff);
             }
         }
         return rows;
@@ -506,9 +506,9 @@ namespace Mosaic
         if (category == 0)
         {
             OSInfo const os = sys->getOSInfo();
-            rows.emplaceLast("OS", os.name);
-            rows.emplaceLast("Version", os.version);
-            rows.emplaceLast("Build", os.build);
+            rows.appendMake("OS", os.name);
+            rows.appendMake("Version", os.version);
+            rows.appendMake("Build", os.build);
         }
         else if (category == 1)
         {
@@ -523,16 +523,16 @@ namespace Mosaic
                 {
                     size_t eq = e.findFirstOf('=');
 
-                    if (eq != String::noPosition)
-                        cachedEnvRows.emplaceLast(e.substring(0, eq), e.substring(eq + 1));
+                    if (eq != String::InvalidIndex)
+                        cachedEnvRows.appendMake(e.substring(0, eq), e.substring(eq + 1));
                     else
-                        cachedEnvRows.emplaceLast(e, "");
+                        cachedEnvRows.appendMake(e, "");
 
                     if (++n >= 50)
                         break;
                 }
                 if (cachedEnvRows.isEmpty())
-                    cachedEnvRows.emplaceLast("Environment", "No variables");
+                    cachedEnvRows.appendMake("Environment", "No variables");
                 envDirty = false;
             }
             rows = cachedEnvRows;
@@ -543,10 +543,10 @@ namespace Mosaic
             auto* sysService = tryGetService<Mosaic::SystemService>();
             if (sysService)
             {
-                rows.emplaceLast("Home", sysService->getEnvironmentVariable("HOME"));
-                rows.emplaceLast("Temp", sysService->getTempDirectory());
-                rows.emplaceLast("System", sysService->getSystemDirectory());
-                rows.emplaceLast("Executable", sysService->getExecutableDirectory());
+                rows.appendMake("Home", sysService->getEnvironmentVariable("HOME"));
+                rows.appendMake("Temp", sysService->getTempDirectory());
+                rows.appendMake("System", sysService->getSystemDirectory());
+                rows.appendMake("Executable", sysService->getExecutableDirectory());
             }
         }
         return rows;

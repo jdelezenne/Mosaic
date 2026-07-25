@@ -1,8 +1,8 @@
 #pragma once
 
-#include "Mosaic/Core/String.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Ark/Strings/UUID.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Data/DataService.hpp"
 #include "Mosaic/Services/SettingsService.hpp"
 #include "Mosaic/UI/SearchBox.hpp"

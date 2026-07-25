@@ -1,39 +1,45 @@
 #pragma once
 
-#include "Mosaic/Core/Optional.hpp"
+#include "Ark/Core/Types.hpp"
+
 #include "Mosaic/Core/StdLib.hpp"
 
-#include <cstddef>
-#include <cstdint>
+#include <exception>
+#include <future>
+#include <initializer_list>
+#include <mutex>
+#include <stdexcept>
+#include <thread>
+#include <tuple>
+#include <utility>
+#include <variant>
 
 namespace Mosaic
 {
-    // Integer types
-    using int8 = std::int8_t;
-    using uint8 = std::uint8_t;
-    using int16 = std::int16_t;
-    using uint16 = std::uint16_t;
-    using int32 = std::int32_t;
-    using uint32 = std::uint32_t;
-    using int64 = std::int64_t;
-    using uint64 = std::uint64_t;
+    using Ark::int16;
+    using Ark::int32;
+    using Ark::int64;
+    using Ark::int8;
+    using Ark::uint16;
+    using Ark::uint32;
+    using Ark::uint64;
+    using Ark::uint8;
 
-    // Size types
-    using usize = std::size_t;
-    using isize = std::ptrdiff_t;
-    using intptr = std::intptr_t;
-    using uintptr = std::uintptr_t;
+    using Ark::intptr;
+    using Ark::isize;
+    using Ark::uintptr;
+    using Ark::usize;
 
     using byte = uint8;
 
     template <typename Ep>
     using InitializerList = std::initializer_list<Ep>;
 
-    template <typename... Types>
-    using Variant = std::variant<Types...>;
-
     template <typename First, typename Second>
     using Pair = std::pair<First, Second>;
+
+    template <typename... Types>
+    using Variant = std::variant<Types...>;
 
     template <typename... Types>
     using Tuple = std::tuple<Types...>;

@@ -2,7 +2,7 @@
 
 #include "Mosaic/Core/Pointers.hpp"
 #include "Mosaic/Core/TypeInfo/TypeInfo.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Data/DataHandle.hpp"
 #include "Mosaic/Data/DataSource.hpp"
 #include "Mosaic/Data/DataType.hpp"

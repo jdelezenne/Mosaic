@@ -15,13 +15,13 @@ namespace Mosaic
         // Try to get app data directory from SystemService (exactly like SettingsService does)
         auto& systemService = getService<SystemService>();
         String const appDataDir = systemService.getAppDataDirectory(appName);
-        std::filesystem::path subdirPath = std::filesystem::path(appDataDir.stdString()) / subdirectoryName.stdString();
+        std::filesystem::path subdirPath = std::filesystem::path(std::string(appDataDir)) / std::string(subdirectoryName);
         return subdirPath.string();
 
         // Fallback to temp directory if SystemService unavailable
         try
         {
-            std::filesystem::path tempDir = std::filesystem::temp_directory_path() / ("mosaic-" + subdirectoryName).stdString();
+            std::filesystem::path tempDir = std::filesystem::temp_directory_path() / std::string(("mosaic-" + subdirectoryName));
             return tempDir.string();
         }
         catch (const std::exception& e)

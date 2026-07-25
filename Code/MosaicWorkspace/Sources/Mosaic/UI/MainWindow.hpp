@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Mosaic/Core/CallbackManager.hpp"
-#include "Mosaic/Core/Vector.hpp"
+#include "Mosaic/Core/Foundation.hpp"
 #include "Mosaic/Extensions/ExtensionService.hpp"
 #include "Mosaic/Platform/SystemService.hpp"
 #include "Mosaic/Services/NavigationService.hpp"

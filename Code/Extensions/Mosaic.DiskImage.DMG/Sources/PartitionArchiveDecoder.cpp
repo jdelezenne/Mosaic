@@ -174,11 +174,11 @@ namespace Mosaic
                 }
                 if (!ptype.isEmpty())
                 {
-                    if (ptype.findFirst("Apple_HFS") != String::noPosition)
+                    if (ptype.findFirst("Apple_HFS") != String::InvalidIndex)
                     {
                         name += ".hfs";
                     }
-                    else if (ptype.findFirst("Apple_APFS") != String::noPosition)
+                    else if (ptype.findFirst("Apple_APFS") != String::InvalidIndex)
                     {
                         name += ".apfs";
                     }
@@ -191,7 +191,7 @@ namespace Mosaic
                 ae.size = byteLength;
                 ae.compressedSize = byteLength;
                 ae.mode = 0644u;
-                result.emplaceLast(std::move(ae));
+                result.appendMake(std::move(ae));
             }
 
             return result;
@@ -297,7 +297,7 @@ namespace Mosaic
             ae.size = byteLength;
             ae.compressedSize = byteLength;
             ae.mode = 0644u;
-            result.emplaceLast(std::move(ae));
+            result.appendMake(std::move(ae));
         }
 
         return result;

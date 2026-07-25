@@ -586,7 +586,7 @@ namespace Mosaic::Flic
             return Data::DecoderError::InvalidData;
         }
 
-        image = makeUnique<Data::Image>();
+        image = Mosaic::makeUnique<Data::Image>();
 
         frameBuffers.resize(frameCount);
         colormaps.resize(frameCount);
@@ -646,7 +646,7 @@ namespace Mosaic::Flic
             }
             frame.image.palette = palette;
 
-            image->frames.pushBack(frame);
+            image->frames.append(frame);
         }
 
         return makeSuccess<Data::DecoderError>();

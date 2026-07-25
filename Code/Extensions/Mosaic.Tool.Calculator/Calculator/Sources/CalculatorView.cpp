@@ -96,7 +96,7 @@ namespace Mosaic
                 {
                     display = "0";
                 }
-                if (display.findFirstOf('.') == String::noPosition)
+                if (display.findFirstOf('.') == String::InvalidIndex)
                 {
                     hasDecimalPoint = false;
                 }
@@ -325,7 +325,7 @@ namespace Mosaic
             display = formatNumber(result);
             currentOperation = '\0';
             waitingForOperand = true;
-            hasDecimalPoint = display.findFirstOf('.') != String::noPosition;
+            hasDecimalPoint = display.findFirstOf('.') != String::InvalidIndex;
         }
         else
         {
@@ -408,10 +408,10 @@ namespace Mosaic
         String result = oss.str();
 
         // Remove trailing zeros
-        if (result.findFirstOf('.') != String::noPosition)
+        if (result.findFirstOf('.') != String::InvalidIndex)
         {
             auto const lastNonZero = result.findLastNotOf('0');
-            if (lastNonZero != String::noPosition)
+            if (lastNonZero != String::InvalidIndex)
             {
                 result.removeRange(lastNonZero + 1);
             }

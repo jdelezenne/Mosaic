@@ -20,7 +20,7 @@ namespace Mosaic
                 {"tar", "tgz", "gz", "txz", "xz"}),
             .create = []()
             {
-                return makeShared<TarDecoder>();
+                return Mosaic::makeShared<TarDecoder>();
             },
         };
 

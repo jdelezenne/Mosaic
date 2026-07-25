@@ -298,7 +298,7 @@ namespace Mosaic
             }
 
             // Read whole file into memory (required for stbi_load_gif_from_memory)
-            std::ifstream in(path.stdString(), std::ios::binary);
+            std::ifstream in(std::string(path), std::ios::binary);
             if (!in)
             {
                 return result;
