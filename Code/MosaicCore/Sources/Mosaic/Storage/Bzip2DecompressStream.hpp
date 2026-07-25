@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Mosaic/Compression/Bzip2.hpp"
+#include "Ark/Compression/Bzip2.hpp"
 #include "Mosaic/Core/Vector.hpp"
 #include "Mosaic/Storage/Stream.hpp"
 
@@ -44,14 +44,14 @@ namespace Mosaic
             }
             decompressed.resize(outCapacity);
             usize actual = 0;
-            Compression::Bzip2Params params{
+            Ark::Compression::Bzip2Params params{
                 .input = compressed.asPointer(),
                 .inputSize = compressed.getCount(),
                 .output = decompressed.asMutablePointer(),
                 .outputCapacity = decompressed.getCount(),
                 .outputSize = &actual,
             };
-            if (!Compression::bzip2Decompress(params))
+            if (!Ark::Compression::bzip2Decompress(params))
             {
                 return false;
             }

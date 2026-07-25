@@ -2,7 +2,7 @@
 #include "TarStructures.hpp"
 
 #include "Mosaic/Builtins/Data/Archive.hpp"
-#include "Mosaic/Compression/Gzip.hpp"
+#include "Ark/Compression/Gzip.hpp"
 #include "Mosaic/Compression/Xz.hpp"
 #include "Mosaic/Core/Logging.hpp"
 #include "Mosaic/Core/StringUtilities.hpp"
@@ -265,7 +265,7 @@ namespace Mosaic
                     outBuf.resize(cap);
                     usize outSize = 0;
 
-                    if (Compression::gzipDecompress(Compression::GzipParams{input.asMutablePointer(), input.getCount(), outBuf.asMutablePointer(), outBuf.getCount(), &outSize}))
+                    if (Ark::Compression::gzipDecompress(Ark::Compression::GzipParams{input.asMutablePointer(), input.getCount(), outBuf.asMutablePointer(), outBuf.getCount(), &outSize}))
                     {
                         outBuf.resize(outSize);
                         workingStream = makeShared<MemoryStream>(std::move(outBuf));

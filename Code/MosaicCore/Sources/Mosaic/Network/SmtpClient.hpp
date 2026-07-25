@@ -49,6 +49,5 @@ namespace Mosaic::Network
         bool sendLine(TcpSocket& sock, String const& line);
         String readLine(TcpSocket& sock);
         bool maybeStartTls(TcpSocket& sock, String const& ehloResponse, String& outError);
-        // Base64 helpers moved to Mosaic::Base64
     };
 }

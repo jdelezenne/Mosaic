@@ -1,6 +1,6 @@
 #include "UdifStream.hpp"
 #include "DmgStructures.hpp"
-#include "Mosaic/Compression/Deflate.hpp"
+#include "Ark/Compression/Deflate.hpp"
 #include "Mosaic/Core/String.hpp"
 
 #include <algorithm>
@@ -150,9 +150,9 @@ namespace Mosaic
                     }
                     Vector<uint8> decomp(static_cast<size_t>(c.outLength));
                     usize written = 0;
-                    Compression::DeflateParams p{comp.asPointer(), comp.getCount(), decomp.asMutablePointer(), decomp.getCount(), &written, false};
+                    Ark::Compression::DeflateParams p{comp.asPointer(), comp.getCount(), decomp.asMutablePointer(), decomp.getCount(), &written, false};
 
-                    if (!Compression::deflateDecompress(p))
+                    if (!Ark::Compression::deflateDecompress(p))
                     {
                         return false;
                     }

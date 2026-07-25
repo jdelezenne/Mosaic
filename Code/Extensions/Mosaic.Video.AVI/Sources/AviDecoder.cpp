@@ -1,7 +1,7 @@
 #include "AviDecoder.hpp"
 
 #include "Mosaic/Builtins/Data/Video.hpp"
-#include "Mosaic/Core/ByteOrder.hpp"
+#include "Ark/Core/ByteOrder.hpp"
 #include "Mosaic/Storage/Stream.hpp"
 
 #include "AviStructures.hpp"
@@ -77,7 +77,7 @@ namespace Mosaic::Avi
                 if (source.stream->seek(list.dataOffset, StreamSeekOrigin::Begin) &&
                     source.stream->read(tp, 4) == 4)
                 {
-                    uint32 type = ByteOrder::readU32LE(tp);
+                    uint32 type = Ark::ByteSwap::loadUInt32LE(tp);
 
                     if (type == static_cast<uint32>(Avi::FourCc::Hdrl))
                     {
@@ -105,7 +105,7 @@ namespace Mosaic::Avi
                             if (source.stream->seek(strl.dataOffset, StreamSeekOrigin::Begin) &&
                                 source.stream->read(st, sizeof(st)) == sizeof(st))
                             {
-                                uint32 stType = ByteOrder::readU32LE(st);
+                                uint32 stType = Ark::ByteSwap::loadUInt32LE(st);
                                 if (stType == static_cast<uint32>(Avi::FourCc::Strl))
                                 {
                                     Riff::Chunk strh = {};
@@ -139,12 +139,12 @@ namespace Mosaic::Avi
                                             {
                                                 if (sf.getCount() >= static_cast<size_t>(52))
                                                 {
-                                                    redMask = ByteOrder::readU32LE(sf.asPointer() + 40);
-                                                    greenMask = ByteOrder::readU32LE(sf.asPointer() + 44);
-                                                    blueMask = ByteOrder::readU32LE(sf.asPointer() + 48);
+                                                    redMask = Ark::ByteSwap::loadUInt32LE(sf.asPointer() + 40);
+                                                    greenMask = Ark::ByteSwap::loadUInt32LE(sf.asPointer() + 44);
+                                                    blueMask = Ark::ByteSwap::loadUInt32LE(sf.asPointer() + 48);
                                                     if (sf.getCount() >= static_cast<size_t>(56))
                                                     {
-                                                        alphaMask = ByteOrder::readU32LE(sf.asPointer() + 52);
+                                                        alphaMask = Ark::ByteSwap::loadUInt32LE(sf.asPointer() + 52);
                                                     }
                                                 }
                                             }
@@ -180,7 +180,7 @@ namespace Mosaic::Avi
                 uint8 tp[4] = {};
                 if (source.stream->seek(movi.dataOffset, StreamSeekOrigin::Begin) &&
                     source.stream->read(tp, 4) == 4 &&
-                    ByteOrder::readU32LE(tp) == static_cast<uint32>(Avi::FourCc::Movi))
+                    Ark::ByteSwap::loadUInt32LE(tp) == static_cast<uint32>(Avi::FourCc::Movi))
                 {
                     int maxFrames = 3;
                     int decoded = 0;
@@ -200,10 +200,10 @@ namespace Mosaic::Avi
                             for (size_t i = 0; i < entryCount && decoded < maxFrames; ++i)
                             {
                                 size_t const off = i * sizeof(Avi::AviOldIndexEntry);
-                                uint32 chunkId = ByteOrder::readU32LE(idata.asPointer() + off + 0);
-                                [[maybe_unused]] uint32 flags = ByteOrder::readU32LE(idata.asPointer() + off + 4);
-                                uint32 offset = ByteOrder::readU32LE(idata.asPointer() + off + 8);
-                                uint32 size = ByteOrder::readU32LE(idata.asPointer() + off + 12);
+                                uint32 chunkId = Ark::ByteSwap::loadUInt32LE(idata.asPointer() + off + 0);
+                                [[maybe_unused]] uint32 flags = Ark::ByteSwap::loadUInt32LE(idata.asPointer() + off + 4);
+                                uint32 offset = Ark::ByteSwap::loadUInt32LE(idata.asPointer() + off + 8);
+                                uint32 size = Ark::ByteSwap::loadUInt32LE(idata.asPointer() + off + 12);
 
                                 char d = static_cast<char>((chunkId >> 24) & 0xFF);
                                 char c2 = static_cast<char>((chunkId >> 16) & 0xFF);

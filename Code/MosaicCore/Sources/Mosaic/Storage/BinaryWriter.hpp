@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Mosaic/Core/ByteOrder.hpp"
+#include "Ark/Core/ByteOrder.hpp"
 #include "Mosaic/Storage/Stream.hpp"
 
 #include <cstring>
@@ -11,10 +11,10 @@ namespace Mosaic
     {
     private:
         Stream& stream;
-        Endianness byteOrder;
+        Ark::ByteOrder byteOrder;
 
     public:
-        BinaryWriter(Stream& stream, Endianness order)
+        BinaryWriter(Stream& stream, Ark::ByteOrder order)
             : stream(stream)
             , byteOrder(order)
         {
@@ -22,20 +22,20 @@ namespace Mosaic
 
         static BinaryWriter littleEndian(Stream& stream)
         {
-            return BinaryWriter(stream, Endianness::Little);
+            return BinaryWriter(stream, Ark::ByteOrder::LittleEndian);
         }
 
         static BinaryWriter bigEndian(Stream& stream)
         {
-            return BinaryWriter(stream, Endianness::Big);
+            return BinaryWriter(stream, Ark::ByteOrder::BigEndian);
         }
 
-        Endianness getByteOrder() const
+        Ark::ByteOrder getByteOrder() const
         {
             return byteOrder;
         }
 
-        void setByteOrder(Endianness order)
+        void setByteOrder(Ark::ByteOrder order)
         {
             byteOrder = order;
         }
@@ -58,13 +58,13 @@ namespace Mosaic
         bool writeUInt16(uint16 value)
         {
             uint8 buffer[2];
-            if (byteOrder == Endianness::Little)
+            if (byteOrder == Ark::ByteOrder::LittleEndian)
             {
-                ByteOrder::writeU16LE(buffer, value);
+                Ark::ByteSwap::storeUInt16LE(buffer, value);
             }
             else
             {
-                ByteOrder::writeU16BE(buffer, value);
+                Ark::ByteSwap::storeUInt16BE(buffer, value);
             }
 
             return writeBytes(buffer, sizeof(buffer));
@@ -78,13 +78,13 @@ namespace Mosaic
         bool writeUInt32(uint32 value)
         {
             uint8 buffer[4];
-            if (byteOrder == Endianness::Little)
+            if (byteOrder == Ark::ByteOrder::LittleEndian)
             {
-                ByteOrder::writeU32LE(buffer, value);
+                Ark::ByteSwap::storeUInt32LE(buffer, value);
             }
             else
             {
-                ByteOrder::writeU32BE(buffer, value);
+                Ark::ByteSwap::storeUInt32BE(buffer, value);
             }
 
             return writeBytes(buffer, sizeof(buffer));
@@ -98,27 +98,13 @@ namespace Mosaic
         bool writeUInt64(uint64 value)
         {
             uint8 buffer[8];
-            if (byteOrder == Endianness::Little)
+            if (byteOrder == Ark::ByteOrder::LittleEndian)
             {
-                buffer[0] = static_cast<uint8>(value & 0xFF);
-                buffer[1] = static_cast<uint8>((value >> 8) & 0xFF);
-                buffer[2] = static_cast<uint8>((value >> 16) & 0xFF);
-                buffer[3] = static_cast<uint8>((value >> 24) & 0xFF);
-                buffer[4] = static_cast<uint8>((value >> 32) & 0xFF);
-                buffer[5] = static_cast<uint8>((value >> 40) & 0xFF);
-                buffer[6] = static_cast<uint8>((value >> 48) & 0xFF);
-                buffer[7] = static_cast<uint8>((value >> 56) & 0xFF);
+                Ark::ByteSwap::storeUInt64LE(buffer, value);
             }
             else
             {
-                buffer[0] = static_cast<uint8>((value >> 56) & 0xFF);
-                buffer[1] = static_cast<uint8>((value >> 48) & 0xFF);
-                buffer[2] = static_cast<uint8>((value >> 40) & 0xFF);
-                buffer[3] = static_cast<uint8>((value >> 32) & 0xFF);
-                buffer[4] = static_cast<uint8>((value >> 24) & 0xFF);
-                buffer[5] = static_cast<uint8>((value >> 16) & 0xFF);
-                buffer[6] = static_cast<uint8>((value >> 8) & 0xFF);
-                buffer[7] = static_cast<uint8>(value & 0xFF);
+                Ark::ByteSwap::storeUInt64BE(buffer, value);
             }
 
             return writeBytes(buffer, sizeof(buffer));
@@ -132,13 +118,13 @@ namespace Mosaic
         bool writeFloat(float value)
         {
             uint8 buffer[4];
-            if (byteOrder == Endianness::Little)
+            if (byteOrder == Ark::ByteOrder::LittleEndian)
             {
-                ByteOrder::writeFloatLE(buffer, value);
+                Ark::ByteSwap::storeFloatLE(buffer, value);
             }
             else
             {
-                ByteOrder::writeFloatBE(buffer, value);
+                Ark::ByteSwap::storeFloatBE(buffer, value);
             }
 
             return writeBytes(buffer, sizeof(buffer));
@@ -152,4 +138,3 @@ namespace Mosaic
         }
     };
 }
-

@@ -1,7 +1,6 @@
 #include "VocEncoder.hpp"
 #include "VocStructures.hpp"
 
-#include "Mosaic/Core/ByteOrder.hpp"
 #include "Mosaic/Storage/Stream.hpp"
 
 namespace Mosaic::Voc

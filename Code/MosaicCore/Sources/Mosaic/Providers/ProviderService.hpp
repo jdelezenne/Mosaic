@@ -2,7 +2,7 @@
 
 #include "Mosaic/Core/CallbackManager.hpp"
 #include "Mosaic/Core/Logging.hpp"
-#include "Mosaic/Core/UUID.hpp"
+#include "Ark/Strings/UUID.hpp"
 #include "Mosaic/Providers/Provider.hpp"
 #include "Mosaic/Services/Service.hpp"
 
@@ -29,7 +29,7 @@ namespace Mosaic
         HashMap<Module*, Vector<std::unique_ptr<Provider>>> moduleProviders;
 
         // Module => owning extension id (set by ExtensionService post-load)
-        HashMap<Module*, UUID> moduleOwners;
+        HashMap<Module*, Ark::UUID> moduleOwners;
 
         // Callbacks for provider events using CallbackManager
         Delegate<void(Provider* provider, TypeId typeId, String const& typeName)> onRegisteredCallbacks;
@@ -192,9 +192,9 @@ namespace Mosaic
         Vector<Provider*> getAllProviders() const;
 
         // Ownership mapping hooks (called by ExtensionService)
-        void setModuleOwner(Module* module, UUID const& extensionId);
+        void setModuleOwner(Module* module, Ark::UUID const& extensionId);
 
         // Resolve owning extension id for a provider if known
-        Optional<UUID> getProviderExtensionId(Provider* provider) const;
+        Optional<Ark::UUID> getProviderExtensionId(Provider* provider) const;
     };
 }

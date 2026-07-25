@@ -14,7 +14,7 @@ namespace Mosaic::Palettes
             return Data::DecoderError::IoError;
         }
 
-        BinaryReader reader(*stream, Endianness::Little);
+        BinaryReader reader(*stream, Ark::ByteOrder::LittleEndian);
 
         uint32 riffSignature;
         if (!reader.readUInt32(riffSignature))

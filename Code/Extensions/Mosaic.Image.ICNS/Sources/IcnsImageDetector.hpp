@@ -1,7 +1,6 @@
 #pragma once
 
 #include "Mosaic/Builtins/Data/Image.hpp"
-#include "Mosaic/Core/ByteOrder.hpp"
 #include "Mosaic/Data/DataSource.hpp"
 #include "Mosaic/Storage/Stream.hpp"
 

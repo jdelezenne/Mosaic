@@ -1,6 +1,6 @@
 #include "Mosaic/Network/SmtpClient.hpp"
 
-#include "Mosaic/Core/Base64.hpp"
+#include "Ark/Strings/Base64.hpp"
 #include "Mosaic/Core/StringUtilities.hpp"
 #include "Mosaic/Network/DnsClient.hpp"
 #include "Mosaic/Network/TcpSocket.hpp"
@@ -52,10 +52,20 @@ namespace Mosaic::Network
             sendLine(sock, "AUTH LOGIN\r\n");
             if (!expectCode(sock, 334, outError))
                 return false; // Expect username prompt
-            sendLine(sock, Base64::encode(username) + "\r\n");
+            {
+                Ark::String const userB64 = Ark::Base64::encode(
+                    reinterpret_cast<uint8 const*>(username.asPointer()),
+                    username.getCount());
+                sendLine(sock, String(userB64.asPointer(), userB64.getCount()) + "\r\n");
+            }
             if (!expectCode(sock, 334, outError))
                 return false; // Expect password prompt
-            sendLine(sock, Base64::encode(password) + "\r\n");
+            {
+                Ark::String const passB64 = Ark::Base64::encode(
+                    reinterpret_cast<uint8 const*>(password.asPointer()),
+                    password.getCount());
+                sendLine(sock, String(passB64.asPointer(), passB64.getCount()) + "\r\n");
+            }
             if (!expectCode(sock, 235, outError))
                 return false; // Auth succeeded
         }

@@ -1,7 +1,9 @@
 #pragma once
 
-#include "Mosaic/Core/ByteOrder.hpp"
+#include "Ark/Core/ByteOrder.hpp"
 #include "Mosaic/Storage/Stream.hpp"
+
+#include <cstring>
 
 namespace Mosaic
 {
@@ -9,10 +11,10 @@ namespace Mosaic
     {
     private:
         Stream& stream;
-        Endianness byteOrder;
+        Ark::ByteOrder byteOrder;
 
     public:
-        BinaryReader(Stream& stream, Endianness order)
+        BinaryReader(Stream& stream, Ark::ByteOrder order)
             : stream(stream)
             , byteOrder(order)
         {
@@ -20,12 +22,12 @@ namespace Mosaic
 
         static BinaryReader littleEndian(Stream& stream)
         {
-            return BinaryReader(stream, Endianness::Little);
+            return BinaryReader(stream, Ark::ByteOrder::LittleEndian);
         }
 
         static BinaryReader bigEndian(Stream& stream)
         {
-            return BinaryReader(stream, Endianness::Big);
+            return BinaryReader(stream, Ark::ByteOrder::BigEndian);
         }
 
         bool seek(int64 offset, StreamSeekOrigin origin)
@@ -43,12 +45,12 @@ namespace Mosaic
             return stream.getLength();
         }
 
-        Endianness getByteOrder() const
+        Ark::ByteOrder getByteOrder() const
         {
             return byteOrder;
         }
 
-        void setByteOrder(Endianness order)
+        void setByteOrder(Ark::ByteOrder order)
         {
             byteOrder = order;
         }
@@ -76,9 +78,9 @@ namespace Mosaic
                 return false;
             }
 
-            out = (byteOrder == Endianness::Little) 
-                ? ByteOrder::readU16LE(buffer)
-                : ByteOrder::readU16BE(buffer);
+            out = (byteOrder == Ark::ByteOrder::LittleEndian)
+                ? Ark::ByteSwap::loadUInt16LE(buffer)
+                : Ark::ByteSwap::loadUInt16BE(buffer);
             return true;
         }
 
@@ -102,9 +104,9 @@ namespace Mosaic
                 return false;
             }
 
-            out = (byteOrder == Endianness::Little)
-                ? ByteOrder::readU32LE(buffer)
-                : ByteOrder::readU32BE(buffer);
+            out = (byteOrder == Ark::ByteOrder::LittleEndian)
+                ? Ark::ByteSwap::loadUInt32LE(buffer)
+                : Ark::ByteSwap::loadUInt32BE(buffer);
             return true;
         }
 
@@ -128,29 +130,9 @@ namespace Mosaic
                 return false;
             }
 
-            if (byteOrder == Endianness::Little)
-            {
-                out = static_cast<uint64>(buffer[0]) |
-                      (static_cast<uint64>(buffer[1]) << 8) |
-                      (static_cast<uint64>(buffer[2]) << 16) |
-                      (static_cast<uint64>(buffer[3]) << 24) |
-                      (static_cast<uint64>(buffer[4]) << 32) |
-                      (static_cast<uint64>(buffer[5]) << 40) |
-                      (static_cast<uint64>(buffer[6]) << 48) |
-                      (static_cast<uint64>(buffer[7]) << 56);
-            }
-            else
-            {
-                out = (static_cast<uint64>(buffer[0]) << 56) |
-                      (static_cast<uint64>(buffer[1]) << 48) |
-                      (static_cast<uint64>(buffer[2]) << 40) |
-                      (static_cast<uint64>(buffer[3]) << 32) |
-                      (static_cast<uint64>(buffer[4]) << 24) |
-                      (static_cast<uint64>(buffer[5]) << 16) |
-                      (static_cast<uint64>(buffer[6]) << 8) |
-                      static_cast<uint64>(buffer[7]);
-            }
-
+            out = (byteOrder == Ark::ByteOrder::LittleEndian)
+                ? Ark::ByteSwap::loadUInt64LE(buffer)
+                : Ark::ByteSwap::loadUInt64BE(buffer);
             return true;
         }
 
@@ -174,9 +156,9 @@ namespace Mosaic
                 return false;
             }
 
-            out = (byteOrder == Endianness::Little)
-                ? ByteOrder::readFloatLE(buffer)
-                : ByteOrder::readFloatBE(buffer);
+            out = (byteOrder == Ark::ByteOrder::LittleEndian)
+                ? Ark::ByteSwap::loadFloatLE(buffer)
+                : Ark::ByteSwap::loadFloatBE(buffer);
             return true;
         }
 
@@ -193,4 +175,3 @@ namespace Mosaic
         }
     };
 }
-

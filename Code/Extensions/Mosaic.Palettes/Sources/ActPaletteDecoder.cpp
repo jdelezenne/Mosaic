@@ -21,7 +21,7 @@ namespace Mosaic::Palettes
             return Data::DecoderError::InvalidData;
         }
 
-        BinaryReader reader(*stream, Endianness::Little);
+        BinaryReader reader(*stream, Ark::ByteOrder::LittleEndian);
 
         palette = makeUnique<Data::Palette>();
         palette->format = Data::PaletteFormat::RGB8;

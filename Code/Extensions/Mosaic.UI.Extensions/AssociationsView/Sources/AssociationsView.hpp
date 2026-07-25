@@ -1,7 +1,7 @@
 #pragma once
 
 #include "Mosaic/Core/String.hpp"
-#include "Mosaic/Core/UUID.hpp"
+#include "Ark/Strings/UUID.hpp"
 #include "Mosaic/Core/Vector.hpp"
 #include "Mosaic/Data/DataService.hpp"
 #include "Mosaic/Services/SettingsService.hpp"
@@ -33,7 +33,7 @@ namespace Mosaic::UI
 
         HashMap<String, Vector<DecoderRow>> extensionToDecoders;
         HashMap<String, Vector<EncoderRow>> extensionToEncoders;
-        HashMap<String, UUID> decoderOwnerId; // decoderId -> owning extension UUID
+        HashMap<String, Ark::UUID> decoderOwnerId; // decoderId -> owning extension UUID
 
         void rebuildIndex();
         void renderGroupedByType();

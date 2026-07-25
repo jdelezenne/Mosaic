@@ -15,7 +15,7 @@ namespace Mosaic::Palettes
             return Data::DecoderError::IoError;
         }
 
-        BinaryReader reader(*stream, Endianness::Big);
+        BinaryReader reader(*stream, Ark::ByteOrder::BigEndian);
 
         uint32 signature;
         if (!reader.readUInt32(signature))

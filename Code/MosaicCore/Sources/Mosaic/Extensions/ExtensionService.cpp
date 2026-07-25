@@ -1,5 +1,7 @@
 #include "Mosaic/Extensions/ExtensionService.hpp"
 
+#include "Ark/Cryptography/Sha1.hpp"
+
 #include "Mosaic/Core/Assert.hpp"
 #include "Mosaic/Core/DirectoryUtilities.hpp"
 #include "Mosaic/Core/Logging.hpp"
@@ -315,7 +317,7 @@ namespace Mosaic
 
         // Set ID from directory name BEFORE parsing so settings registration works
         info.name = Path(extensionDirectory).filename();
-        info.id = UUID::fromSHA1(info.name);
+        info.id = Ark::Cryptography::uuidFromName(info.name.asPointer(), info.name.getCount());
 
         MOSAIC_LOG_INFO("Extensions", "Loading extension {} from path: '{}'", info.name, extensionDirectory);
 
@@ -666,7 +668,7 @@ namespace Mosaic
         }
     }
 
-    ExtensionInfo* ExtensionService::getExtensionById(UUID const& extensionName)
+    ExtensionInfo* ExtensionService::getExtensionById(Ark::UUID const& extensionName)
     {
         // First check regular extensions
         auto iter = std::find_if(extensions.begin(), extensions.end(), [&extensionName](ExtensionInfo const& extension)
@@ -781,7 +783,7 @@ namespace Mosaic
         LoadedModule loadedModule;
         loadedModule.module = std::unique_ptr<Module>(module);
         loadedModule.info = {
-            .id = UUID::fromSHA1(moduleName),
+            .id = Ark::Cryptography::uuidFromName(moduleName.asPointer(), moduleName.getCount()),
             .name = moduleName,
         };
         loadedModule.isStatic = true;
@@ -931,7 +933,7 @@ namespace Mosaic
 
                     Path const extensionPath(extensionDir.string());
                     info.name = extensionPath.filename();
-                    info.id = UUID::fromSHA1(info.name);
+                    info.id = Ark::Cryptography::uuidFromName(info.name.asPointer(), info.name.getCount());
 
                     if (parseExtensionManifest(manifest, info))
                     {
@@ -990,7 +992,7 @@ namespace Mosaic
 
                             Path extensionPath(extDir.string());
                             info.name = extensionPath.filename();
-                            info.id = UUID::fromSHA1(info.name);
+                            info.id = Ark::Cryptography::uuidFromName(info.name.asPointer(), info.name.getCount());
 
                             if (parseExtensionManifest(manifest, info))
                             {
@@ -1091,7 +1093,7 @@ namespace Mosaic
             file >> j;
 
             // Preserve the ID that was set before parsing
-            UUID const preservedId = info.id;
+            Ark::UUID const preservedId = info.id;
 
             info = ExtensionInfo{};
             info.id = preservedId;
@@ -2131,7 +2133,7 @@ namespace Mosaic
             MOSAIC_LOG_INFO("Dynamic", "Module initialized successfully");
 
             ModuleInfo info = {
-                .id = UUID::fromSHA1(moduleName),
+                .id = Ark::Cryptography::uuidFromName(moduleName.asPointer(), moduleName.getCount()),
                 .name = moduleName,
                 .path = path,
             };
@@ -2921,7 +2923,7 @@ namespace Mosaic
 
                 ExtensionInfo info;
                 info.name = extDir.filename();
-                info.id = UUID::fromSHA1(info.name);
+                info.id = Ark::Cryptography::uuidFromName(info.name.asPointer(), info.name.getCount());
 
                 if (parseExtensionManifest(manifest, info, false))
                 {

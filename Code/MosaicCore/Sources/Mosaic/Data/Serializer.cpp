@@ -1,6 +1,7 @@
 #include "Mosaic/Data/Serializer.hpp"
 
-#include "Mosaic/Core/Base64.hpp"
+#include "Ark/Collections/Array.hpp"
+#include "Ark/Strings/Base64.hpp"
 #include "Mosaic/Core/StringBuilder.hpp"
 #include "Mosaic/Core/TypeInfo/TypeRegistry.hpp"
 #include "Mosaic/Data/DataHandle.hpp"
@@ -226,7 +227,8 @@ namespace Mosaic::Data
             uint8 v = (elem != nullptr) ? *static_cast<uint8 const*>(elem) : 0;
             bytes.append(v);
         }
-        out.append(Base64::encode(bytes));
+        Ark::String const encoded = Ark::Base64::encode(bytes.asPointer(), bytes.getCount());
+        out.append(String(encoded.asPointer(), encoded.getCount()));
     }
 
     static void writeJsonVector(TypeDescriptor const* vectorType, void const* vecPtr, StringBuilder& out, int depth, JsonWriteOptions const& options)
@@ -478,13 +480,13 @@ namespace Mosaic::Data
         if (vectorType->vectorElementTypeId == MOSAIC_TYPE_ID(uint8) && json.is_string())
         {
             String b64 = String(json.get<std::string>());
-            Vector<uint8> bytes;
-            if (!Base64::decode(b64, bytes))
+            Ark::Collections::Array<uint8> decoded;
+            if (!Ark::Base64::decode(b64.asPointer(), b64.getCount(), decoded))
             {
                 return false;
             }
 
-            if (bytes.getCount() != count)
+            if (decoded.getCount() != count)
             {
                 return false; // cannot resize generically; lengths must match
             }
@@ -493,7 +495,7 @@ namespace Mosaic::Data
                 void* elemPtr = vectorType->getVectorElementPointer(vecPtr, i);
                 if (elemPtr != nullptr)
                 {
-                    *static_cast<uint8*>(elemPtr) = bytes[i];
+                    *static_cast<uint8*>(elemPtr) = decoded[i];
                 }
             }
 

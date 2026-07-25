@@ -3,7 +3,7 @@
 #include "Mosaic/Core/Function.hpp"
 #include "Mosaic/Core/String.hpp"
 #include "Mosaic/Core/TypeInfo/TypeInfo.hpp"
-#include "Mosaic/Core/UUID.hpp"
+#include "Ark/Strings/UUID.hpp"
 #include "Mosaic/Core/Vector.hpp"
 
 namespace Mosaic
@@ -16,7 +16,7 @@ namespace Mosaic
     struct ModuleInfo
     {
     public:
-        UUID id;
+        Ark::UUID id;
         String name;
         String path;
 
@@ -210,8 +210,8 @@ namespace Mosaic
 
     struct ExtensionInfo final
     {
-        UUID id;     // canonical UUID computed from name
-        String name; // fully-qualified extension name (e.g. Mosaic.Tool.Earth)
+        Ark::UUID id; // canonical UUID computed from name
+        String name;  // fully-qualified extension name (e.g. Mosaic.Tool.Earth)
 
         String title; // UI display title
         String version;

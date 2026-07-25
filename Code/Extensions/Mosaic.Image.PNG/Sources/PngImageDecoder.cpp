@@ -2,9 +2,9 @@
 #include "PngFormat.hpp"
 
 #include "Mosaic/Builtins/Data/Image.hpp"
-#include "Mosaic/Compression/Deflate.hpp"
+#include "Ark/Compression/Deflate.hpp"
+#include "Ark/Cryptography/Crc32.hpp"
 #include "Mosaic/Core/Vector.hpp"
-#include "Mosaic/Cryptography/Crc32.hpp"
 #include "Mosaic/Storage/StreamReader.hpp"
 
 namespace Mosaic::Png
@@ -613,7 +613,7 @@ namespace Mosaic::Png
             {
                 crcData.insert(crcData.end(), chunkData.asPointer(), chunkData.asPointer() + chunkData.getCount());
             }
-            uint32 const crc = Mosaic::Cryptography::crc32Compute(crcData.asMutablePointer(), crcData.getCount());
+            uint32 const crc = Ark::Cryptography::crc32Compute(crcData.asMutablePointer(), crcData.getCount());
 
             if (crc != crcExpected)
             {
@@ -779,7 +779,7 @@ namespace Mosaic::Png
         Vector<uint8> raw;
         raw.resize(static_cast<usize>(rawSize));
         usize actual = 0;
-        Compression::DeflateParams params{
+        Ark::Compression::DeflateParams params{
             .input = idat.asMutablePointer(),
             .inputSize = idat.getCount(),
             .output = raw.asMutablePointer(),
@@ -788,7 +788,7 @@ namespace Mosaic::Png
             .rawDeflate = false,
         };
 
-        if (!Compression::deflateDecompress(params) || actual != raw.getCount())
+        if (!Ark::Compression::deflateDecompress(params) || actual != raw.getCount())
         {
             return makeError(Data::DecoderError::InvalidData);
         }
@@ -1094,7 +1094,7 @@ namespace Mosaic::Png
                 Vector<uint8> frameRaw;
                 frameRaw.resize(static_cast<usize>(frameRawSize));
                 usize frameActual = 0;
-                Compression::DeflateParams fp{
+                Ark::Compression::DeflateParams fp{
                     .input = combined.asMutablePointer(),
                     .inputSize = combined.getCount(),
                     .output = frameRaw.asMutablePointer(),
@@ -1103,7 +1103,7 @@ namespace Mosaic::Png
                     .rawDeflate = false,
                 };
 
-                if (!Compression::deflateDecompress(fp) || frameActual != frameRaw.getCount())
+                if (!Ark::Compression::deflateDecompress(fp) || frameActual != frameRaw.getCount())
                 {
                     continue;
                 }

@@ -4,7 +4,7 @@
 #include "IcoImageDetector.hpp"
 
 #include "Mosaic/Builtins/Data/Image.hpp"
-#include "Mosaic/Core/ByteOrder.hpp"
+#include "Ark/Core/ByteOrder.hpp"
 
 #include <algorithm>
 
@@ -110,7 +110,7 @@ namespace Mosaic
             entries.append(d);
         }
 
-        uint16 const entriesType = ByteOrder::readU16LE(&file[2]);
+        uint16 const entriesType = Ark::ByteSwap::loadUInt16LE(&file[2]);
         bool const isCursor = (entriesType == 2);
 
         Vector<Data::ImageBuffer> parsedImages;
@@ -137,7 +137,7 @@ namespace Mosaic
                 continue;
             }
 
-            uint32 const headerSize = ByteOrder::readU32LE(entryData + 0);
+            uint32 const headerSize = Ark::ByteSwap::loadUInt32LE(entryData + 0);
 
             constexpr uint32 coreHeaderSize = 12u;
             constexpr uint32 infoHeaderSize = 40u;
@@ -167,12 +167,12 @@ namespace Mosaic
 
             if (headerSize == coreHeaderSize)
             {
-                uint16 w = ByteOrder::readU16LE(entryData + 4);
-                uint16 h = ByteOrder::readU16LE(entryData + 6);
+                uint16 w = Ark::ByteSwap::loadUInt16LE(entryData + 4);
+                uint16 h = Ark::ByteSwap::loadUInt16LE(entryData + 6);
                 biWidth = static_cast<int32>(w);
                 biHeight = static_cast<int32>(h);
-                biPlanes = ByteOrder::readU16LE(entryData + 8);
-                biBitCount = ByteOrder::readU16LE(entryData + 10);
+                biPlanes = Ark::ByteSwap::loadUInt16LE(entryData + 8);
+                biBitCount = Ark::ByteSwap::loadUInt16LE(entryData + 10);
                 biCompression = compressionRgb;
                 biImageSize = 0;
                 biColorsUsed = 0;
@@ -184,23 +184,23 @@ namespace Mosaic
                 headerSize == infoHeaderV4Size ||
                 headerSize == infoHeaderV5Size)
             {
-                biWidth = static_cast<int32>(ByteOrder::readU32LE(entryData + 4));
-                biHeight = static_cast<int32>(ByteOrder::readU32LE(entryData + 8));
-                biPlanes = ByteOrder::readU16LE(entryData + 12);
-                biBitCount = ByteOrder::readU16LE(entryData + 14);
-                biCompression = ByteOrder::readU32LE(entryData + 16);
-                biImageSize = ByteOrder::readU32LE(entryData + 20);
-                biColorsUsed = ByteOrder::readU32LE(entryData + 32);
+                biWidth = static_cast<int32>(Ark::ByteSwap::loadUInt32LE(entryData + 4));
+                biHeight = static_cast<int32>(Ark::ByteSwap::loadUInt32LE(entryData + 8));
+                biPlanes = Ark::ByteSwap::loadUInt16LE(entryData + 12);
+                biBitCount = Ark::ByteSwap::loadUInt16LE(entryData + 14);
+                biCompression = Ark::ByteSwap::loadUInt32LE(entryData + 16);
+                biImageSize = Ark::ByteSwap::loadUInt32LE(entryData + 20);
+                biColorsUsed = Ark::ByteSwap::loadUInt32LE(entryData + 32);
 
                 if (headerSize >= 52u)
                 {
-                    redMask = ByteOrder::readU32LE(entryData + 40);
-                    greenMask = ByteOrder::readU32LE(entryData + 44);
-                    blueMask = ByteOrder::readU32LE(entryData + 48);
+                    redMask = Ark::ByteSwap::loadUInt32LE(entryData + 40);
+                    greenMask = Ark::ByteSwap::loadUInt32LE(entryData + 44);
+                    blueMask = Ark::ByteSwap::loadUInt32LE(entryData + 48);
 
                     if (headerSize >= 56u)
                     {
-                        alphaMask = ByteOrder::readU32LE(entryData + 52);
+                        alphaMask = Ark::ByteSwap::loadUInt32LE(entryData + 52);
                     }
                 }
             }
@@ -236,13 +236,13 @@ namespace Mosaic
                 paletteOffset += masksSize;
                 if (biBitCount == 32)
                 {
-                    redMask = ByteOrder::readU32LE(entryData + 40);
-                    greenMask = ByteOrder::readU32LE(entryData + 44);
-                    blueMask = ByteOrder::readU32LE(entryData + 48);
+                    redMask = Ark::ByteSwap::loadUInt32LE(entryData + 40);
+                    greenMask = Ark::ByteSwap::loadUInt32LE(entryData + 44);
+                    blueMask = Ark::ByteSwap::loadUInt32LE(entryData + 48);
 
                     if (headerSizeU + 16u <= entrySize)
                     {
-                        alphaMask = ByteOrder::readU32LE(entryData + 52);
+                        alphaMask = Ark::ByteSwap::loadUInt32LE(entryData + 52);
                     }
                 }
             }

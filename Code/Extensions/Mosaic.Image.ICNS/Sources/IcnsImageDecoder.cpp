@@ -2,7 +2,7 @@
 #include "IcnsFormat.hpp"
 
 #include "Mosaic/Builtins/Data/Image.hpp"
-#include "Mosaic/Core/ByteOrder.hpp"
+#include "Ark/Core/ByteOrder.hpp"
 #include "Mosaic/Data/DataService.hpp"
 #include "Mosaic/Data/ImageDecoder.hpp"
 #include "Mosaic/Graphics/ImageConversions.hpp"
@@ -16,7 +16,7 @@ namespace Mosaic::Icns
     {
         inline bool isIcns(uint8 const* p, usize n)
         {
-            return (n >= 8 && ByteOrder::readU32BE(p + 0) == Icns::icnsSignature);
+            return (n >= 8 && Ark::ByteSwap::loadUInt32BE(p + 0) == Icns::icnsSignature);
         }
 
         struct SubImage
@@ -100,7 +100,7 @@ namespace Mosaic::Icns
             return Data::DecoderError::InvalidData;
         }
 
-        uint32 const totalLen = ByteOrder::readU32BE(file.asPointer() + 4);
+        uint32 const totalLen = Ark::ByteSwap::loadUInt32BE(file.asPointer() + 4);
         if (totalLen > file.getCount())
         {
             // allow truncated size fields but cap to file size
@@ -110,8 +110,8 @@ namespace Mosaic::Icns
         usize pos = 8;
         while (pos + 8 <= file.getCount())
         {
-            uint32 type = ByteOrder::readU32BE(file.asPointer() + pos + 0);
-            uint32 length = ByteOrder::readU32BE(file.asPointer() + pos + 4);
+            uint32 type = Ark::ByteSwap::loadUInt32BE(file.asPointer() + pos + 0);
+            uint32 length = Ark::ByteSwap::loadUInt32BE(file.asPointer() + pos + 4);
             if (length < 8)
             {
                 break;

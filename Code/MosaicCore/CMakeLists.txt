@@ -15,8 +15,6 @@ if(WIN32)
         Sources/Mosaic/Core/Platform/Windows/SystemInformation.hpp
         
         Sources/Mosaic/Core/Platform/Windows/AudioService.cpp
-        Sources/Mosaic/Core/Platform/Windows/SharedLibrary.cpp
-        Sources/Mosaic/Core/Platform/Windows/SharedLibrary.hpp
     )
 
 elseif(APPLE)
@@ -41,8 +39,6 @@ elseif(APPLE)
         Sources/Mosaic/Core/Platform/Mac/SystemInformation.hpp
         Sources/Mosaic/Storage/Platform/Mac/FileSystem.mm
         Sources/Mosaic/Core/Platform/Mac/AudioService.mm
-        Sources/Mosaic/Core/Platform/Mac/SharedLibrary.cpp
-        Sources/Mosaic/Core/Platform/Mac/SharedLibrary.hpp
     )
 endif()
 
@@ -105,6 +101,7 @@ set(sources
     Sources/Mosaic/Core/TypeInfo/BuiltinTypes.cpp
     Sources/Mosaic/Core/TypeInfo/TypeInfo.hpp
     Sources/Mosaic/Core/Common.hpp
+    Sources/Mosaic/Core/Platform/SharedLibrary.cpp
     Sources/Mosaic/Core/Platform/SharedLibrary.hpp
 
     Sources/Mosaic/Platform/SystemService.cpp
@@ -214,20 +211,8 @@ set(sources
     Sources/Mosaic/Network/TlsSocket.cpp
     Sources/Mosaic/Network/TlsSocket.hpp
 
-    Sources/Mosaic/Cryptography/SHA1.cpp
-    Sources/Mosaic/Cryptography/SHA1.hpp
-    Sources/Mosaic/Cryptography/MD5.cpp
-    Sources/Mosaic/Cryptography/MD5.hpp
-    Sources/Mosaic/Cryptography/Crc32.cpp
-    Sources/Mosaic/Cryptography/Crc32.hpp
-
-    Sources/Mosaic/Core/UUID.cpp
-    Sources/Mosaic/Core/UUID.hpp
     Sources/Mosaic/Core/TimeUtilities.cpp
     Sources/Mosaic/Core/TimeUtilities.hpp
-    Sources/Mosaic/Core/Base64.cpp
-    Sources/Mosaic/Core/Base64.hpp
-
     Sources/Mosaic/Graphics/ImageConversions.cpp
     Sources/Mosaic/Graphics/ImageConversions.hpp
 
@@ -250,12 +235,6 @@ set(sources
     Sources/Mosaic/Builtins/Data/StandardPalettes.cpp
     Sources/Mosaic/Builtins/Data/DiskImage.hpp
 
-    Sources/Mosaic/Compression/Deflate.cpp
-    Sources/Mosaic/Compression/Deflate.hpp
-    Sources/Mosaic/Compression/Bzip2.cpp
-    Sources/Mosaic/Compression/Bzip2.hpp
-    Sources/Mosaic/Compression/Gzip.cpp
-    Sources/Mosaic/Compression/Gzip.hpp
     Sources/Mosaic/Compression/Xz.cpp
     Sources/Mosaic/Compression/Xz.hpp
     Sources/Mosaic/Compression/Lzma.cpp
@@ -305,6 +284,8 @@ target_link_libraries(
     PUBLIC
         ${platform_libraries}
         Ark::Core
+        Ark::Strings
+        Ark::System
         Ark::Compression
         Ark::Cryptography
         nlohmann_json::nlohmann_json

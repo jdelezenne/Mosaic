@@ -1,179 +1,35 @@
 #include "Mosaic/Storage/TextUtilities.hpp"
 
-#include "Mosaic/Core/Vector.hpp"
-
-#include <cmath>
+#include "Ark/Strings/StringSlice.hpp"
+#include "Ark/Strings/Utf8.hpp"
 
 namespace Mosaic
 {
     usize TextUtilities::getUtf8CharacterLength(unsigned char firstByte)
     {
-        if ((firstByte & 0x80) == 0x00)
-        {
-            return 1; // 0xxxxxxx - ASCII
-        }
-
-        if ((firstByte & 0xE0) == 0xC0)
-        {
-            return 2; // 110xxxxx - 2 bytes
-        }
-
-        if ((firstByte & 0xF0) == 0xE0)
-        {
-            return 3; // 1110xxxx - 3 bytes
-        }
-
-        if ((firstByte & 0xF8) == 0xF0)
-        {
-            return 4; // 11110xxx - 4 bytes
-        }
-        return 0; // Invalid UTF-8 start byte
+        return Ark::Utf8::getSequenceLength(static_cast<uint8>(firstByte));
     }
 
     bool TextUtilities::isValidUtf8Sequence(char const* data, usize length, usize startPos)
     {
-        if (startPos >= length)
-        {
-            return false;
-        }
-
-        unsigned char const firstByte = static_cast<unsigned char>(data[startPos]);
-        usize const charLength = getUtf8CharacterLength(firstByte);
-
-        if (charLength == 0 || startPos + charLength > length)
-        {
-            return false;
-        }
-
-        // For single byte (ASCII), we're done
-        if (charLength == 1)
-        {
-            return true;
-        }
-
-        // Validate continuation bytes (10xxxxxx)
-        for (usize i = 1; i < charLength; ++i)
-        {
-            unsigned char const byte = static_cast<unsigned char>(data[startPos + i]);
-            if ((byte & 0xC0) != 0x80) // Not a continuation byte
-            {
-                return false;
-            }
-        }
-
-        if (charLength == 2)
-        {
-            if (firstByte < 0xC2)
-            {
-                return false;
-            }
-
-            return true;
-        }
-
-        if (charLength == 3)
-        {
-            unsigned char const b1 = static_cast<unsigned char>(data[startPos + 1]);
-            if (firstByte == 0xE0 && b1 < 0xA0)
-            {
-                return false;
-            }
-
-            if (firstByte == 0xED && b1 > 0x9F)
-            {
-                return false;
-            }
-
-            return true;
-        }
-
-        if (charLength == 4)
-        {
-            unsigned char const b1 = static_cast<unsigned char>(data[startPos + 1]);
-            if (firstByte == 0xF0 && b1 < 0x90)
-            {
-                return false;
-            }
-
-            if (firstByte == 0xF4 && b1 > 0x8F)
-            {
-                return false;
-            }
-
-            if (firstByte > 0xF4)
-            {
-                return false;
-            }
-
-            return true;
-        }
-
-        return false;
+        return Ark::Utf8::isValidSequence(data, length, startPos);
     }
 
     bool TextUtilities::isValidUtf8(char const* data, usize length)
     {
-        usize pos = 0;
-        while (pos < length)
-        {
-            if (!isValidUtf8Sequence(data, length, pos))
-            {
-                return false;
-            }
-
-            unsigned char const firstByte = static_cast<unsigned char>(data[pos]);
-            usize const charLength = getUtf8CharacterLength(firstByte);
-            pos += charLength;
-        }
-        return true;
+        return Ark::Utf8::isValid(data, length);
     }
 
     static bool decodeNextUtf8(char const* data, usize& pos, usize length, uint32& outCodepoint)
     {
-        if (pos >= length)
-        {
-            return false;
-        }
-        unsigned char const b0 = static_cast<unsigned char>(data[pos]);
-        usize const need = TextUtilities::getUtf8CharacterLength(b0);
-        if (need == 0 || pos + need > length)
+        auto const decoded = Ark::Utf8::decodeAt(Ark::StringSlice(data, length), pos);
+        if (!decoded.hasValue())
         {
             return false;
         }
 
-        if (!TextUtilities::isValidUtf8Sequence(data, length, pos))
-        {
-            return false;
-        }
-        // Decode
-        if (need == 1)
-        {
-            outCodepoint = b0;
-        }
-        else if (need == 2)
-        {
-            unsigned char b1 = static_cast<unsigned char>(data[pos + 1]);
-            outCodepoint = ((b0 & 0x1Fu) << 6) | (b1 & 0x3Fu);
-        }
-        else if (need == 3)
-        {
-            unsigned char b1 = static_cast<unsigned char>(data[pos + 1]);
-            unsigned char b2 = static_cast<unsigned char>(data[pos + 2]);
-            outCodepoint = ((b0 & 0x0Fu) << 12) | ((b1 & 0x3Fu) << 6) | (b2 & 0x3Fu);
-        }
-        else // need == 4
-        {
-            unsigned char b1 = static_cast<unsigned char>(data[pos + 1]);
-            unsigned char b2 = static_cast<unsigned char>(data[pos + 2]);
-            unsigned char b3 = static_cast<unsigned char>(data[pos + 3]);
-            outCodepoint = ((b0 & 0x07u) << 18) | ((b1 & 0x3Fu) << 12) | ((b2 & 0x3Fu) << 6) | (b3 & 0x3Fu);
-        }
-
-        if ((outCodepoint >= 0xD800u && outCodepoint <= 0xDFFFu) || outCodepoint > 0x10FFFFu)
-        {
-            return false;
-        }
-        pos += need;
+        outCodepoint = static_cast<uint32>(decoded.getValue().first);
+        pos = decoded.getValue().second;
         return true;
     }
 

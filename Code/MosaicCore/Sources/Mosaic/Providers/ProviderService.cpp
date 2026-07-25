@@ -217,7 +217,7 @@ namespace Mosaic
         return list;
     }
 
-    void ProviderService::setModuleOwner(Module* module, UUID const& extensionId)
+    void ProviderService::setModuleOwner(Module* module, Ark::UUID const& extensionId)
     {
         if (module == nullptr)
         {
@@ -227,7 +227,7 @@ namespace Mosaic
         moduleOwners[module] = extensionId;
     }
 
-    Optional<UUID> ProviderService::getProviderExtensionId(Provider* provider) const
+    Optional<Ark::UUID> ProviderService::getProviderExtensionId(Provider* provider) const
     {
         Module* owner = getOwnerModule(provider);
         if (owner == nullptr)

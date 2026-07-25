@@ -1,6 +1,6 @@
 #include "BmpDib.hpp"
 
-#include "Mosaic/Core/ByteOrder.hpp"
+#include "Ark/Core/ByteOrder.hpp"
 #include <cstring>
 
 namespace Mosaic::Bmp
@@ -245,7 +245,7 @@ namespace Mosaic::Bmp
             return result;
         }
 
-        uint32 const headerSize = ByteOrder::readU32LE(data + 0);
+        uint32 const headerSize = Ark::ByteSwap::loadUInt32LE(data + 0);
         if (headerSize < 12 || headerSize > size)
         {
             return result;
@@ -281,18 +281,18 @@ namespace Mosaic::Bmp
 
         if (headerSize == coreHeaderSize)
         {
-            width = static_cast<int32>(ByteOrder::readU16LE(data + 4));
-            height = static_cast<int32>(ByteOrder::readU16LE(data + 6));
-            planes = ByteOrder::readU16LE(data + 8);
-            bpp = ByteOrder::readU16LE(data + 10);
+            width = static_cast<int32>(Ark::ByteSwap::loadUInt16LE(data + 4));
+            height = static_cast<int32>(Ark::ByteSwap::loadUInt16LE(data + 6));
+            planes = Ark::ByteSwap::loadUInt16LE(data + 8);
+            bpp = Ark::ByteSwap::loadUInt16LE(data + 10);
             compression = compressionRgb;
         }
         else if (headerSize == coreHeader2Size)
         {
-            width = static_cast<int32>(ByteOrder::readU32LE(data + 4));
-            height = static_cast<int32>(ByteOrder::readU32LE(data + 8));
-            planes = ByteOrder::readU16LE(data + 12);
-            bpp = ByteOrder::readU16LE(data + 14);
+            width = static_cast<int32>(Ark::ByteSwap::loadUInt32LE(data + 4));
+            height = static_cast<int32>(Ark::ByteSwap::loadUInt32LE(data + 8));
+            planes = Ark::ByteSwap::loadUInt16LE(data + 12);
+            bpp = Ark::ByteSwap::loadUInt16LE(data + 14);
             compression = compressionRgb;
         }
         else if (
@@ -303,13 +303,13 @@ namespace Mosaic::Bmp
             headerSize == infoHeaderV4Size ||
             headerSize == infoHeaderV5Size)
         {
-            width = static_cast<int32>(ByteOrder::readU32LE(data + 4));
-            height = static_cast<int32>(ByteOrder::readU32LE(data + 8));
-            planes = ByteOrder::readU16LE(data + 12);
-            bpp = ByteOrder::readU16LE(data + 14);
-            compression = ByteOrder::readU32LE(data + 16);
-            imageSize = ByteOrder::readU32LE(data + 20);
-            colorsUsed = ByteOrder::readU32LE(data + 32);
+            width = static_cast<int32>(Ark::ByteSwap::loadUInt32LE(data + 4));
+            height = static_cast<int32>(Ark::ByteSwap::loadUInt32LE(data + 8));
+            planes = Ark::ByteSwap::loadUInt16LE(data + 12);
+            bpp = Ark::ByteSwap::loadUInt16LE(data + 14);
+            compression = Ark::ByteSwap::loadUInt32LE(data + 16);
+            imageSize = Ark::ByteSwap::loadUInt32LE(data + 20);
+            colorsUsed = Ark::ByteSwap::loadUInt32LE(data + 32);
 
             if (headerSize == os2HeaderSize)
             {
@@ -320,12 +320,12 @@ namespace Mosaic::Bmp
             }
             else if (headerSize >= infoHeaderV2Size)
             {
-                redMask = ByteOrder::readU32LE(data + 40);
-                greenMask = ByteOrder::readU32LE(data + 44);
-                blueMask = ByteOrder::readU32LE(data + 48);
+                redMask = Ark::ByteSwap::loadUInt32LE(data + 40);
+                greenMask = Ark::ByteSwap::loadUInt32LE(data + 44);
+                blueMask = Ark::ByteSwap::loadUInt32LE(data + 48);
                 if (headerSize >= infoHeaderV3Size && headerSize != os2HeaderSize)
                 {
-                    alphaMask = ByteOrder::readU32LE(data + 52);
+                    alphaMask = Ark::ByteSwap::loadUInt32LE(data + 52);
                 }
             }
         }
@@ -353,19 +353,19 @@ namespace Mosaic::Bmp
             if (paletteOffset + 16u <= size)
             {
                 masksSize = 16u;
-                redMask = ByteOrder::readU32LE(data + headerSize + 0);
-                greenMask = ByteOrder::readU32LE(data + headerSize + 4);
-                blueMask = ByteOrder::readU32LE(data + headerSize + 8);
+                redMask = Ark::ByteSwap::loadUInt32LE(data + headerSize + 0);
+                greenMask = Ark::ByteSwap::loadUInt32LE(data + headerSize + 4);
+                blueMask = Ark::ByteSwap::loadUInt32LE(data + headerSize + 8);
                 if (compression == compressionAlphaBitfields)
                 {
-                    alphaMask = ByteOrder::readU32LE(data + headerSize + 12);
+                    alphaMask = Ark::ByteSwap::loadUInt32LE(data + headerSize + 12);
                 }
             }
             else
             {
-                redMask = ByteOrder::readU32LE(data + headerSize + 0);
-                greenMask = ByteOrder::readU32LE(data + headerSize + 4);
-                blueMask = ByteOrder::readU32LE(data + headerSize + 8);
+                redMask = Ark::ByteSwap::loadUInt32LE(data + headerSize + 0);
+                greenMask = Ark::ByteSwap::loadUInt32LE(data + headerSize + 4);
+                blueMask = Ark::ByteSwap::loadUInt32LE(data + headerSize + 8);
             }
 
             paletteOffset += masksSize;
@@ -460,7 +460,7 @@ namespace Mosaic::Bmp
                         {
                             return result;
                         }
-                        uint32 const pixel = ByteOrder::readU32LE(data + srcOffset + static_cast<usize>(x) * 4u);
+                        uint32 const pixel = Ark::ByteSwap::loadUInt32LE(data + srcOffset + static_cast<usize>(x) * 4u);
                         uint8 const b = extractChannel32(pixel, blueMask);
                         uint8 const g = extractChannel32(pixel, greenMask);
                         uint8 const r = extractChannel32(pixel, redMask);
@@ -506,7 +506,7 @@ namespace Mosaic::Bmp
                     {
                         return result;
                     }
-                    uint16 const pixel = ByteOrder::readU16LE(data + srcOffset + static_cast<usize>(x) * 2u);
+                    uint16 const pixel = Ark::ByteSwap::loadUInt16LE(data + srcOffset + static_cast<usize>(x) * 2u);
                     uint8 const b = extractChannel(pixel, static_cast<uint16>(blueMask));
                     uint8 const g = extractChannel(pixel, static_cast<uint16>(greenMask));
                     uint8 const r = extractChannel(pixel, static_cast<uint16>(redMask));

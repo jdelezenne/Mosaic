@@ -36,7 +36,7 @@ namespace Mosaic::Wav
         }
 
         MemoryStream fmtStream(fmtData);
-        BinaryReader fmtReader(fmtStream, Endianness::Little);
+        BinaryReader fmtReader(fmtStream, Ark::ByteOrder::LittleEndian);
 
         uint16 channelCount;
         uint32 sampleRate;

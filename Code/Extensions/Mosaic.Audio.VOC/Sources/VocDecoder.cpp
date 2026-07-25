@@ -1,7 +1,6 @@
 #include "VocDecoder.hpp"
 
 #include "Mosaic/Builtins/Data/Audio.hpp"
-#include "Mosaic/Core/ByteOrder.hpp"
 #include "Mosaic/Storage/Stream.hpp"
 
 #include "VocStructures.hpp"

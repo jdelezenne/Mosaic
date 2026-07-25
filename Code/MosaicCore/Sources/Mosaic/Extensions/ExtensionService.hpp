@@ -151,7 +151,7 @@ namespace Mosaic
             return allExtensions;
         }
 
-        ExtensionInfo* getExtensionById(UUID const& extensionId);
+        ExtensionInfo* getExtensionById(Ark::UUID const& extensionId);
         ExtensionInfo* getExtensionByName(String const& extensionName);
 
         // Discovery

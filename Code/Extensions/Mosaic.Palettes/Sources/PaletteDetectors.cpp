@@ -13,7 +13,7 @@ namespace Mosaic::Palettes
             return nilOption;
         }
 
-        BinaryReader reader(*stream, Endianness::Big);
+        BinaryReader reader(*stream, Ark::ByteOrder::BigEndian);
 
         uint32 signature;
         if (!reader.readUInt32(signature))
@@ -110,7 +110,7 @@ namespace Mosaic::Palettes
             return nilOption;
         }
 
-        BinaryReader reader(*stream, Endianness::Little);
+        BinaryReader reader(*stream, Ark::ByteOrder::LittleEndian);
 
         uint32 riffSignature;
         if (!reader.readUInt32(riffSignature))

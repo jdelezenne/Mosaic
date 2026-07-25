@@ -5,7 +5,7 @@
 #include "Riff.hpp"
 
 #include "Mosaic/Builtins/Data/Image.hpp"
-#include "Mosaic/Core/ByteOrder.hpp"
+#include "Ark/Core/ByteOrder.hpp"
 #include "Mosaic/Storage/MemoryStream.hpp"
 #include "Mosaic/Storage/Stream.hpp"
 
@@ -60,7 +60,7 @@ namespace Mosaic
                         nSteps = hdr.cSteps;
                         flags = hdr.flags;
                         defaultJifRate = hdr.jifRate;
-                        loopCount = static_cast<int>(ByteOrder::readU32LE(&data[Ani::aniHeaderLoopCountOffset]));
+                        loopCount = static_cast<int>(Ark::ByteSwap::loadUInt32LE(&data[Ani::aniHeaderLoopCountOffset]));
                     }
                 }
                 return true;
@@ -81,7 +81,7 @@ namespace Mosaic
                         rates.reserve(count);
                         for (usize i = 0; i < count; ++i)
                         {
-                            rates.append(static_cast<int>(ByteOrder::readU32LE(&data[i * sizeof(uint32)])));
+                            rates.append(static_cast<int>(Ark::ByteSwap::loadUInt32LE(&data[i * sizeof(uint32)])));
                         }
                     }
                 }
@@ -95,7 +95,7 @@ namespace Mosaic
                         image.reserve(count);
                         for (usize i = 0; i < count; ++i)
                         {
-                            image.append(static_cast<int>(ByteOrder::readU32LE(&data[i * sizeof(uint32)])));
+                            image.append(static_cast<int>(Ark::ByteSwap::loadUInt32LE(&data[i * sizeof(uint32)])));
                         }
                     }
                 }
