@@ -2,7 +2,6 @@
 
 #include "Mosaic/Commands/CommandArguments.hpp"
 #include "Mosaic/Commands/CommandService.hpp"
-#include "Mosaic/Core/Assert.hpp"
 #include "Mosaic/Core/Logging.hpp"
 #include "Mosaic/Services/MarketplaceService.hpp"
 #include "Mosaic/Services/NavigationService.hpp"
@@ -79,9 +78,14 @@ namespace Mosaic
                                                              onToolViewUnregistered(viewId);
                                                          });
 
+            // App built-ins may register tool views before WorkspaceModule initializes.
+            // Adopt any already-registered views into the View menu.
             auto const& registry = viewService->getRegistry();
             auto allToolViews = registry.getAllToolViews();
-            MOSAIC_ASSERT(allToolViews.isEmpty(), "WorkspaceModule", "Tool views were created too early ({} found)", allToolViews.getCount());
+            for (auto const& toolView : allToolViews)
+            {
+                onToolViewRegistered(toolView);
+            }
 
             viewService->onViewCreatedCallback(
                 [this](String const& viewId)

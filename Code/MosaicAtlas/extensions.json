@@ -1,11 +1,27 @@
 {
     "extensions": [
-        "Mosaic.UI.Extensions",
-        "Mosaic.UI.Log",
-        "Mosaic.UI.Marketplace",
-        "Mosaic.UI.Settings",
+        "Mosaic.Files",
+        "Mosaic.Image.*",
+        "Mosaic.Archive.*",
+        "Mosaic.Audio.*",
+        "Mosaic.Video.*",
+        "Mosaic.Media.*",
+        "Mosaic.DiskImage.*",
+        "Mosaic.Palettes",
         "Mosaic.UI.Files",
         "Mosaic.UI.Text",
-        "Mosaic.UI.Binary"
+        "Mosaic.UI.Binary",
+        "Mosaic.UI.Image",
+        "Mosaic.UI.Audio",
+        "Mosaic.UI.Video",
+        "Mosaic.UI.Archive",
+        "Mosaic.UI.DiskImage",
+        "Mosaic.UI.Details",
+        "Mosaic.UI.RIFF",
+        "Mosaic.UI.Palette",
+        "Mosaic.UI.Collections",
+        "Mosaic.UI.Extensions",
+        "Mosaic.UI.Log",
+        "Mosaic.UI.Settings"
     ]
 }

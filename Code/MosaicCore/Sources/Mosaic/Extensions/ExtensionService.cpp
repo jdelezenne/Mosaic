@@ -31,8 +31,6 @@ namespace Mosaic
     MOSAIC_ENUM_VALUE(SettingType, Enum)
     MOSAIC_ENUM_VALUE(SettingType, Color)
 
-    const Vector<ExtensionService::BuiltInExtension> ExtensionService::BuiltInExtensions = {};
-
     // Global context to track currently loading module for type registration
     static thread_local String* g_currentLoadingModule = nullptr;
 
@@ -44,6 +42,26 @@ namespace Mosaic
     ExtensionService::~ExtensionService()
     {
         finalize();
+    }
+
+    void ExtensionService::setBuiltInExtensions(Vector<BuiltInExtension> builtins)
+    {
+        if (initialized)
+        {
+            MOSAIC_LOG_WARNING("Extensions", "setBuiltInExtensions ignored: ExtensionService already initialized");
+            return;
+        }
+
+        configuredBuiltInExtensions = std::move(builtins);
+    }
+
+    bool ExtensionService::isConfiguredAsBuiltIn(String const& extensionName) const
+    {
+        return std::find_if(
+                   configuredBuiltInExtensions.begin(), configuredBuiltInExtensions.end(), [&extensionName](BuiltInExtension const& builtin)
+                   {
+                       return builtin.name == extensionName || builtin.id == extensionName;
+                   }) != configuredBuiltInExtensions.end();
     }
 
     bool ExtensionService::initialize()
@@ -341,13 +359,7 @@ namespace Mosaic
         }
 
         // App determines builtin status - NEVER trust the manifest
-        // Security: Only the application can designate extensions as builtin
-        // Compare with builtin internal names using the already-set ID
-        auto builtinExt = std::find_if(BuiltInExtensions.begin(), BuiltInExtensions.end(), [&info](const BuiltInExtension& builtin)
-                                       {
-                                           return builtin.name == info.name;
-                                       });
-        info.isBuiltIn = (builtinExt != BuiltInExtensions.end());
+        info.isBuiltIn = isConfiguredAsBuiltIn(info.name);
 
         // Load dynamic modules (if any are built as shared and present in Extensions folder)
         loadExtensionModules(info);
@@ -449,6 +461,12 @@ namespace Mosaic
 
     bool ExtensionService::disableExtension(String const& extensionName)
     {
+        if (isConfiguredAsBuiltIn(extensionName))
+        {
+            MOSAIC_LOG_WARNING("Extensions", "Cannot disable built-in extension: {}", extensionName);
+            return false;
+        }
+
         // Check if extension is currently loaded
         auto iter = std::find_if(extensions.begin(), extensions.end(), [&extensionName](ExtensionInfo const& extension)
                                  {
@@ -457,6 +475,12 @@ namespace Mosaic
 
         if (iter != extensions.end())
         {
+            if (iter->isBuiltIn)
+            {
+                MOSAIC_LOG_WARNING("Extensions", "Cannot disable built-in extension: {}", extensionName);
+                return false;
+            }
+
             unloadExtensionByName(extensionName);
             persistEnabledExtensions();
             return true;
@@ -915,10 +939,7 @@ namespace Mosaic
                         String const marketplaceManifestPath = (extensionDir / "marketplace.json").string();
                         info.hasMarketplaceManifest = FileUtilities::exists(Path(marketplaceManifestPath));
 
-                        bool isBuiltIn = std::find_if(BuiltInExtensions.begin(), BuiltInExtensions.end(), [&info](const BuiltInExtension& trusted)
-                                                      {
-                                                          return trusted.name == info.name;
-                                                      }) != BuiltInExtensions.end();
+                        bool const isBuiltIn = isConfiguredAsBuiltIn(info.name);
 
                         if (extensionNameToPath.find(info.name) == extensionNameToPath.end())
                         {
@@ -2463,12 +2484,12 @@ namespace Mosaic
                 {
                     // Find if this extension is marked as required
                     auto builtinExt = std::find_if(
-                        BuiltInExtensions.begin(), BuiltInExtensions.end(), [&builtInExt](const BuiltInExtension& builtin)
+                        configuredBuiltInExtensions.begin(), configuredBuiltInExtensions.end(), [&builtInExt](BuiltInExtension const& builtin)
                         {
                             return builtin.name == builtInExt.name;
                         });
 
-                    if (builtinExt != BuiltInExtensions.end() && builtinExt->required)
+                    if (builtinExt != configuredBuiltInExtensions.end() && builtinExt->required)
                     {
                         MOSAIC_LOG_ERROR("Extensions", "Failed to load required built-in extension: {} from path: {}", builtInExt.name, builtInExt.path);
                         allRequiredLoaded = false;
@@ -2547,7 +2568,7 @@ namespace Mosaic
         baseSearchPaths.append((Path(baseDir) / "Plugins").string());
 #endif
 
-        for (auto const& builtinExt : BuiltInExtensions)
+        for (auto const& builtinExt : configuredBuiltInExtensions)
         {
             bool found = false;
             String resolvedManifestPath;

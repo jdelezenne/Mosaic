@@ -327,6 +327,14 @@ namespace Mosaic
     bool Application::initializeExtensionService()
     {
         MOSAIC_LOG_DEBUG("Extensions", "Initializing extension service...");
+
+        auto builtins = getBuiltInExtensions();
+        if (!builtins.isEmpty())
+        {
+            MOSAIC_LOG_INFO("Extensions", "Configuring {} app built-in extension(s)", builtins.getCount());
+            extensionService->setBuiltInExtensions(std::move(builtins));
+        }
+
         if (!extensionService->initialize())
         {
             MOSAIC_LOG_ERROR("Extensions", "Failed to initialize extension service");

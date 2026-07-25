@@ -26,6 +26,16 @@ namespace Mosaic
 
     class ExtensionService final : public Service
     {
+    public:
+        /// App-declared built-in extension (folder name / display name).
+        /// Built-ins are always loaded, excluded from extensions/enabled, and cannot be disabled.
+        struct BuiltInExtension
+        {
+            String id;   // directory name under Extensions/
+            String name; // extension name (usually same as id)
+            bool required = true;
+        };
+
     private:
         struct LoadedModule final
         {
@@ -71,15 +81,7 @@ namespace Mosaic
 
         Vector<SettingsCategory> applicationSettingsCategories;
         Vector<ExtensionInfo> builtInExtensions;
-
-        struct BuiltInExtension
-        {
-            String id;
-            String name;
-            bool required = true;
-        };
-
-        static Vector<BuiltInExtension> const BuiltInExtensions;
+        Vector<BuiltInExtension> configuredBuiltInExtensions;
 
         // Extension directory monitoring
         using DirectoryModificationTime = std::filesystem::file_time_type;
@@ -112,6 +114,16 @@ namespace Mosaic
         {
             return initialized;
         }
+
+        /// Configure which extensions are built-in for this app. Must be called before initialize().
+        void setBuiltInExtensions(Vector<BuiltInExtension> builtins);
+
+        Vector<BuiltInExtension> const& getConfiguredBuiltInExtensions() const
+        {
+            return configuredBuiltInExtensions;
+        }
+
+        bool isConfiguredAsBuiltIn(String const& extensionName) const;
 
         // Extension management
         bool loadExtensionFromPath(String const& extensionDirectory);

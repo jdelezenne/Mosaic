@@ -59,6 +59,13 @@ namespace Mosaic
             return std::make_unique<UI::MainWindow>();
         }
 
+        /// Extensions treated as built-in for this app (always loaded, not user-disableable).
+        /// Shell returns empty; branded apps like Atlas can declare core UI here.
+        virtual Vector<ExtensionService::BuiltInExtension> getBuiltInExtensions() const
+        {
+            return {};
+        }
+
     protected:
         virtual bool onInitializing()
         {
