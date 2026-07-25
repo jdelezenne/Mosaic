@@ -61,6 +61,8 @@ function(suppress_external_warnings TARGET_NAME)
     endif()
 endfunction()
 
+# Ark first: foundation library and provider for zlib/bzip2 used by later deps.
+include(External/Ark)
 include(External/curl)
 include(External/FreeType)
 include(External/GLFW)
@@ -69,7 +71,6 @@ include(External/libdeflate)
 include(External/NlohmannJson)
 include(External/NukedOPL3)
 include(External/STB)
-include(External/zlib)
 
 set(CMAKE_SUPPRESS_DEVELOPER_WARNINGS OFF)
 set(CMAKE_WARN_DEPRECATED OFF)

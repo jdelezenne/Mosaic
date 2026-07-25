@@ -304,20 +304,13 @@ target_link_libraries(
     ${target}
     PUBLIC
         ${platform_libraries}
+        Ark::Core
+        Ark::Compression
+        Ark::Cryptography
         nlohmann_json::nlohmann_json
         CURL::libcurl
         stb
 )
-
-find_library(ZLIB_LIBRARY NAMES z zlib)
-if(ZLIB_LIBRARY)
-    target_link_libraries(${target} PUBLIC ${ZLIB_LIBRARY})
-endif()
-
-find_library(BZ2_LIBRARY NAMES bz2)
-if(BZ2_LIBRARY)
-    target_link_libraries(${target} PUBLIC ${BZ2_LIBRARY})
-endif()
 
 find_library(LZMA_LIBRARY NAMES lzma)
 if(LZMA_LIBRARY)

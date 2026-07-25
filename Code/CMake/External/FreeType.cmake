@@ -8,6 +8,8 @@ set(FT_DISABLE_HARFBUZZ ON CACHE BOOL "" FORCE)
 set(FT_DISABLE_BROTLI ON CACHE BOOL "" FORCE)
 set(FT_DISABLE_BZIP2 ON CACHE BOOL "" FORCE)
 
+set(SKIP_INSTALL_ALL ON CACHE BOOL "" FORCE)
+
 FetchContent_MakeAvailable(freetype)
 
 set_target_properties(
@@ -18,5 +20,4 @@ set_target_properties(
 
 mosaic_register_external_library("FreeType" "Font rendering library")
 
-# Suppress warnings for FreeType library
 suppress_external_warnings(freetype)
